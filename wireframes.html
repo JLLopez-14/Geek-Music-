@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireframes visuais — Geek Music (MVP)</title>
+  <style>
+    :root {
+      --bg: #111316;
+      --surface: #1a1d22;
+      --surface-2: #23272e;
+      --line: #3a3f47;
+      --line-light: #555b66;
+      --text: #f2f2f2;
+      --muted: #b7bcc5;
+      --red: #d93636;
+      --red-dark: #a82828;
+      --white: #ffffff;
+      --radius: 8px;
+      --radius-sm: 4px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b0c0f;
+      color: var(--text);
+      line-height: 1.4;
+      font-size: 14px;
+    }
+    a { color: #ff8a8a; }
+    .doc-header {
+      padding: 28px 24px 20px;
+      border-bottom: 1px solid var(--line);
+      background: #15171b;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .doc-header h1 { margin: 0 0 6px; font-size: 24px; }
+    .doc-header p { margin: 0; color: var(--muted); max-width: 900px; }
+    .doc-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      padding: 14px 24px;
+      background: #101215;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 96px;
+      z-index: 19;
+    }
+    .doc-nav a {
+      color: #f2f2f2;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 10px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: #1a1d22;
+    }
+    .doc-nav a:hover { border-color: var(--red); color: #fff; }
+    .page { max-width: 1400px; margin: 0 auto; padding: 24px; }
+    .screen {
+      margin-bottom: 40px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid #2a2e35;
+    }
+    .screen-title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 16px;
+      margin: 0 0 6px;
+    }
+    .screen-title h2 { margin: 0; font-size: 22px; }
+    .screen-title .file {
+      font-family: Consolas, monospace;
+      color: #ff9a9a;
+      font-size: 13px;
+      background: #221416;
+      padding: 3px 8px;
+      border-radius: 4px;
+    }
+    .screen-meta { color: var(--muted); margin: 0 0 16px; max-width: 1000px; }
+    .frames {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+      flex-wrap: wrap;
+    }
+    .frame-wrap { min-width: 0; }
+    .frame-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    /* Wireframe primitives */
+    .wf {
+      background: #14171b;
+      border: 2px solid #4a4f58;
+      border-radius: 10px;
+      overflow: hidden;
+      color: #e8e8e8;
+      box-shadow: 0 8px 24px rgba(0,0,0,.35);
+    }
+    .wf-desktop { width: 980px; max-width: 100%; }
+    .wf-mobile { width: 340px; max-width: 100%; }
+    .wf-header {
+      background: #1c1f24;
+      border-bottom: 2px solid #3e434c;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 52px;
+    }
+    .wf-brand {
+      font-weight: 800;
+      font-size: 18px;
+      letter-spacing: .02em;
+      white-space: nowrap;
+    }
+    .wf-brand span { color: var(--red); }
+    .wf-menu {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      font-size: 12px;
+      color: #d6d9de;
+    }
+    .wf-menu .active {
+      color: #fff;
+      border-bottom: 2px solid var(--red);
+      padding-bottom: 2px;
+      font-weight: 700;
+    }
+    .wf-search {
+      background: #0f1114;
+      border: 1px solid #4a4f58;
+      color: #9aa0a8;
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      min-width: 150px;
+    }
+    .wf-icons { display: flex; gap: 10px; font-size: 16px; color: #d6d9de; }
+    .wf-body { padding: 16px; }
+    .wf-footer {
+      background: #171a1f;
+      border-top: 2px solid #3e434c;
+      padding: 16px;
+      color: #b8bdc6;
+      font-size: 11px;
+    }
+    .wf-footer .f-brand { font-weight: 700; color: #eee; font-size: 13px; margin-bottom: 4px; }
+    .wf-footer .f-links { margin: 8px 0; color: #d0d4db; }
+    .wf-footer .f-legal { margin-top: 10px; color: #9ea4ae; line-height: 1.5; }
+    .breadcrumb { font-size: 11px; color: #aeb4bd; margin-bottom: 10px; }
+    .breadcrumb b { color: #e8e8e8; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin: 18px 0 10px;
+    }
+    .section-head:first-child { margin-top: 0; }
+    .section-head h3 { margin: 0; font-size: 16px; color: #fff; }
+    .section-head .link { font-size: 12px; color: #ff8a8a; white-space: nowrap; }
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: #ff8a8a;
+      margin-bottom: 4px;
+    }
+    .ph {
+      background: linear-gradient(135deg, #2a2f37 0%, #3a404a 100%);
+      border: 1px solid #5a606a;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #9aa1ab;
+      font-size: 11px;
+      text-align: center;
+      padding: 6px;
+      position: relative;
+      overflow: hidden;
+    }
+    .ph::before, .ph::after {
+      content: "";
+      position: absolute;
+      background: #5a606a;
+      opacity: .5;
+    }
+    .ph::before { width: 140%; height: 1px; transform: rotate(28deg); }
+    .ph::after { width: 140%; height: 1px; transform: rotate(-28deg); }
+    .ph span { position: relative; background: rgba(42,47,55,.85); padding: 2px 6px; border-radius: 3px; z-index: 1; }
+    .btn {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--red); color: #fff; }
+    .btn-secondary { background: transparent; color: #f0f0f0; border-color: #7a808a; }
+    .btn-ghost { background: transparent; color: #ff9a9a; border-color: transparent; padding-left: 0; padding-right: 0; }
+    .btn-sm { padding: 5px 9px; font-size: 10px; }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      background: #3a1d1d;
+      color: #ffb0b0;
+      border: 1px solid #6a3030;
+    }
+    .badge-cat { background: var(--red); color: #fff; border-color: var(--red); text-transform: uppercase; letter-spacing: .04em; }
+    .badge-neutral { background: #2a2f36; color: #d6dbe2; border-color: #555b65; }
+    .badge-warn { background: #3a3218; color: #ffd98a; border-color: #7a6530; }
+    .muted { color: var(--muted); }
+    .small { font-size: 11px; }
+
+    /* Hero carousel */
+    .hero {
+      position: relative;
+      background: linear-gradient(100deg, #2a1a1a 0%, #3d2a2a 35%, #252a31 100%);
+      border: 1px solid #5a4a4a;
+      border-radius: 8px;
+      min-height: 240px;
+      padding: 28px 24px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(15,16,18,.88) 0%, rgba(15,16,18,.55) 45%, rgba(15,16,18,.2) 100%),
+        repeating-linear-gradient(135deg, #3a3032 0, #3a3032 10px, #2f2a2c 10px, #2f2a2c 20px);
+      color: #8a8f98;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 80px;
+      font-size: 13px;
+    }
+    .hero-bg span { background: rgba(0,0,0,.35); padding: 6px 10px; border-radius: 4px; border: 1px dashed #666; }
+    .hero-content { position: relative; max-width: 55%; }
+    .hero-content h3 { margin: 10px 0 8px; font-size: 28px; line-height: 1.15; color: #fff; }
+    .hero-content p { margin: 0 0 14px; color: #d6d8dc; font-size: 13px; max-width: 420px; }
+    .hero-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid #8a8f98;
+      background: rgba(0,0,0,.45);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      z-index: 2;
+    }
+    .hero-arrow.left { right: 70px; top: auto; bottom: 24px; transform: none; }
+    .hero-arrow.right { right: 24px; top: auto; bottom: 24px; transform: none; }
+    .dots { display: flex; gap: 8px; justify-content: center; padding: 10px 0 2px; }
+    .dot { width: 22px; height: 4px; border-radius: 2px; background: #5a5f68; }
+    .dot.active { background: var(--red); width: 28px; }
+
+    /* Cards / grids */
+    .grid { display: grid; gap: 14px; }
+    .grid-5 { grid-template-columns: repeat(5, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .card {
+      background: var(--surface);
+      border: 1px solid #444a54;
+      border-radius: 6px;
+      overflow: hidden;
+      min-width: 0;
+    }
+    .card .img { width: 100%; aspect-ratio: 1 / 1; }
+    .card .img.wide { aspect-ratio: 16 / 9; }
+    .card .body { padding: 10px; }
+    .card .title { font-weight: 700; font-size: 13px; color: #fff; margin: 0 0 4px; }
+    .card .meta { font-size: 11px; color: #b8bdc6; margin: 0 0 6px; line-height: 1.45; }
+    .card .actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 8px; }
+
+    .list-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid #333840;
+    }
+    .list-row:last-child { border-bottom: none; }
+    .list-row .thumb { width: 52px; height: 52px; flex: 0 0 52px; }
+    .list-row .info { flex: 1; min-width: 0; }
+    .list-row .title { font-weight: 700; font-size: 13px; color: #fff; }
+    .list-row .meta { font-size: 11px; color: #b8bdc6; }
+    .list-row .action { margin-left: auto; font-size: 11px; color: #ff9a9a; white-space: nowrap; }
+
+    /* Filters */
+    .filters {
+      background: #191c21;
+      border: 1px solid #3f454e;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .filter-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
+    .field { display: flex; flex-direction: column; gap: 4px; min-width: 140px; flex: 1; }
+    .field label { font-size: 11px; color: #cfd3da; }
+    .input {
+      background: #0f1114;
+      border: 1px solid #555b65;
+      color: #9aa0a8;
+      padding: 9px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      min-height: 36px;
+      display: flex;
+      align-items: center;
+    }
+    .filter-actions { display: flex; gap: 8px; align-items: flex-end; padding-bottom: 1px; }
+
+    /* Detail */
+    .detail-layout { display: grid; grid-template-columns: 280px 1fr; gap: 22px; }
+    .detail-cover { width: 100%; aspect-ratio: 1/1; }
+    .detail-title { font-size: 30px; margin: 0 0 6px; color: #fff; line-height: 1.15; }
+    .detail-by { margin: 0 0 10px; color: #d2d6dd; }
+    .detail-by a { color: #ff9a9a; }
+    .badges { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 14px; }
+    .desc { color: #d0d4db; margin: 0 0 16px; max-width: 700px; line-height: 1.6; font-size: 13px; }
+    .stack-actions { display: flex; flex-direction: column; gap: 10px; max-width: 280px; margin: 16px 0; }
+
+    /* Profile */
+    .profile-head { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 18px; }
+    .avatar { width: 120px; height: 120px; border-radius: 8px; flex: 0 0 120px; }
+    .profile-name { font-size: 28px; margin: 0 0 6px; color: #fff; }
+    .socials { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 0; margin: 10px 0 16px; border-bottom: 1px solid #444a54; }
+    .tab { padding: 10px 14px; font-size: 13px; color: #bfc4cd; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .tab.active { color: #fff; border-bottom-color: var(--red); font-weight: 700; }
+
+    /* Event */
+    .event-card .date { font-size: 12px; color: #ffb0b0; font-weight: 700; margin-bottom: 6px; }
+    .event-card .place { font-size: 11px; color: #b8bdc6; margin-bottom: 8px; }
+    .alert {
+      padding: 10px 12px;
+      border-radius: 4px;
+      font-size: 12px;
+      margin: 10px 0;
+      border: 1px solid #555;
+      background: #23262c;
+      color: #d8dbe0;
+    }
+    .alert-warn { background: #2f2918; border-color: #7a6530; color: #ffe6a6; }
+    .alert-error { background: #331c1c; border-color: #7a3a3a; color: #ffd0d0; }
+    .alert-info { background: #1e2630; border-color: #4a6078; color: #d6e8f8; }
+
+    /* Empty/error screen */
+    .center-state {
+      padding: 40px 24px;
+      text-align: center;
+      min-height: 320px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .center-state .icon {
+      width: 56px; height: 56px; border-radius: 50%;
+      border: 2px solid #7a4a4a; color: #ff9a9a;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; font-weight: 700; margin-bottom: 6px;
+    }
+    .center-state h3 { margin: 0; font-size: 24px; color: #fff; }
+    .center-state p { margin: 0; color: #c2c7cf; max-width: 420px; }
+    .center-state .actions { display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap; justify-content: center; }
+
+    /* State notes */
+    .state-notes {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .state-note {
+      background: #181b20;
+      border: 1px solid #3a3f48;
+      border-radius: 6px;
+      padding: 10px;
+      font-size: 11px;
+      color: #c8ccd3;
+    }
+    .state-note h4 { margin: 0 0 6px; font-size: 11px; color: #fff; text-transform: uppercase; letter-spacing: .04em; }
+    .state-note p { margin: 0; line-height: 1.5; }
+    .state-note.loading h4 { color: #b9d7ff; }
+    .state-note.empty h4 { color: #ffe09a; }
+    .state-note.success h4 { color: #b7e3b7; }
+    .state-note.error h4 { color: #ffb0b0; }
+
+    .notes {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: #171a1f;
+      border: 1px solid #343941;
+      border-left: 4px solid var(--red);
+      border-radius: 4px;
+      color: #cfd3da;
+      font-size: 12px;
+    }
+    .notes ul { margin: 6px 0 0; padding-left: 18px; }
+    .notes li { margin: 4px 0; }
+
+    .mobile-note { font-size: 11px; color: #aeb4bd; margin-top: 8px; max-width: 340px; }
+
+    @media (max-width: 1100px) {
+      .wf-desktop { width: 100%; }
+      .state-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-5 { grid-template-columns: repeat(3, 1fr); }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .doc-nav { position: static; }
+      .doc-header { position: static; }
+      .state-notes { grid-template-columns: 1fr; }
+      .detail-layout { grid-template-columns: 1fr; }
+      .profile-head { flex-direction: column; }
+      .hero { min-height: 280px; padding: 18px; }
+      .hero-content { max-width: 100%; }
+      .hero-content h3 { font-size: 22px; }
+      .hero-bg { padding-right: 20px; align-items: flex-start; padding-top: 18px; }
+      .grid-3, .grid-2, .grid-5, .grid-4 { grid-template-columns: 1fr 1fr; }
+      .wf-menu.desktop-only { display: none; }
+    }
+    @media (max-width: 420px) {
+      .grid-3, .grid-2, .grid-5, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="doc-header">
+    <h1>Wireframes visuais — Geek Music (MVP)</h1>
+    <p>Representação visual das telas descritas em <code>NAVEGACAO.md</code>. Wireframes de baixa/média fidelidade para alinhar estrutura, conteúdo, navegação e estados antes da implementação.</p>
+  </header>
+  <nav class="doc-nav" aria-label="Navegação do documento">
+    <a href="#globais">Globais</a>
+    <a href="#tela-1">1. Home</a>
+    <a href="#tela-2">2. Catálogo</a>
+    <a href="#tela-3">3. Detalhe da música</a>
+    <a href="#tela-4">4. Artistas</a>
+    <a href="#tela-5">5. Perfil do artista</a>
+    <a href="#tela-6">6. Lançamentos</a>
+    <a href="#tela-7">7. Eventos</a>
+    <a href="#tela-8">8. Não encontrado / erro</a>
+  </nav>
+
+  <main class="page">
+
+    <!-- GLOBAIS -->
+    <section class="screen" id="globais">
+      <div class="screen-title">
+        <h2>Elementos globais</h2>
+        <span class="file">includes/header.php · includes/footer.php</span>
+      </div>
+      <p class="screen-meta">Presentes em todas as telas públicas. O cabeçalho contém logo/link para Home, menu com página atual destacada e busca. O rodapé contém links e avisos legais obrigatórios.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <p class="frame-label">Desktop — cabeçalho + rodapé</p>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-menu">
+                <span class="active">Início</span>
+                <span>Músicas</span>
+                <span>Artistas</span>
+                <span>Lançamentos</span>
+                <span>Eventos</span>
+              </div>
+              <div class="wf-search">🔍 Buscar música, artista...</div>
+            </div>
+            <div class="wf-body" style="padding:24px 16px; color:#9aa0a8; text-align:center; border-bottom:1px dashed #3a3f47;">
+              [conteúdo da página]
+            </div>
+            <div class="wf-footer">
+              <div class="f-brand">GEEK MUSIC — Música geek em um só lugar</div>
+              <div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div>
+              <div class="f-legal">O Geek Music divulga conteúdos e eventos de terceiros. Não somos organizadores nem responsáveis pela venda de ingressos.<br>Não hospedamos áudio sem autorização. Os links levam às plataformas oficiais.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <p class="frame-label">Mobile — cabeçalho (fechado / aberto)</p>
+          <div class="wf wf-mobile" style="margin-bottom:12px;">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-icons"><span>🔍</span><span>☰</span></div>
+            </div>
+          </div>
+          <div class="wf wf-mobile">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-icons"><span>🔍</span><span>✕</span></div>
+            </div>
+            <div style="padding:12px 16px; border-bottom:2px solid #3e434c; background:#181b20;">
+              <div style="padding:10px 0; border-bottom:1px solid #333840; font-weight:700; color:#fff;">Início <span style="color:#ff8a8a; font-size:11px;">(atual)</span></div>
+              <div style="padding:10px 0; border-bottom:1px solid #333840;">Músicas</div>
+              <div style="padding:10px 0; border-bottom:1px solid #333840;">Artistas</div>
+              <div style="padding:10px 0; border-bottom:1px solid #333840;">Lançamentos</div>
+              <div style="padding:10px 0;">Eventos</div>
+            </div>
+          </div>
+          <p class="mobile-note">Menu mobile: abre/fecha pelo hambúrguer, fecha com Esc, clique fora ou ao navegar. Busca pode abrir abaixo do cabeçalho.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 1: HOME -->
+    <section class="screen" id="tela-1">
+      <div class="screen-title">
+        <h2>Tela 1 — Início (Home)</h2>
+        <span class="file">index.php</span>
+      </div>
+      <p class="screen-meta">Apresenta a plataforma e conduz à descoberta por destaques, recomendações, artistas, populares, lançamentos e eventos. Ordem fixa das seções conforme NAVEGACAO.md.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <p class="frame-label">Desktop</p>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-menu">
+                <span class="active">Início</span><span>Músicas</span><span>Artistas</span><span>Lançamentos</span><span>Eventos</span>
+              </div>
+              <div class="wf-search">🔍 Buscar música, artista...</div>
+            </div>
+            <div class="wf-body">
+              <div class="section-head" style="margin-top:0;">
+                <div>
+                  <div class="eyebrow">Novidades da semana</div>
+                  <h3>Destaques</h3>
+                </div>
+                <span class="link">Ver catálogo →</span>
+              </div>
+
+              <!-- Carrossel -->
+              <div class="hero" aria-label="Carrossel de destaques">
+                <div class="hero-bg"><span>[imagem de fundo do destaque]</span></div>
+                <div class="hero-content">
+                  <span class="badge badge-cat">Lançamento</span>
+                  <h3>Título do destaque em até duas linhas</h3>
+                  <p>Descrição curta e informativa do destaque, com no máximo duas linhas para manter legibilidade.</p>
+                  <span class="btn btn-primary">Ver lançamento →</span>
+                </div>
+                <div class="hero-arrow left">‹</div>
+                <div class="hero-arrow right">›</div>
+              </div>
+              <div class="dots" aria-label="Indicadores do carrossel">
+                <div class="dot active"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+              </div>
+
+              <!-- Recomendações -->
+              <div class="section-head">
+                <h3>Recomendações</h3>
+                <span class="link">Ver catálogo →</span>
+              </div>
+              <div class="grid grid-5">
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Artista<br>Gênero</p></div></div>
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Artista<br>Gênero</p></div></div>
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Artista<br>Gênero</p></div></div>
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Artista<br>Gênero</p></div></div>
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Artista<br>Gênero</p></div></div>
+              </div>
+
+              <!-- Artistas em destaque -->
+              <div class="section-head">
+                <h3>Artistas em destaque</h3>
+                <span class="link">Ver todos os artistas →</span>
+              </div>
+              <div class="grid grid-4">
+                <div class="card"><div class="ph img"><span>foto</span></div><div class="body"><p class="title">Nome do artista</p><p class="meta">rock, metal</p><span class="badge">Independente</span></div></div>
+                <div class="card"><div class="ph img"><span>foto</span></div><div class="body"><p class="title">Nome do artista</p><p class="meta">j-pop, anison</p></div></div>
+                <div class="card"><div class="ph img"><span>foto</span></div><div class="body"><p class="title">Nome do artista</p><p class="meta">game music</p><span class="badge">Independente</span></div></div>
+                <div class="card"><div class="ph img"><span>foto</span></div><div class="body"><p class="title">Nome do artista</p><p class="meta">synthwave</p></div></div>
+              </div>
+
+              <!-- Músicas populares -->
+              <div class="section-head">
+                <h3>Músicas populares</h3>
+                <span class="link">Ver catálogo →</span>
+              </div>
+              <div class="card" style="padding:0 12px;">
+                <div class="list-row"><div class="ph thumb"><span>capa</span></div><div class="info"><div class="title">Título da música</div><div class="meta">Artista · Gênero</div></div><div class="action">Ouvir ↗</div></div>
+                <div class="list-row"><div class="ph thumb"><span>capa</span></div><div class="info"><div class="title">Título da música</div><div class="meta">Artista · Gênero</div></div><div class="action">Ouvir ↗</div></div>
+                <div class="list-row"><div class="ph thumb"><span>capa</span></div><div class="info"><div class="title">Título da música</div><div class="meta">Artista · Gênero</div></div><div class="action">Ouvir ↗</div></div>
+              </div>
+              <p class="small muted" style="margin:8px 2px 0;">* Ordem editorial manual no MVP (sem contagem de reproduções/ranking automático).</p>
+
+              <!-- Lançamentos recentes -->
+              <div class="section-head">
+                <h3>Lançamentos recentes</h3>
+                <span class="link">Ver todos os lançamentos →</span>
+              </div>
+              <div class="grid grid-4">
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título do lançamento</p><p class="meta">Artista<br>Single · 10/05/2026</p><div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes</span></div></div></div>
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título do lançamento</p><p class="meta">Artista<br>EP · 02/05/2026</p><div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes</span></div></div></div>
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título do lançamento</p><p class="meta">Artista<br>Álbum · 28/04/2026</p><div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes</span></div></div></div>
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título do lançamento</p><p class="meta">Artista<br>Single · 20/04/2026</p><div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes</span></div></div></div>
+              </div>
+
+              <!-- Eventos -->
+              <div class="section-head">
+                <h3>Shows e eventos</h3>
+                <span class="link">Ver todos os eventos →</span>
+              </div>
+              <div class="grid grid-2">
+                <div class="card event-card"><div class="body"><div class="date">20/06/2026 · 19:00</div><p class="title">Nome do evento</p><p class="meta">Atração / Artista</p><p class="place">Local do evento · São Paulo/SP</p><span class="btn btn-secondary btn-sm">Mais informações ↗</span></div></div>
+                <div class="card event-card"><div class="body"><div class="date">05/07/2026 · 18:00</div><p class="title">Nome do evento</p><p class="meta">Atração / Artista</p><p class="place">Local do evento · Rio de Janeiro/RJ</p><span class="btn btn-secondary btn-sm">Mais informações ↗</span></div></div>
+              </div>
+              <div class="alert alert-warn" style="margin-top:12px;">O Geek Music apenas divulga eventos. Não somos organizadores nem responsáveis pela venda de ingressos.</div>
+            </div>
+            <div class="wf-footer">
+              <div class="f-brand">GEEK MUSIC — Música geek em um só lugar</div>
+              <div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div>
+              <div class="f-legal">O Geek Music divulga conteúdos e eventos de terceiros. Não somos organizadores nem responsáveis pela venda de ingressos.<br>Não hospedamos áudio sem autorização. Os links levam às plataformas oficiais.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <p class="frame-label">Mobile (resumo)</p>
+          <div class="wf wf-mobile">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-icons"><span>🔍</span><span>☰</span></div>
+            </div>
+            <div class="wf-body" style="padding:12px;">
+              <div class="eyebrow">Novidades da semana</div>
+              <h3 style="margin:0 0 10px; font-size:16px;">Destaques</h3>
+              <div class="hero" style="min-height:210px; padding:16px;">
+                <div class="hero-bg"><span>[imagem]</span></div>
+                <div class="hero-content" style="max-width:100%;">
+                  <span class="badge badge-cat">Lançamento</span>
+                  <h3 style="font-size:20px;">Título do destaque</h3>
+                  <p style="font-size:12px;">Descrição curta...</p>
+                  <span class="btn btn-primary btn-sm">Ver lançamento →</span>
+                </div>
+              </div>
+              <div class="dots"><div class="dot active"></div><div class="dot"></div><div class="dot"></div></div>
+
+              <div class="section-head"><h3 style="font-size:14px;">Recomendações</h3><span class="link">Ver catálogo</span></div>
+              <div style="display:flex; gap:10px; overflow:hidden;">
+                <div class="card" style="min-width:120px;"><div class="ph img" style="aspect-ratio:1/1;"><span>capa</span></div><div class="body"><p class="title" style="font-size:11px;">Título</p><p class="meta">Artista</p></div></div>
+                <div class="card" style="min-width:120px;"><div class="ph img" style="aspect-ratio:1/1;"><span>capa</span></div><div class="body"><p class="title" style="font-size:11px;">Título</p><p class="meta">Artista</p></div></div>
+              </div>
+
+              <div class="section-head"><h3 style="font-size:14px;">Músicas populares</h3></div>
+              <div class="card" style="padding:0 10px;">
+                <div class="list-row"><div class="ph thumb" style="width:44px;height:44px;flex-basis:44px;"><span>capa</span></div><div class="info"><div class="title" style="font-size:12px;">Título</div><div class="meta">Artista</div></div><div class="action">Ouvir ↗</div></div>
+                <div class="list-row"><div class="ph thumb" style="width:44px;height:44px;flex-basis:44px;"><span>capa</span></div><div class="info"><div class="title" style="font-size:12px;">Título</div><div class="meta">Artista</div></div><div class="action">Ouvir ↗</div></div>
+              </div>
+
+              <div class="section-head"><h3 style="font-size:14px;">Shows e eventos</h3></div>
+              <div class="card event-card"><div class="body"><div class="date">20/06/2026 · 19:00</div><p class="title">Nome do evento</p><p class="meta">Local · Cidade/UF</p></div></div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">GEEK MUSIC</div><div class="f-legal">Avisos legais resumidos no rodapé.</div></div>
+          </div>
+          <p class="mobile-note">No mobile: menu hambúrguer, carrossel por swipe (scroll-snap), seções em 1 coluna, trilhos horizontais para cards.</p>
+        </div>
+      </div>
+
+      <div class="state-notes">
+        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton no carrossel e em cada seção (ou carregamento do servidor).</p></div>
+        <div class="state-note empty"><h4>Vazio</h4><p>Carrossel: "Nenhum destaque publicado ainda." + [Ver catálogo]. Lançamentos/eventos: mensagem curta. Seções opcionais sem dados podem ser ocultadas.</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Seções na ordem definida, limites respeitados, CTAs e links funcionando.</p></div>
+        <div class="state-note error"><h4>Erro</h4><p>Erro parcial: aviso só na seção afetada + [Tentar novamente]. Erro total: mensagem geral + [Tentar novamente].</p></div>
+      </div>
+    </section> lockers
+    <!-- TELA 2: CATÁLOGO -->
+    <section class="screen" id="tela-2">
+      <div class="screen-title">
+        <h2>Tela 2 — Catálogo de músicas</h2>
+        <span class="file">pages/musicas.php</span>
+      </div>
+      <p class="screen-meta">Lista, busca e filtra músicas. Filtros por GET (persistem na URL). Consulta com prepared statements. Paginação de 12 itens.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <p class="frame-label">Desktop</p>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-menu"><span>Início</span><span class="active">Músicas</span><span>Artistas</span><span>Lançamentos</span><span>Eventos</span></div>
+              <div class="wf-search">🔍 Buscar música, artista...</div>
+            </div>
+            <div class="wf-body">
+              <div class="breadcrumb">Início › <b>Músicas</b></div>
+              <div class="section-head" style="margin-top:0;"><h3 style="font-size:24px;">Músicas</h3></div>
+
+              <div class="filters">
+                <div class="filter-row">
+                  <div class="field" style="flex:2; min-width:220px;">
+                    <label>Busca (música ou artista)</label>
+                    <div class="input">🔍 Ex.: Naruto, rock, artista...</div>
+                  </div>
+                  <div class="field">
+                    <label>Gênero</label>
+                    <div class="input">Todos ▾</div>
+                  </div>
+                  <div class="field">
+                    <label>Obra relacionada</label>
+                    <div class="input">Todas ▾</div>
+                  </div>
+                  <div class="field">
+                    <label>Ordem</label>
+                    <div class="input">Mais recentes ▾</div>
+                  </div>
+                  <div class="filter-actions">
+                    <span class="btn btn-primary">Filtrar</span>
+                    <span class="btn btn-secondary">Limpar filtros</span>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin: 0 0 10px; color:#cfd3da; font-size:12px;">Mostrando 12 músicas</div>
+              <div class="grid grid-3">
+                <div class="card">
+                  <div class="ph img"><span>capa / placeholder</span></div>
+                  <div class="body">
+                    <p class="title">Título da música</p>
+                    <p class="meta">Artista · Gênero<br>Obra: Naruto</p>
+                    <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>capa</span></div>
+                  <div class="body">
+                    <p class="title">Título da música</p>
+                    <p class="meta">Artista · Gênero<br>Obra: One Piece</p>
+                    <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>capa</span></div>
+                  <div class="body">
+                    <p class="title">Título da música</p>
+                    <p class="meta">Artista · Gênero<br>Obra: —</p>
+                    <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>capa</span></div>
+                  <div class="body">
+                    <p class="title">Título da música</p>
+                    <p class="meta">Artista · Gênero<br>Obra: Castlevania</p>
+                    <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>capa</span></div>
+                  <div class="body">
+                    <p class="title">Título da música</p>
+                    <p class="meta">Artista · Gênero<br>Obra: Jujutsu Kaisen</p>
+                    <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>capa</span></div>
+                  <div class="body">
+                    <p class="title">Título da música</p>
+                    <p class="meta">Artista · Gênero<br>Obra: Final Fantasy</p>
+                    <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="display:flex; gap:10px; justify-content:center; align-items:center; margin-top:18px; font-size:12px;">
+                <span class="btn btn-secondary btn-sm">← Anterior</span>
+                <span style="color:#fff; font-weight:700;">1</span>
+                <span class="muted">2</span>
+                <span class="muted">3</span>
+                <span class="btn btn-secondary btn-sm">Próxima →</span>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">GEEK MUSIC — Música geek em um só lugar</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="f-legal">Avisos legais no rodapé.</div></div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <p class="frame-label">Mobile</p>
+          <div class="wf wf-mobile">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-icons"><span>🔍</span><span>☰</span></div>
+            </div>
+            <div class="wf-body" style="padding:12px;">
+              <div class="breadcrumb">Início › <b>Músicas</b></div>
+              <h3 style="margin:0 0 10px; font-size:20px;">Músicas</h3>
+              <div class="filters">
+                <div class="field" style="margin-bottom:8px;"><label>Busca</label><div class="input">🔍 Buscar música/artista...</div></div>
+                <div class="field" style="margin-bottom:8px;"><label>Gênero</label><div class="input">Todos ▾</div></div>
+                <div class="field" style="margin-bottom:8px;"><label>Obra relacionada</label><div class="input">Todas ▾</div></div>
+                <div style="display:flex; gap:8px;"><span class="btn btn-primary btn-sm">Filtrar</span><span class="btn btn-secondary btn-sm">Limpar</span></div>
+              </div>
+              <div class="small muted" style="margin-bottom:8px;">12 músicas</div>
+              <div class="card" style="margin-bottom:10px;">
+                <div class="ph img wide"><span>capa</span></div>
+                <div class="body">
+                  <p class="title">Título da música</p>
+                  <p class="meta">Artista · Gênero<br>Obra: Naruto</p>
+                  <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="ph img wide"><span>capa</span></div>
+                <div class="body">
+                  <p class="title">Título da música</p>
+                  <p class="meta">Artista · Gênero</p>
+                  <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="state-notes">
+        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton de 6 cards + "Carregando músicas..."</p></div>
+        <div class="state-note empty"><h4>Vazio / sem resultado</h4><p>Sem registros: "Ainda não há músicas cadastradas...". Busca vazia: "Nenhuma música encontrada para “termo”..." + [Limpar filtros].</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Grade de cards + contador ("Mostrando 12 músicas" / "3 músicas encontradas para “anime”"). URL mantém filtros.</p></div>
+        <div class="state-note error"><h4>Erro</h4><p>Validação: "Digite um termo com pelo menos 2 caracteres." Consulta: "Não foi possível carregar o catálogo..." + [Tentar novamente].</p></div>
+      </div>
+    </section>
+
+    <!-- TELA 3: DETALHE DA MÚSICA -->
+    <section class="screen" id="tela-3">
+      <div class="screen-title">
+        <h2>Tela 3 — Detalhe da música</h2>
+        <span class="file">pages/musica.php?id=...</span>
+      </div>
+      <p class="screen-meta">Mostra todos os dados da música e o caminho para ouvi-la legalmente. Links externos abrem em nova aba.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <p class="frame-label">Desktop</p>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-menu"><span>Início</span><span class="active">Músicas</span><span>Artistas</span><span>Lançamentos</span><span>Eventos</span></div>
+              <div class="wf-search">🔍 Buscar música, artista...</div>
+            </div>
+            <div class="wf-body">
+              <div class="breadcrumb">Início › Músicas › <b>Título da música</b></div>
+              <div class="detail-layout">
+                <div>
+                  <div class="ph detail-cover"><span>capa da música<br>(placeholder se ausente)</span></div>
+                </div>
+                <div>
+                  <h1 class="detail-title">Título da música</h1>
+                  <p class="detail-by">por <a href="#">Nome do Artista</a></p>
+                  <div class="badges">
+                    <span class="badge badge-neutral">rock</span>
+                    <span class="badge badge-neutral">Anime: Naruto</span>
+                    <span class="badge badge-neutral">Álbum: Nome · 2024</span>
+                  </div>
+                  <p class="desc">Descrição curta da música, contexto da obra relacionada e informações relevantes para o fã. Texto com até ~600 caracteres, exibido apenas quando houver.</p>
+
+                  <div class="stack-actions">
+                    <span class="btn btn-primary">Ouvir no Spotify ↗</span>
+                    <span class="btn btn-secondary">Ouvir no YouTube ↗</span>
+                    <span class="btn btn-secondary">Ouvir no Deezer ↗</span>
+                  </div>
+
+                  <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <span class="btn btn-secondary">Ver artista</span>
+                    <span class="btn btn-ghost">← Voltar ao catálogo</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">GEEK MUSIC — Música geek em um só lugar</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="f-legal">Avisos legais no rodapé.</div></div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <p class="frame-label">Mobile</p>
+          <div class="wf wf-mobile">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-icons"><span>🔍</span><span>☰</span></div>
+            </div>
+            <div class="wf-body" style="padding:12px;">
+              <div class="breadcrumb">Início › Músicas › <b>Título</b></div>
+              <div class="ph" style="width:100%; aspect-ratio:1/1; margin-bottom:12px;"><span>capa</span></div>
+              <h1 style="font-size:24px; margin:0 0 6px;">Título da música</h1>
+              <p class="detail-by" style="margin-bottom:8px;">por <a href="#">Nome do Artista</a></p>
+              <div class="badges"><span class="badge badge-neutral">rock</span><span class="badge badge-neutral">Anime: Naruto</span></div>
+              <p class="desc" style="font-size:12px;">Descrição curta da música...</p>
+              <div class="stack-actions" style="max-width:none;">
+                <span class="btn btn-primary">Ouvir no Spotify ↗</span>
+                <span class="btn btn-secondary">Ouvir no YouTube ↗</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <span class="btn btn-secondary btn-sm">Ver artista</span>
+                <span class="btn btn-ghost btn-sm">← Voltar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="state-notes">
+        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton do cabeçalho + blocos. "Carregando música..."</p></div>
+        <div class="state-note empty"><h4>Sem link / ID ausente</h4><p>Sem link: "Link para ouvir ainda não disponível." ID ausente: redireciona para catálogo com aviso.</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Dados completos, badges, descrição e botões de ouvir no Spotify/YouTube/Deezer etc.</p></div>
+        <div class="state-note error"><h4>Não encontrado / erro</h4><p>ID inválido/inexistente: "Não encontramos esta música." + [Ir para o catálogo]. Erro: "Não foi possível carregar esta música..." + [Tentar novamente].</p></div>
+      </div>
+    </section>
+
+    <!-- TELA 4: ARTISTAS -->
+    <section class="screen" id="tela-4">
+      <div class="screen-title">
+        <h2>Tela 4 — Artistas</h2>
+        <span class="file">pages/artistas.php</span>
+      </div>
+      <p class="screen-meta">Lista artistas cadastrados. Busca opcional por nome (2–60 caracteres).</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <p class="frame-label">Desktop</p>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-menu"><span>Início</span><span>Músicas</span><span class="active">Artistas</span><span>Lançamentos</span><span>Eventos</span></div>
+              <div class="wf-search">🔍 Buscar música, artista...</div>
+            </div>
+            <div class="wf-body">
+              <div class="breadcrumb">Início › <b>Artistas</b></div>
+              <div class="section-head" style="margin-top:0;"><h3 style="font-size:24px;">Artistas</h3></div>
+              <div class="filters">
+                <div class="filter-row">
+                  <div class="field" style="max-width:420px;"><label>Buscar artista</label><div class="input">🔍 Nome do artista...</div></div>
+                  <div class="filter-actions"><span class="btn btn-primary">Buscar</span><span class="btn btn-secondary">Limpar</span></div>
+                </div>
+              </div>
+              <div style="margin: 0 0 10px; color:#cfd3da; font-size:12px;">8 artistas</div>
+              <div class="grid grid-4">
+                <div class="card">
+                  <div class="ph img"><span>foto / inicial</span></div>
+                  <div class="body">
+                    <p class="title">Nome do artista</p>
+                    <p class="meta">4 músicas<br>rock, metal</p>
+                    <span class="badge">Independente</span>
+                    <div class="actions"><span class="btn btn-ghost btn-sm">Ver perfil →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>foto / inicial</span></div>
+                  <div class="body">
+                    <p class="title">Nome do artista</p>
+                    <p class="meta">2 músicas<br>j-pop</p>
+                    <div class="actions"><span class="btn btn-ghost btn-sm">Ver perfil →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>foto / inicial</span></div>
+                  <div class="body">
+                    <p class="title">Nome do artista</p>
+                    <p class="meta">7 músicas<br>anison</p>
+                    <span class="badge">Independente</span>
+                    <div class="actions"><span class="btn btn-ghost btn-sm">Ver perfil →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>foto / inicial</span></div>
+                  <div class="body">
+                    <p class="title">Nome do artista</p>
+                    <p class="meta">5 músicas<br>game music</p>
+                    <div class="actions"><span class="btn btn-ghost btn-sm">Ver perfil →</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">GEEK MUSIC — Música geek em um só lugar</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="f-legal">Avisos legais no rodapé.</div></div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <p class="frame-label">Mobile</p>
+          <div class="wf wf-mobile">
+            <div class="wf-header"><div class="wf-brand">GEEK <span>MUSIC</span></div><div class="wf-icons"><span>🔍</span><span>☰</span></div></div>
+            <div class="wf-body" style="padding:12px;">
+              <div class="breadcrumb">Início › <b>Artistas</b></div>
+              <h3 style="margin:0 0 10px; font-size:20px;">Artistas</h3>
+              <div class="filters">
+                <div class="field" style="margin-bottom:8px;"><label>Buscar artista</label><div class="input">🔍 Nome do artista...</div></div>
+                <div style="display:flex; gap:8px;"><span class="btn btn-primary btn-sm">Buscar</span><span class="btn btn-secondary btn-sm">Limpar</span></div>
+              </div>
+              <div class="card" style="margin-bottom:10px;">
+                <div style="display:flex; gap:10px; padding:10px; align-items:center;">
+                  <div class="ph" style="width:72px;height:72px;flex:0 0 72px;"><span>foto</span></div>
+                  <div>
+                    <p class="title">Nome do artista</p>
+                    <p class="meta">4 músicas · rock, metal</p>
+                    <span class="badge" style="margin-top:4px;">Independente</span>
+                    <div style="margin-top:6px;"><span class="btn btn-ghost btn-sm">Ver perfil →</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div style="display:flex; gap:10px; padding:10px; align-items:center;">
+                  <div class="ph" style="width:72px;height:72px;flex:0 0 72px;"><span>foto</span></div>
+                  <div>
+                    <p class="title">Nome do artista</p>
+                    <p class="meta">2 músicas · j-pop</p>
+                    <div style="margin-top:6px;"><span class="btn btn-ghost btn-sm">Ver perfil →</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="state-notes">
+        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton de cards. "Carregando artistas..."</p></div>
+        <div class="state-note empty"><h4>Vazio</h4><p>Sem registros: "Ainda não há artistas cadastrados." Busca vazia: "Nenhum artista encontrado para “termo”."</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Grade de cards + contador ("8 artistas").</p></div>
+        <div class="state-note error"><h4>Erro</h4><p>"Não foi possível carregar os artistas. Tente novamente." + [Tentar novamente].</p></div>
+      </div>
+    </section>
+
+    <!-- TELA 5: PERFIL DO ARTISTA -->
+    <section class="screen" id="tela-5">
+      <div class="screen-title">
+        <h2>Tela 5 — Perfil do artista</h2>
+        <span class="file">pages/artista.php?id=...</span>
+      </div>
+      <p class="screen-meta">Apresenta o artista e reúne suas músicas. Mostra links oficiais externos e, opcionalmente, outros artistas para continuar navegando.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <p class="frame-label">Desktop</p>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-menu"><span>Início</span><span>Músicas</span><span class="active">Artistas</span><span>Lançamentos</span><span>Eventos</span></div>
+              <div class="wf-search">🔍 Buscar música, artista...</div>
+            </div>
+            <div class="wf-body">
+              <div class="breadcrumb">Início › Artistas › <b>Nome do artista</b></div>
+              <div class="profile-head">
+                <div class="ph avatar"><span>foto</span></div>
+                <div style="flex:1;">
+                  <h1 class="profile-name">Nome do artista</h1>
+                  <div class="badges" style="margin-bottom:8px;">
+                    <span class="badge badge-neutral">rock</span>
+                    <span class="badge badge-neutral">metal</span>
+                    <span class="badge">Independente</span>
+                  </div>
+                  <p class="desc" style="margin-bottom:8px;">Bio curta do artista. Texto de apresentação com foco na identidade musical e conexão com a cultura geek.</p>
+                  <div class="socials">
+                    <span class="btn btn-secondary btn-sm">Site ↗</span>
+                    <span class="btn btn-secondary btn-sm">Instagram ↗</span>
+                    <span class="btn btn-secondary btn-sm">YouTube ↗</span>
+                    <span class="btn btn-secondary btn-sm">Spotify ↗</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="section-head">
+                <h3>Músicas (4)</h3>
+                <span class="link">Ver todas as músicas</span>
+              </div>
+              <div class="grid grid-3">
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Gênero · Obra: Naruto</p><div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div></div></div>
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Gênero · Obra: —</p><div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div></div></div>
+                <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Gênero · Obra: Bleach</p><div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div></div></div>
+              </div>
+
+              <div class="section-head">
+                <h3>Outros artistas</h3>
+                <span class="muted small">(opcional)</span>
+              </div>
+              <div class="grid grid-4">
+                <div class="card"><div class="ph img" style="aspect-ratio:1/1;"><span>foto</span></div><div class="body"><p class="title">Outro artista</p><p class="meta">gênero</p></div></div>
+                <div class="card"><div class="ph img" style="aspect-ratio:1/1;"><span>foto</span></div><div class="body"><p class="title">Outro artista</p><p class="meta">gênero</p></div></div>
+                <div class="card"><div class="ph img" style="aspect-ratio:1/1;"><span>foto</span></div><div class="body"><p class="title">Outro artista</p><p class="meta">gênero</p></div></div>
+              </div>
+
+              <div style="margin-top:18px;"><span class="btn btn-ghost">← Voltar aos artistas</span></div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">GEEK MUSIC — Música geek em um só lugar</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="f-legal">Avisos legais no rodapé.</div></div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <p class="frame-label">Mobile</p>
+          <div class="wf wf-mobile">
+            <div class="wf-header"><div class="wf-brand">GEEK <span>MUSIC</span></div><div class="wf-icons"><span>🔍</span><span>☰</span></div></div>
+            <div class="wf-body" style="padding:12px;">
+              <div class="breadcrumb">Início › Artistas › <b>Nome</b></div>
+              <div style="display:flex; gap:12px; align-items:flex-start; margin-bottom:12px;">
+                <div class="ph" style="width:84px;height:84px;flex:0 0 84px;"><span>foto</span></div>
+                <div>
+                  <h1 style="font-size:20px; margin:0 0 4px;">Nome do artista</h1>
+                  <div class="small muted">rock · metal</div>
+                  <div style="margin-top:6px;"><span class="badge">Independente</span></div>
+                </div>
+              </div>
+              <p class="desc" style="font-size:12px;">Bio curta do artista...</p>
+              <div class="socials" style="margin-bottom:14px;">
+                <span class="btn btn-secondary btn-sm">Site ↗</span>
+                <span class="btn btn-secondary btn-sm">YouTube ↗</span>
+                <span class="btn btn-secondary btn-sm">Spotify ↗</span>
+              </div>
+              <div class="section-head"><h3 style="font-size:15px;">Músicas (4)</h3></div>
+              <div class="card" style="margin-bottom:10px;">
+                <div class="body">
+                  <p class="title">Título da música</p>
+                  <p class="meta">Gênero · Obra</p>
+                  <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div>
+                </div>
+              </div>
+              <span class="btn btn-ghost btn-sm">← Voltar aos artistas</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="state-notes">
+        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton do cabeçalho + cards. "Carregando artista..."</p></div>
+        <div class="state-note empty"><h4>Vazio</h4><p>Sem músicas: "Este artista ainda não tem músicas cadastradas." Sem links oficiais: bloco oculto.</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Perfil completo + links oficiais + lista de músicas do artista.</p></div>
+        <div class="state-note error"><h4>Não encontrado / erro</h4><p>ID inválido: "Não encontramos este artista." + [Ver todos os artistas]. Erro: aviso + [Tentar novamente].</p></div>
+      </div>
+    </section>
+
+    <!-- TELA 6: LANÇAMENTOS -->
+    <section class="screen" id="tela-6">
+      <div class="screen-title">
+        <h2>Tela 6 — Lançamentos e novos artistas</h2>
+        <span class="file">pages/lancamentos.php</span>
+      </div>
+      <p class="screen-meta">Divulga novidades de música geek. Abas/seções: "Lançamentos" e "Novos artistas" (estado na URL: <code>?tipo=novos</code>).</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <p class="frame-label">Desktop (aba Lançamentos)</p>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-menu"><span>Início</span><span>Músicas</span><span>Artistas</span><span class="active">Lançamentos</span><span>Eventos</span></div>
+              <div class="wf-search">🔍 Buscar música, artista...</div>
+            </div>
+            <div class="wf-body">
+              <div class="breadcrumb">Início › <b>Lançamentos</b></div>
+              <div class="section-head" style="margin-top:0;"><h3 style="font-size:24px;">Lançamentos e novos artistas</h3></div>
+              <div class="tabs">
+                <div class="tab active">Lançamentos</div>
+                <div class="tab">Novos artistas</div>
+              </div>
+              <div class="grid grid-4">
+                <div class="card">
+                  <div class="ph img"><span>capa</span></div>
+                  <div class="body">
+                    <p class="title">Título do lançamento</p>
+                    <p class="meta">Artista<br>Single · 10/05/2026</p>
+                    <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Ver detalhes →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>capa</span></div>
+                  <div class="body">
+                    <p class="title">Título do lançamento</p>
+                    <p class="meta">Artista<br>EP · 02/05/2026</p>
+                    <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Ver detalhes →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>capa</span></div>
+                  <div class="body">
+                    <p class="title">Título do lançamento</p>
+                    <p class="meta">Artista<br>Álbum · 28/04/2026</p>
+                    <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Ver detalhes →</span></div>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="ph img"><span>capa</span></div>
+                  <div class="body">
+                    <p class="title">Título do lançamento</p>
+                    <p class="meta">Artista<br>Single · 20/04/2026</p>
+                    <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Ver detalhes →</span></div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top:22px; padding-top:16px; border-top:1px dashed #444;">
+                <div class="small muted" style="margin-bottom:8px;">Visualização da aba "Novos artistas" (mesma página, estado por URL):</div>
+                <div class="tabs">
+                  <div class="tab">Lançamentos</div>
+                  <div class="tab active">Novos artistas</div>
+                </div>
+                <div class="grid grid-3">
+                  <div class="card">
+                    <div class="ph img"><span>foto</span></div>
+                    <div class="body">
+                      <p class="title">Nome do artista</p>
+                      <p class="meta">Gênero</p>
+                      <p class="meta" style="color:#d8dbe0;">"Frase curta de apresentação do artista..."</p>
+                      <div class="actions"><span class="btn btn-ghost btn-sm">Ver perfil →</span></div>
+                    </div>
+                  </div>
+                  <div class="card">
+                    <div class="ph img"><span>foto</span></div>
+                    <div class="body">
+                      <p class="title">Nome do artista</p>
+                      <p class="meta">Gênero</p>
+                      <p class="meta" style="color:#d8dbe0;">"Frase curta de apresentação do artista..."</p>
+                      <div class="actions"><span class="btn btn-ghost btn-sm">Ver perfil →</span></div>
+                    </div>
+                  </div>
+                  <div class="card">
+                    <div class="ph img"><span>foto</span></div>
+                    <div class="body">
+                      <p class="title">Nome do artista</p>
+                      <p class="meta">Gênero</p>
+                      <p class="meta" style="color:#d8dbe0;">"Frase curta de apresentação do artista..."</p>
+                      <div class="actions"><span class="btn btn-ghost btn-sm">Ver perfil →</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">GEEK MUSIC — Música geek em um só lugar</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="f-legal">Avisos legais no rodapé.</div></div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <p class="frame-label">Mobile</p>
+          <div class="wf wf-mobile">
+            <div class="wf-header"><div class="wf-brand">GEEK <span>MUSIC</span></div><div class="wf-icons"><span>🔍</span><span>☰</span></div></div>
+            <div class="wf-body" style="padding:12px;">
+              <div class="breadcrumb">Início › <b>Lançamentos</b></div>
+              <h3 style="margin:0 0 8px; font-size:20px;">Lançamentos e novos artistas</h3>
+              <div class="tabs"><div class="tab active">Lançamentos</div><div class="tab">Novos artistas</div></div>
+              <div class="card">
+                <div class="ph img wide"><span>capa</span></div>
+                <div class="body">
+                  <p class="title">Título do lançamento</p>
+                  <p class="meta">Artista<br>Single · 10/05/2026</p>
+                  <div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="state-notes">
+        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton das duas seções/abas. "Carregando novidades..."</p></div>
+        <div class="state-note empty"><h4>Vazio</h4><p>"Nenhum lançamento divulgado no momento." (na aba ativa).</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Lista ordenada por data (mais recente primeiro). Aba ativa refletida na URL.</p></div>
+        <div class="state-note error"><h4>Erro</h4><p>"Não foi possível carregar os lançamentos. Tente novamente." + [Tentar novamente].</p></div>
+      </div>
+    </section>
+
+    <!-- TELA 7: EVENTOS -->
+    <section class="screen" id="tela-7">
+      <div class="screen-title">
+        <h2>Tela 7 — Shows e eventos</h2>
+        <span class="file">pages/eventos.php</span>
+      </div>
+      <p class="screen-meta">Divulga eventos com informações verificáveis. Ordem padrão: data crescente (próximos primeiro). Eventos passados ficam ao final/ocultos com selo.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <p class="frame-label">Desktop</p>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-menu"><span>Início</span><span>Músicas</span><span>Artistas</span><span>Lançamentos</span><span class="active">Eventos</span></div>
+              <div class="wf-search">🔍 Buscar música, artista...</div>
+            </div>
+            <div class="wf-body">
+              <div class="breadcrumb">Início › <b>Eventos</b></div>
+              <div class="section-head" style="margin-top:0;"><h3 style="font-size:24px;">Shows e eventos</h3></div>
+              <div class="alert alert-warn">O Geek Music apenas divulga eventos. Não somos organizadores nem responsáveis pela venda de ingressos.</div>
+
+              <div class="grid grid-2">
+                <div class="card event-card">
+                  <div class="body">
+                    <div class="date">20/06/2026 · 19:00</div>
+                    <p class="title" style="font-size:16px;">Nome do evento</p>
+                    <p class="meta">Atração / Artista</p>
+                    <p class="place">Local do evento · São Paulo/SP</p>
+                    <p class="meta">Descrição curta do evento com informações úteis ao público.</p>
+                    <div class="actions">
+                      <span class="btn btn-primary btn-sm">Mais informações ↗</span>
+                      <span class="btn btn-secondary btn-sm">Ver artista</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="card event-card">
+                  <div class="body">
+                    <div class="date">12/07/2026 · 20:00</div>
+                    <p class="title" style="font-size:16px;">Nome do evento</p>
+                    <p class="meta">Atração / Artista</p>
+                    <p class="place">Local do evento · Curitiba/PR</p>
+                    <p class="meta">Descrição curta do evento.</p>
+                    <div class="actions">
+                      <span class="btn btn-primary btn-sm">Ingressos ↗</span>
+                      <span class="btn btn-secondary btn-sm">Ver artista</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="card event-card" style="opacity:.85;">
+                  <div class="body">
+                    <div style="display:flex; justify-content:space-between; gap:10px; align-items:flex-start;">
+                      <div class="date">05/05/2026 · 18:00</div>
+                      <span class="badge badge-warn">Evento passado</span>
+                    </div>
+                    <p class="title" style="font-size:16px;">Nome do evento</p>
+                    <p class="meta">Atração / Artista</p>
+                    <p class="place">Local do evento · Recife/PE</p>
+                    <div class="alert alert-info" style="margin:8px 0 0;">Link oficial ainda não disponível.</div>
+                  </div>
+                </div>
+                <div class="card event-card">
+                  <div class="body">
+                    <div class="date">30/08/2026 · 17:00</div>
+                    <p class="title" style="font-size:16px;">Nome do evento</p>
+                    <p class="meta">Atração / Artista</p>
+                    <p class="place">Local do evento · Belo Horizonte/MG</p>
+                    <p class="meta">Descrição curta do evento.</p>
+                    <div class="actions">
+                      <span class="btn btn-primary btn-sm">Mais informações ↗</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">GEEK MUSIC — Música geek em um só lugar</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="f-legal">Avisos legais no rodapé.</div></div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <p class="frame-label">Mobile</p>
+          <div class="wf wf-mobile">
+            <div class="wf-header"><div class="wf-brand">GEEK <span>MUSIC</span></div><div class="wf-icons"><span>🔍</span><span>☰</span></div></div>
+            <div class="wf-body" style="padding:12px;">
+              <div class="breadcrumb">Início › <b>Eventos</b></div>
+              <h3 style="margin:0 0 8px; font-size:20px;">Shows e eventos</h3>
+              <div class="alert alert-warn" style="font-size:11px;">O Geek Music apenas divulga eventos. Não somos organizadores nem responsáveis pela venda de ingressos.</div>
+              <div class="card event-card" style="margin-bottom:10px;">
+                <div class="body">
+                  <div class="date">20/06/2026 · 19:00</div>
+                  <p class="title">Nome do evento</p>
+                  <p class="meta">Atração / Artista</p>
+                  <p class="place">Local · São Paulo/SP</p>
+                  <div class="actions"><span class="btn btn-primary btn-sm">Mais informações ↗</span></div>
+                </div>
+              </div>
+              <div class="card event-card">
+                <div class="body">
+                  <div style="display:flex; justify-content:space-between; gap:8px;"><div class="date">05/05/2026 · 18:00</div><span class="badge badge-warn">Passado</span></div>
+                  <p class="title">Nome do evento</p>
+                  <p class="meta">Atração · Recife/PE</p>
+                  <div class="small muted">Link oficial ainda não disponível.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="state-notes">
+        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton de cards. "Carregando eventos..."</p></div>
+        <div class="state-note empty"><h4>Vazio</h4><p>"Nenhum evento divulgado no momento. Volte em breve." Evento sem link: "Link oficial ainda não disponível."</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Cards ordenados por data crescente. Selo "Evento passado" aplicado automaticamente.</p></div>
+        <div class="state-note error"><h4>Erro</h4><p>"Não foi possível carregar os eventos. Tente novamente." + [Tentar novamente].</p></div>
+      </div>
+    </section>
+
+    <!-- TELA 8: NÃO ENCONTRADO / ERRO -->
+    <section class="screen" id="tela-8">
+      <div class="screen-title">
+        <h2>Tela 8 — Não encontrado / erro</h2>
+        <span class="file">includes/ (bloco reutilizável) · 404 / 500</span>
+      </div>
+      <p class="screen-meta">Usada para ID inválido, página inexistente ou falha de conexão. Nunca exibe erro fatal do PHP, stack trace ou detalhes técnicos.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <p class="frame-label">Desktop — 404 / conteúdo não encontrado</p>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">GEEK <span>MUSIC</span></div>
+              <div class="wf-menu"><span>Início</span><span>Músicas</span><span>Artistas</span><span>Lançamentos</span><span>Eventos</span></div>
+              <div class="wf-search">🔍 Buscar música, artista...</div>
+            </div>
+            <div class="wf-body">
+              <div class="center-state">
+                <div class="icon">!</div>
+                <h3>Não encontramos esta música.</h3>
+                <p>O conteúdo que você procurou não existe, foi removido ou o endereço está incorreto.</p>
+                <div class="actions">
+                  <span class="btn btn-primary">Ir para o catálogo</span>
+                  <span class="btn btn-secondary">Voltar para a Home</span>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">GEEK MUSIC — Música geek em um só lugar</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="f-legal">Avisos legais no rodapé.</div></div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <p class="frame-label">Mobile — variação erro de sistema</p>
+          <div class="wf wf-mobile">
+            <div class="wf-header"><div class="wf-brand">GEEK <span>MUSIC</span></div><div class="wf-icons"><span>🔍</span><span>☰</span></div></div>
+            <div class="wf-body">
+              <div class="center-state" style="padding:28px 16px; min-height:260px;">
+                <div class="icon">!</div>
+                <h3 style="font-size:20px;">Não foi possível carregar o conteúdo.</h3>
+                <p style="font-size:12px;">Tente novamente em alguns instantes.</p>
+                <div class="actions">
+                  <span class="btn btn-primary btn-sm">Tentar novamente</span>
+                  <span class="btn btn-secondary btn-sm">Voltar para a Home</span>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">GEEK MUSIC</div></div>
+          </div>
+          <p class="mobile-note">Variações: "Página não encontrada" (404) · "Não encontramos esta música/artista" (ID inválido) · "Não foi possível carregar..." (erro de sistema).</p>
+        </div>
+      </div>
+
+      <div class="state-notes">
+        <div class="state-note empty"><h4>404 / não encontrado</h4><p>"Página não encontrada" ou "Não encontramos esta música/artista". Ações: Ir para o catálogo / Ver todos os artistas / Voltar para a Home.</p></div>
+        <div class="state-note error"><h4>500 / erro de sistema</h4><p>"Não foi possível carregar o conteúdo agora. Tente novamente." Sem detalhes técnicos. Botão [Tentar novamente].</p></div>
+        <div class="state-note loading"><h4>Regra técnica</h4><p>Nenhum ID inválido pode gerar erro fatal do PHP, página em branco ou stack trace visível.</p></div>
+        <div class="state-note success"><h4>Saída segura</h4><p>Sempre oferecer caminho de volta (catálogo, listagem ou Home).</p></div>
+      </div>
+    </section>
+
+    <section class="screen" id="notas" style="border-bottom:none; margin-bottom:0;">
+      <div class="screen-title">
+        <h2>Notas de fidelidade ao NAVEGACAO.md</h2>
+      </div>
+      <div class="notes">
+        <strong>Cobertura:</strong>
+        <ul>
+          <li>8 telas do MVP representadas (Home, Catálogo, Detalhe da música, Artistas, Perfil do artista, Lançamentos/novos artistas, Eventos, Não encontrado/erro).</li>
+          <li>Elementos globais incluídos: cabeçalho (logo, menu, busca, hambúrguer mobile), rodapé e avisos legais.</li>
+          <li>Componentes-chave representados: carrossel com indicadores/setas/CTA, filtros do catálogo, cards de música/artista/lançamento/evento, breadcrumb, abas de lançamentos, selo de evento passado, estados de erro/vazio.</li>
+          <li>Fora do MVP (login, favoritos, player, ranking automático, recomendações personalizadas) não geram botões ativos.</li>
+          <li>Links externos marcados com ↗ (nova aba + <code>rel="noopener noreferrer"</code> na implementação).</li>
+          <li>Paleta visual do wireframe alinhada à identidade Geek Music (preto/cinza/vermelho/branco), conforme DESIGN.md.</li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+</body>
+</html>
