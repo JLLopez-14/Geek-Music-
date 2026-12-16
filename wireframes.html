@@ -456,6 +456,89 @@
     @media (max-width: 420px) {
       .grid-3, .grid-2, .grid-5, .grid-4 { grid-template-columns: 1fr; }
     }
+    .nav-sep { color: #666; padding: 0 4px; font-size: 12px; }
+    .eyebrow { color: #ff8f8f; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+    .form-card { border: 1px solid var(--line); background: #171a1f; border-radius: var(--radius); padding: 16px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .field { margin-bottom: 12px; }
+    .field label, .field-label { display: block; font-size: 12px; color: #ddd; margin-bottom: 6px; font-weight: 600; }
+    .req { color: #ff8f8f; }
+    .input, .input-select, .input-area { width: 100%; border: 1px solid #555b66; background: #111418; color: #f2f2f2; border-radius: 4px; padding: 10px 12px; font-size: 13px; min-height: 42px; }
+    .input-area { min-height: 96px; resize: vertical; }
+    .input-muted { color: #8d939d; }
+    .input-error { border-color: #d93636; background: #1a1213; }
+    .help { margin-top: 5px; font-size: 11px; color: var(--muted); line-height: 1.45; }
+    .error-msg { margin-top: 5px; font-size: 11px; color: #ff9a9a; line-height: 1.45; }
+    .check-row { display: flex; gap: 10px; align-items: flex-start; font-size: 12px; color: #ddd; margin: 10px 0; line-height: 1.5; }
+    .check-row input { margin-top: 2px; accent-color: #d93636; }
+    .radio-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 6px; }
+    .radio-row label { display: flex; gap: 8px; align-items: center; font-size: 13px; color: #ddd; font-weight: 400; }
+    .radio-row input { accent-color: #d93636; }
+    .status-badge { display: inline-block; padding: 5px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; border: 1px solid #666; color: #eee; background: #20242a; }
+    .status-pending { border-color: #8a7a4a; color: #f3deb0; background: #2a2418; }
+    .status-approved, .status-published { border-color: #5a8a63; color: #d7f0db; background: #18241b; }
+    .status-rejected { border-color: #a04a4a; color: #ffd2d2; background: #2a1717; }
+    .alert { border: 1px solid var(--line); background: #1a1d22; padding: 12px 14px; border-radius: 6px; font-size: 12px; color: #ddd; line-height: 1.55; margin: 10px 0; }
+    .alert-error { border-color: #a04a4a; background: #241617; }
+    .alert-success { border-color: #5a8a63; background: #162019; }
+    .alert-warn { border-color: #8a7a4a; background: #252116; }
+    .alert-info { border-color: #666; background: #1a1d22; }
+    .criteria-list { list-style: none; padding: 0; margin: 10px 0; }
+    .criteria-list li { padding: 10px 0; border-bottom: 1px solid #333; font-size: 12px; color: #ddd; display: flex; gap: 10px; align-items: flex-start; }
+    .criteria-list li:last-child { border-bottom: 0; }
+    .criteria-icon { width: 20px; height: 20px; border: 1px solid #777; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; color: #bbb; flex-shrink: 0; }
+    .criteria-icon.ok { border-color: #6aa176; color: #d7f0db; }
+    .criteria-icon.no { border-color: #c45b5b; color: #ffd2d2; }
+    .criteria-icon.wait { border-color: #b7a06a; color: #f3deb0; }
+    .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    .stat-card { border: 1px solid var(--line); background: #171a1f; border-radius: 6px; padding: 14px; }
+    .stat-card .num { font-size: 24px; font-weight: 800; color: #fff; }
+    .stat-card .lbl { font-size: 11px; color: var(--muted); margin-top: 4px; }
+    .table { border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+    .table-head, .table-row { display: grid; gap: 10px; padding: 10px 12px; align-items: center; }
+    .table-head { background: #20242a; font-size: 11px; color: #d0d4da; font-weight: 700; border-bottom: 1px solid var(--line); }
+    .table-row { font-size: 12px; color: #ddd; border-bottom: 1px solid #2f343c; background: #171a1f; }
+    .table-row:last-child { border-bottom: 0; }
+    .table-admin { grid-template-columns: 1.4fr 1fr .8fr .8fr 1.2fr; }
+    .table-songs { grid-template-columns: 1.6fr .8fr .8fr 1fr; }
+    .action-link { color: #ffb0b0; font-size: 12px; text-decoration: underline; cursor: pointer; }
+    .muted { color: var(--muted); }
+    .upload-box { border: 1px dashed #777; background: #14171b; border-radius: 6px; padding: 18px; text-align: center; color: #cfd3da; min-height: 120px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+    .upload-box .upload-icon { font-size: 24px; color: #bbb; }
+    .avatar { width: 72px; height: 72px; border-radius: 50%; border: 1px solid #777; background: #2a2f37; display: flex; align-items: center; justify-content: center; color: #bbb; font-size: 12px; flex-shrink: 0; }
+    .profile-top { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
+    .divider { height: 1px; background: #333; margin: 16px 0; }
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .mini-note { font-size: 11px; color: var(--muted); margin-top: 8px; }
+    .link-inline { color: #ffb0b0; text-decoration: underline; }
+    .btn-block { width: 100%; text-align: center; }
+    .state-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 14px; }
+    .state-card { border: 1px solid var(--line); background: #171a1f; border-radius: 6px; padding: 14px; }
+    .state-card h4 { margin: 0 0 8px; font-size: 14px; }
+    .state-card p { margin: 0; font-size: 12px; color: #ccc; line-height: 1.55; }
+    .kpi-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 10px 0; }
+    .kpi { border: 1px solid #444; background: #1b1f25; border-radius: 6px; padding: 10px 12px; min-width: 120px; }
+    .kpi .kpi-num { font-size: 20px; font-weight: 800; color: #fff; }
+    .kpi .kpi-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+    .panel-layout { display: grid; grid-template-columns: 240px 1fr; gap: 16px; }
+    .panel-nav { border: 1px solid var(--line); background: #171a1f; border-radius: 6px; padding: 12px; }
+    .panel-nav a { display: block; padding: 10px 10px; color: #ddd; font-size: 13px; border-radius: 4px; border: 1px solid transparent; margin-bottom: 4px; }
+    .panel-nav a.active { background: #2a1b1d; border-color: #6a3a3f; color: #fff; }
+    .panel-main { min-width: 0; }
+    .detail-split { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; }
+    .mobile-stack .form-grid, .mobile-stack .state-grid, .mobile-stack .admin-stats, .mobile-stack .detail-split, .mobile-stack .panel-layout { grid-template-columns: 1fr; }
+    .mobile-stack .table-head { display: none; }
+    .mobile-stack .table-row { grid-template-columns: 1fr; gap: 6px; }
+    .mobile-stack .table-row > div::before { content: attr(data-label); display: block; font-size: 10px; color: #aaa; margin-bottom: 2px; text-transform: uppercase; letter-spacing: .04em; }
+    .tag { display: inline-block; padding: 4px 8px; border: 1px solid #555; border-radius: 999px; font-size: 10px; color: #ddd; margin: 2px 4px 2px 0; }
+    .tag-red { border-color: #8b3a3f; color: #ffd6d6; background: #2a1719; }
+    @media (max-width: 1100px) {
+      .form-grid, .state-grid, .admin-stats, .detail-split, .panel-layout { grid-template-columns: 1fr; }
+      .table-head { display: none; }
+      .table-row { grid-template-columns: 1fr; gap: 6px; }
+      .table-row > div::before { content: attr(data-label); display: block; font-size: 10px; color: #aaa; margin-bottom: 2px; text-transform: uppercase; letter-spacing: .04em; }
+    }
   </style>
 </head>
 <body>
@@ -473,6 +556,14 @@
     <a href="#tela-6">6. Lançamentos</a>
     <a href="#tela-7">7. Eventos</a>
     <a href="#tela-8">8. Não encontrado / erro</a>
+    <span class="nav-sep" aria-hidden="true">|</span>
+    <a href="#tela-a1">A1. Cadastro</a>
+    <a href="#tela-a2">A2. Login</a>
+    <a href="#tela-a3">A3. Avaliação</a>
+    <a href="#tela-a4">A4. Painel artista</a>
+    <a href="#tela-a5">A5. Publicar música</a>
+    <a href="#tela-a6">A6. Editar perfil</a>
+    <a href="#tela-a7">A7. Admin</a>
   </nav>
 
   <main class="page">
@@ -1482,6 +1573,628 @@
       </div>
     </section>
 
-  </main>
+  
+    <!-- ========================================================= -->
+    <!-- TELAS PLANEJADAS - CONTA, ARTISTA E ADMINISTRAÇÃO (A1-A7) -->
+    <!-- ========================================================= -->
+
+    <!-- TELA A1: CADASTRO DE ARTISTA -->
+    <section class="screen" id="tela-a1">
+      <div class="screen-title">
+        <h2>A1 - Cadastro de artista</h2>
+        <span class="file">pages/cadastro-artista.php (planejado, pós-MVP)</span>
+      </div>
+      <p class="screen-meta">Solicitação de conta para avaliação administrativa. Regras obrigatórias visíveis no formulário: <strong>2 critérios de alcance</strong> (10 mil visualizações em uma música E 5 mil inscritos no YouTube) e <strong>músicas com IA não são aceitas</strong>. O cadastro não publica conteúdo automaticamente.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <div class="frame-label">Desktop - 1440 px (formulário)</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">Geek <span>Music</span></div>
+              <nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav>
+              <div class="wf-search">Buscar música, artista ou obra...</div>
+              <div class="wf-icons">Entrar</div>
+            </div>
+            <div class="wf-body">
+              <div class="section-head"><div><p class="eyebrow">Área do artista</p><h2 style="margin:0 0 6px">Criar conta de artista</h2><p class="sub">Envie sua solicitação para avaliação da administração. A aprovação do artista é necessária antes de publicar músicas.</p></div></div>
+              <div class="alert alert-info"><strong>Critérios obrigatórios:</strong> ter pelo menos 1 música com 10.000 visualizações E canal no YouTube com 5.000 inscritos. Os dois critérios são obrigatórios. Músicas produzidas com IA não são aceitas.</div>
+              <div class="form-card">
+                <div class="form-grid">
+                  <div class="field"><label>Nome artístico <span class="req">*</span></label><div class="input">Ex.: LZ</div></div>
+                  <div class="field"><label>E-mail <span class="req">*</span></label><div class="input">voce@exemplo.com</div></div>
+                  <div class="field"><label>Senha <span class="req">*</span></label><div class="input input-muted">Mínimo 8 caracteres</div></div>
+                  <div class="field"><label>Confirmar senha <span class="req">*</span></label><div class="input input-muted">Repita a senha</div></div>
+                  <div class="field"><label>Link do canal no YouTube <span class="req">*</span></label><div class="input">https://youtube.com/@seucanal</div><div class="help">Usado para comprovar os 5.000 inscritos.</div></div>
+                  <div class="field"><label>Link da música com 10 mil+ visualizações <span class="req">*</span></label><div class="input">https://youtube.com/watch?v=...</div><div class="help">Link público para a administração verificar as visualizações.</div></div>
+                  <div class="field full"><label>Links de plataformas externas (opcional)</label><div class="input">Spotify, Deezer, SoundCloud, Instagram...</div></div>
+                  <div class="field full"><span class="field-label">Você utilizou IA na produção musical? <span class="req">*</span></span>
+                    <div class="radio-row"><label><input type="radio" name="ia1"> Não</label><label><input type="radio" name="ia1"> Sim</label></div>
+                    <div class="help">Músicas produzidas com IA não são aceitas. A declaração falsa pode levar à rejeição ou suspensão.</div>
+                  </div>
+                  <div class="field full">
+                    <label class="check-row"><input type="checkbox"> Declaro que as informações e links são verdadeiros e permitem a verificação pela administração. <span class="req">*</span></label>
+                    <label class="check-row"><input type="checkbox"> Li e aceito as regras da plataforma Geek Music. <span class="req">*</span></label>
+                  </div>
+                </div>
+                <div class="h-row" style="margin-top:8px"><span class="btn btn-red">Enviar solicitação</span><span class="btn btn-dark">Cancelar</span><span class="mini-note">Já tem conta? <span class="link-inline">Entrar</span></span></div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">Geek Music</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="legal">© 2026 Geek Music. Divulgação de conteúdos de terceiros. Links levam às plataformas oficiais.</div></div>
+          </div>
+
+          <div style="height:16px"></div>
+          <div class="frame-label">Desktop - estado de erro de validação</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span></div><nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav><div class="wf-search">Buscar...</div><div class="wf-icons">Entrar</div></div>
+            <div class="wf-body" style="max-width:760px">
+              <p class="eyebrow">Área do artista</p><h2 style="margin:0 0 12px">Criar conta de artista</h2>
+              <div class="alert alert-error"><strong>Não foi possível enviar.</strong> Corrija os campos destacados abaixo.</div>
+              <div class="form-card">
+                <div class="field"><label>Link do canal no YouTube <span class="req">*</span></label><div class="input input-error">youtube.com/canal</div><div class="error-msg">Informe uma URL válida do canal do YouTube.</div></div>
+                <div class="field"><label>Link da música com 10 mil+ visualizações <span class="req">*</span></label><div class="input input-error"></div><div class="error-msg">Este campo é obrigatório.</div></div>
+                <div class="field"><span class="field-label">Você utilizou IA na produção musical? <span class="req">*</span></span>
+                  <div class="radio-row"><label><input type="radio" name="ia1e"> Não</label><label><input type="radio" name="ia1e" checked> Sim</label></div>
+                  <div class="error-msg">Músicas produzidas com IA não são aceitas na plataforma.</div>
+                </div>
+                <label class="check-row"><input type="checkbox"> Aceito as regras da plataforma. <span class="req">*</span></label>
+                <div class="error-msg">Você precisa aceitar as regras para continuar.</div>
+                <div class="h-row" style="margin-top:12px"><span class="btn btn-red">Enviar solicitação</span><span class="btn btn-dark">Cancelar</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <div class="frame-label">Mobile - 390 px</div>
+          <div class="wf wf-mobile mobile-stack">
+            <div class="m-header"><div class="wf-brand">Geek <span>Music</span></div><div class="m-header-icons">☰</div></div>
+            <div class="wf-body">
+              <p class="eyebrow">Área do artista</p><h2 style="margin:0 0 6px;font-size:22px">Criar conta</h2>
+              <p class="sub" style="margin-bottom:10px">Solicite aprovação para publicar suas músicas no Geek Music.</p>
+              <div class="alert alert-info" style="font-size:11px"><strong>Obrigatório:</strong> 1 música com 10 mil views E canal com 5 mil inscritos. IA não é aceita.</div>
+              <div class="form-card" style="padding:12px">
+                <div class="field"><label>Nome artístico <span class="req">*</span></label><div class="input">Seu nome artístico</div></div>
+                <div class="field"><label>E-mail <span class="req">*</span></label><div class="input">voce@exemplo.com</div></div>
+                <div class="field"><label>Senha <span class="req">*</span></label><div class="input input-muted">Mínimo 8 caracteres</div></div>
+                <div class="field"><label>Confirmar senha <span class="req">*</span></label><div class="input input-muted">Repita a senha</div></div>
+                <div class="field"><label>Canal no YouTube <span class="req">*</span></label><div class="input">https://youtube.com/@...</div><div class="help">Comprova 5 mil inscritos.</div></div>
+                <div class="field"><label>Música com 10 mil+ views <span class="req">*</span></label><div class="input">https://youtube.com/watch?v=...</div><div class="help">Comprova 10 mil visualizações.</div></div>
+                <div class="field"><span class="field-label">Usou IA na produção musical? <span class="req">*</span></span>
+                  <div class="radio-row"><label><input type="radio" name="ia1m"> Não</label><label><input type="radio" name="ia1m"> Sim</label></div>
+                </div>
+                <label class="check-row"><input type="checkbox"> <span>Declaro que os links são verdadeiros. <span class="req">*</span></span></label>
+                <label class="check-row"><input type="checkbox"> <span>Aceito as regras da plataforma. <span class="req">*</span></span></label>
+                <span class="btn btn-red btn-block" style="margin-top:8px">Enviar solicitação</span>
+                <div class="mini-note" style="text-align:center">Já tem conta? <span class="link-inline">Entrar</span></div>
+              </div>
+            </div>
+            <div class="m-footer"><div class="f-brand">Geek Music</div><div class="f-links">Início · Músicas · Artistas<br>Eventos · Lançamentos</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA A2: LOGIN -->
+    <section class="screen" id="tela-a2">
+      <div class="screen-title">
+        <h2>A2 - Login</h2>
+        <span class="file">pages/login.php (planejado, pós-MVP)</span>
+      </div>
+      <p class="screen-meta">Acesso para artistas e administração. O resultado do login direciona conforme o perfil/status: artista pendente/rejeitado vai para acompanhamento (A3), artista aprovado para o painel (A4) e admin para o painel administrativo (A7).</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <div class="frame-label">Desktop - 1440 px</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header">
+              <div class="wf-brand">Geek <span>Music</span></div>
+              <nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav>
+              <div class="wf-search">Buscar música, artista ou obra...</div>
+              <div class="wf-icons">Entrar</div>
+            </div>
+            <div class="wf-body" style="max-width:560px; margin: 10px auto 0;">
+              <div class="form-card">
+                <p class="eyebrow">Conta</p>
+                <h2 style="margin:0 0 6px">Entrar</h2>
+                <p class="sub" style="margin-bottom:16px">Acesse sua conta de artista ou administração.</p>
+                <div class="field"><label>E-mail</label><div class="input">voce@exemplo.com</div></div>
+                <div class="field"><label>Senha</label><div class="input input-muted">Sua senha</div></div>
+                <div class="h-row" style="justify-content:space-between; margin-bottom:14px"><label class="check-row" style="margin:0"><input type="checkbox"> <span>Lembrar de mim</span></label><span class="link-inline" style="font-size:12px">Esqueci minha senha</span></div>
+                <span class="btn btn-red btn-block">Entrar</span>
+                <div class="divider"></div>
+                <p class="mini-note" style="text-align:center;margin:0">Ainda não é artista aprovado? <span class="link-inline">Criar conta de artista</span></p>
+              </div>
+              <div class="alert alert-error" style="margin-top:14px"><strong>E-mail ou senha inválidos.</strong> Verifique os dados e tente novamente.</div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">Geek Music</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="legal">© 2026 Geek Music. Não hospedamos áudio sem autorização.</div></div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <div class="frame-label">Mobile - 390 px</div>
+          <div class="wf wf-mobile">
+            <div class="m-header"><div class="wf-brand">Geek <span>Music</span></div><div class="m-header-icons">☰</div></div>
+            <div class="wf-body">
+              <div class="form-card" style="padding:14px">
+                <p class="eyebrow">Conta</p>
+                <h2 style="margin:0 0 6px;font-size:22px">Entrar</h2>
+                <p class="sub" style="margin-bottom:14px">Acesse sua conta de artista ou administração.</p>
+                <div class="field"><label>E-mail</label><div class="input">voce@exemplo.com</div></div>
+                <div class="field"><label>Senha</label><div class="input input-muted">Sua senha</div></div>
+                <div style="text-align:right;margin:-4px 0 12px"><span class="link-inline" style="font-size:12px">Esqueci minha senha</span></div>
+                <span class="btn btn-red btn-block">Entrar</span>
+                <div class="divider"></div>
+                <p class="mini-note" style="text-align:center;margin:0">Novo por aqui? <span class="link-inline">Criar conta de artista</span></p>
+              </div>
+            </div>
+            <div class="m-footer"><div class="f-brand">Geek Music</div><div class="f-links">Início · Músicas · Artistas</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TELA A3: ACOMPANHAMENTO DA AVALIAÇÃO -->
+    <section class="screen" id="tela-a3">
+      <div class="screen-title">
+        <h2>A3 - Acompanhamento da avaliação</h2>
+        <span class="file">pages/status-cadastro.php (planejado, pós-MVP)</span>
+      </div>
+      <p class="screen-meta">Área do artista após login. Mostra a solicitação recebida, status (pendente/aprovado/rejeitado), critérios avaliados e próximo passo. Artista não aprovado não publica conteúdo. A rejeição sempre exibe motivo.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <div class="frame-label">Desktop - estado PENDENTE</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span></div><nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav><div class="wf-search">Buscar...</div><div class="wf-icons">Olá, LZ · Sair</div></div>
+            <div class="wf-body" style="max-width:900px">
+              <p class="eyebrow">Área do artista</p>
+              <div class="h-row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0 0 6px">Acompanhamento do cadastro</h2><p class="sub">Solicitação recebida em 14/12/2026.</p></div><span class="status-badge status-pending">Pendente</span></div>
+              <div class="alert alert-warn" style="margin-top:14px"><strong>Sua solicitação está em análise.</strong> A administração vai verificar os links e os critérios obrigatórios. Você será avisado pelo status desta página.</div>
+              <div class="form-card">
+                <h3 style="margin:0 0 10px;font-size:16px">Critérios avaliados</h3>
+                <ul class="criteria-list">
+                  <li><span class="criteria-icon wait">…</span><div><strong>1 música com 10.000 visualizações</strong><div class="mini-note">Link enviado: youtube.com/watch?v=exemplo • aguardando verificação</div></div></li>
+                  <li><span class="criteria-icon wait">…</span><div><strong>Canal no YouTube com 5.000 inscritos</strong><div class="mini-note">Link enviado: youtube.com/@lzoficial • aguardando verificação</div></div></li>
+                  <li><span class="criteria-icon ok">✓</span><div><strong>Declaração sobre uso de IA</strong><div class="mini-note">Informado: "Não utilizei IA na produção musical". Músicas com IA não são aceitas.</div></div></li>
+                  <li><span class="criteria-icon ok">✓</span><div><strong>Regras da plataforma aceitas</strong><div class="mini-note">Aceite registrado no envio.</div></div></li>
+                </ul>
+                <div class="divider"></div>
+                <p class="mini-note" style="margin:0"><strong>Próximo passo:</strong> aguarde a avaliação. Enquanto estiver pendente, você não pode publicar músicas.</p>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">Geek Music</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="legal">© 2026 Geek Music.</div></div>
+          </div>
+
+          <div style="height:16px"></div>
+          <div class="frame-label">Desktop - estado APROVADO</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span></div><nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav><div class="wf-search">Buscar...</div><div class="wf-icons">Olá, LZ · Sair</div></div>
+            <div class="wf-body" style="max-width:900px">
+              <p class="eyebrow">Área do artista</p>
+              <div class="h-row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0 0 6px">Cadastro aprovado</h2><p class="sub">Decisão registrada em 15/12/2026.</p></div><span class="status-badge status-approved">Aprovado</span></div>
+              <div class="alert alert-success" style="margin-top:14px"><strong>Seu cadastro foi aprovado.</strong> Você já pode acessar o painel e publicar suas músicas diretamente.</div>
+              <div class="form-card">
+                <ul class="criteria-list">
+                  <li><span class="criteria-icon ok">✓</span><div><strong>1 música com 10.000 visualizações</strong><div class="mini-note">Comprovado pela administração.</div></div></li>
+                  <li><span class="criteria-icon ok">✓</span><div><strong>Canal no YouTube com 5.000 inscritos</strong><div class="mini-note">Comprovado pela administração.</div></div></li>
+                  <li><span class="criteria-icon ok">✓</span><div><strong>Declaração de IA</strong><div class="mini-note">Sem uso de IA declarado.</div></div></li>
+                </ul>
+                <div class="h-row" style="margin-top:8px"><span class="btn btn-red">Ir para o painel do artista</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="height:16px"></div>
+          <div class="frame-label">Desktop - estado REJEITADO</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span></div><nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav><div class="wf-search">Buscar...</div><div class="wf-icons">Olá, LZ · Sair</div></div>
+            <div class="wf-body" style="max-width:900px">
+              <p class="eyebrow">Área do artista</p>
+              <div class="h-row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0 0 6px">Cadastro não aprovado</h2><p class="sub">Decisão registrada em 15/12/2026.</p></div><span class="status-badge status-rejected">Rejeitado</span></div>
+              <div class="alert alert-error" style="margin-top:14px"><strong>Seu cadastro foi rejeitado.</strong> Veja o motivo abaixo.</div>
+              <div class="form-card">
+                <ul class="criteria-list">
+                  <li><span class="criteria-icon ok">✓</span><div><strong>1 música com 10.000 visualizações</strong><div class="mini-note">Comprovado.</div></div></li>
+                  <li><span class="criteria-icon no">✕</span><div><strong>Canal no YouTube com 5.000 inscritos</strong><div class="mini-note">Não comprovado no momento da verificação.</div></div></li>
+                  <li><span class="criteria-icon ok">✓</span><div><strong>Declaração de IA</strong><div class="mini-note">Sem uso de IA declarado.</div></div></li>
+                </ul>
+                <div class="divider"></div>
+                <div class="field"><span class="field-label">Motivo da rejeição (administração)</span><div class="input-area" style="min-height:72px">O canal informado apresenta 3.200 inscritos no momento da verificação. Os dois critérios são obrigatórios: 10 mil visualizações em uma música E 5 mil inscritos no canal. Você pode reenviar a solicitação quando atingir o critério.</div></div>
+                <div class="h-row"><span class="btn btn-red">Editar e reenviar solicitação</span><span class="btn btn-dark">Voltar ao início</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <div class="frame-label">Mobile - 390 px (pendente / rejeitado)</div>
+          <div class="wf wf-mobile mobile-stack">
+            <div class="m-header"><div class="wf-brand">Geek <span>Music</span></div><div class="m-header-icons">Sair</div></div>
+            <div class="wf-body">
+              <p class="eyebrow">Área do artista</p>
+              <div class="h-row" style="justify-content:space-between"><h2 style="margin:0;font-size:22px">Avaliação</h2><span class="status-badge status-pending">Pendente</span></div>
+              <p class="sub" style="margin:8px 0 12px">Solicitação recebida em 14/12/2026.</p>
+              <div class="alert alert-warn"><strong>Em análise.</strong> Você não pode publicar músicas até a aprovação.</div>
+              <div class="form-card" style="padding:12px">
+                <ul class="criteria-list">
+                  <li><span class="criteria-icon wait">…</span><div><strong>10 mil views em 1 música</strong><div class="mini-note">Aguardando verificação</div></div></li>
+                  <li><span class="criteria-icon wait">…</span><div><strong>5 mil inscritos no YouTube</strong><div class="mini-note">Aguardando verificação</div></div></li>
+                  <li><span class="criteria-icon ok">✓</span><div><strong>Declaração de IA: Não</strong></div></li>
+                </ul>
+              </div>
+              <div class="divider"></div>
+              <div class="h-row" style="justify-content:space-between"><h3 style="margin:0;font-size:16px">Exemplo rejeitado</h3><span class="status-badge status-rejected">Rejeitado</span></div>
+              <div class="alert alert-error" style="margin-top:10px"><strong>Motivo:</strong> canal com 3.200 inscritos (mínimo 5.000). Os dois critérios são obrigatórios.</div>
+              <span class="btn btn-red btn-block">Editar e reenviar</span>
+            </div>
+            <div class="m-footer"><div class="f-brand">Geek Music</div><div class="f-links">Ajuda · Sair</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TELA A4: PAINEL DO ARTISTA -->
+    <section class="screen" id="tela-a4">
+      <div class="screen-title">
+        <h2>A4 - Painel do artista aprovado</h2>
+        <span class="file">pages/painel-artista.php (planejado, pós-MVP)</span>
+      </div>
+      <p class="screen-meta">Disponível apenas para artista com cadastro aprovado. Aqui o artista publica músicas diretamente (sem aprovação individual por música), gerencia seu catálogo e acessa a edição de perfil. A seleção de destaques da Home continua sendo da administração.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <div class="frame-label">Desktop - 1440 px</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span></div><nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav><div class="wf-search">Buscar...</div><div class="wf-icons">Olá, LZ · Sair</div></div>
+            <div class="wf-body">
+              <div class="panel-layout">
+                <aside class="panel-nav">
+                  <div class="profile-top" style="margin-bottom:10px"><div class="avatar">LZ</div><div><div style="font-weight:700">LZ</div><div class="mini-note">Artista aprovado</div></div></div>
+                  <a class="active">Visão geral</a>
+                  <a>Minhas músicas</a>
+                  <a>Cadastrar música</a>
+                  <a>Editar perfil</a>
+                  <a>Sair</a>
+                </aside>
+                <div class="panel-main">
+                  <div class="h-row" style="justify-content:space-between;align-items:flex-start"><div><p class="eyebrow">Painel do artista</p><h2 style="margin:0 0 6px">Olá, LZ</h2><p class="sub">Seu cadastro está aprovado. Você pode publicar músicas diretamente.</p></div><span class="btn btn-red">+ Cadastrar nova música</span></div>
+                  <div class="kpi-row">
+                    <div class="kpi"><div class="kpi-num">12</div><div class="kpi-lbl">Músicas publicadas</div></div>
+                    <div class="kpi"><div class="kpi-num">4.2k</div><div class="kpi-lbl">Cliques em links</div></div>
+                    <div class="kpi"><div class="kpi-num">Aprovado</div><div class="kpi-lbl">Status da conta</div></div>
+                  </div>
+                  <div class="alert alert-success"><strong>Publicação direta ativa.</strong> Ao cadastrar uma música, ela fica disponível publicamente sem aprovação administrativa individual.</div>
+                  <div class="section-head"><div><h3 style="margin:0">Minhas músicas publicadas</h3></div><a class="link-more">Ver perfil público →</a></div>
+                  <div class="table">
+                    <div class="table-head table-songs"><div>Música</div><div>Gênero</div><div>Status</div><div>Ações</div></div>
+                    <div class="table-row table-songs"><div data-label="Música"><strong>Naruto Type Beat</strong><div class="mini-note">Anime: Naruto • Publicada em 10/12/2026</div></div><div data-label="Gênero">Trap</div><div data-label="Status"><span class="status-badge status-published">Publicada</span></div><div data-label="Ações"><span class="action-link">Visualizar</span> · <span class="action-link">Editar</span></div></div>
+                    <div class="table-row table-songs"><div data-label="Música"><strong>Level Up</strong><div class="mini-note">Jogo: RPG • Publicada em 02/12/2026</div></div><div data-label="Gênero">Rock</div><div data-label="Status"><span class="status-badge status-published">Publicada</span></div><div data-label="Ações"><span class="action-link">Visualizar</span> · <span class="action-link">Editar</span></div></div>
+                    <div class="table-row table-songs"><div data-label="Música"><strong>Boss Fight</strong><div class="mini-note">Jogo: Dark Souls • Publicada em 20/11/2026</div></div><div data-label="Gênero">Metal</div><div data-label="Status"><span class="status-badge status-published">Publicada</span></div><div data-label="Ações"><span class="action-link">Visualizar</span> · <span class="action-link">Editar</span></div></div>
+                  </div>
+                  <div class="divider"></div>
+                  <div class="form-card">
+                    <h3 style="margin:0 0 8px;font-size:16px">Informações básicas do perfil</h3>
+                    <p class="mini-note" style="margin:0 0 10px">Nome artístico: LZ • Gêneros: Trap, Rap geek • Canais: YouTube, Spotify</p>
+                    <span class="btn btn-dark">Editar perfil</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">Geek Music</div><div class="f-links">Painel do artista · Publicar música · Editar perfil</div><div class="legal">© 2026 Geek Music.</div></div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <div class="frame-label">Mobile - 390 px</div>
+          <div class="wf wf-mobile mobile-stack">
+            <div class="m-header"><div class="wf-brand">Geek <span>Music</span></div><div class="m-header-icons">Sair</div></div>
+            <div class="wf-body">
+              <p class="eyebrow">Painel do artista</p>
+              <div class="profile-top"><div class="avatar">LZ</div><div><h2 style="margin:0;font-size:22px">LZ</h2><div class="mini-note"><span class="status-badge status-approved">Aprovado</span></div></div></div>
+              <span class="btn btn-red btn-block">+ Cadastrar nova música</span>
+              <div class="kpi-row" style="margin-top:12px"><div class="kpi" style="min-width:0;flex:1"><div class="kpi-num">12</div><div class="kpi-lbl">Publicadas</div></div><div class="kpi" style="min-width:0;flex:1"><div class="kpi-num">4.2k</div><div class="kpi-lbl">Cliques</div></div></div>
+              <div class="alert alert-success">Publicação direta ativa (sem aprovação por música).</div>
+              <h3 style="margin:0 0 8px;font-size:16px">Minhas músicas</h3>
+              <div class="table">
+                <div class="table-row table-songs"><div data-label="Música"><strong>Naruto Type Beat</strong><div class="mini-note">Trap • Naruto</div></div><div data-label="Status"><span class="status-badge status-published">Publicada</span></div><div data-label="Ações"><span class="action-link">Visualizar</span> · <span class="action-link">Editar</span></div></div>
+                <div class="table-row table-songs"><div data-label="Música"><strong>Level Up</strong><div class="mini-note">Rock • RPG</div></div><div data-label="Status"><span class="status-badge status-published">Publicada</span></div><div data-label="Ações"><span class="action-link">Visualizar</span> · <span class="action-link">Editar</span></div></div>
+              </div>
+              <span class="btn btn-dark btn-block" style="margin-top:12px">Editar perfil</span>
+            </div>
+            <div class="m-footer"><div class="f-brand">Geek Music</div><div class="f-links">Painel · Sair</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA A5: CADASTRO E PUBLICAÇÃO DE MÚSICA -->
+    <section class="screen" id="tela-a5">
+      <div class="screen-title">
+        <h2>A5 - Cadastro e publicação de música</h2>
+        <span class="file">pages/nova-musica.php (planejado, pós-MVP)</span>
+      </div>
+      <p class="screen-meta">Formulário do artista aprovado. A música é publicada diretamente após o envio válido — <strong>não existe aprovação administrativa individual por música</strong>. IA deve ser declarada e músicas com IA não são aceitas.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <div class="frame-label">Desktop - 1440 px</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span></div><nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav><div class="wf-search">Buscar...</div><div class="wf-icons">Olá, LZ · Sair</div></div>
+            <div class="wf-body">
+              <p class="eyebrow">Painel do artista</p>
+              <h2 style="margin:0 0 6px">Cadastrar nova música</h2>
+              <p class="sub">Preencha os dados e publique. A música ficará disponível publicamente após o envio.</p>
+              <div class="detail-split" style="margin-top:14px">
+                <div class="form-card">
+                  <div class="field"><label>Título <span class="req">*</span></label><div class="input">Ex.: Naruto Type Beat</div></div>
+                  <div class="field"><label>Descrição</label><div class="input-area">Fale sobre a música, inspiração, contexto geek...</div></div>
+                  <div class="form-grid">
+                    <div class="field"><label>Gênero musical <span class="req">*</span></label><div class="input-select">Trap ▾</div></div>
+                    <div class="field"><label>Tipo de lançamento</label><div class="input-select">Single ▾</div></div>
+                  </div>
+                  <div class="field"><label>Anime, jogo ou obra relacionada</label><div class="input">Ex.: Naruto, Elden Ring, One Piece...</div></div>
+                  <div class="divider"></div>
+                  <h3 style="margin:0 0 10px;font-size:15px">Links externos</h3>
+                  <div class="field"><label>Spotify</label><div class="input">https://open.spotify.com/...</div></div>
+                  <div class="field"><label>YouTube</label><div class="input">https://youtube.com/watch?v=...</div></div>
+                  <div class="field"><label>Deezer / outra plataforma</label><div class="input">https://...</div></div>
+                  <div class="help">Informe ao menos 1 link oficial para ouvir. Links abrem em nova aba.</div>
+                </div>
+                <div class="stack">
+                  <div class="form-card">
+                    <h3 style="margin:0 0 10px;font-size:15px">Arte de capa</h3>
+                    <div class="upload-box"><div class="upload-icon">🖼</div><div><strong>Enviar capa</strong></div><div class="mini-note">JPG/PNG/WebP • proporção quadrada recomendada</div><span class="btn btn-dark" style="margin-top:6px">Selecionar imagem</span></div>
+                  </div>
+                  <div class="form-card">
+                    <h3 style="margin:0 0 10px;font-size:15px">Declaração</h3>
+                    <span class="field-label">Usou IA na produção musical? <span class="req">*</span></span>
+                    <div class="radio-row" style="margin-bottom:10px"><label><input type="radio" name="ia5"> Não</label><label><input type="radio" name="ia5"> Sim</label></div>
+                    <div class="alert alert-warn" style="margin:0"><strong>Atenção:</strong> músicas produzidas com IA não são aceitas.</div>
+                    <label class="check-row" style="margin-top:10px"><input type="checkbox"> <span>Confirmo que tenho permissão para divulgar esta música e que os links são oficiais. <span class="req">*</span></span></label>
+                  </div>
+                  <span class="btn btn-red btn-block">Publicar música</span>
+                  <span class="btn btn-dark btn-block">Salvar rascunho</span>
+                  <p class="mini-note" style="margin:0;text-align:center">Sem aprovação individual por música. A administração pode remover conteúdos que violem as regras.</p>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">Geek Music</div><div class="f-links">Painel do artista · Minhas músicas</div><div class="legal">© 2026 Geek Music.</div></div>
+          </div>
+
+          <div style="height:16px"></div>
+          <div class="frame-label">Desktop - estado de publicação concluída</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span></div><nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav><div class="wf-search">Buscar...</div><div class="wf-icons">Olá, LZ · Sair</div></div>
+            <div class="wf-body" style="max-width:760px">
+              <div class="alert alert-success"><strong>Música publicada com sucesso!</strong> "Naruto Type Beat" já está disponível publicamente no seu perfil e no catálogo.</div>
+              <div class="form-card">
+                <div class="h-row"><div class="ph ph-square" style="width:110px;height:110px">Capa</div><div><h3 style="margin:0 0 6px">Naruto Type Beat</h3><p class="mini-note">Trap • Naruto • Publicada agora</p><div class="h-row" style="margin-top:10px"><span class="btn btn-red">Ver música</span><span class="btn btn-dark">Cadastrar outra</span><span class="btn btn-dark">Voltar ao painel</span></div></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <div class="frame-label">Mobile - 390 px</div>
+          <div class="wf wf-mobile mobile-stack">
+            <div class="m-header"><div class="wf-brand">Geek <span>Music</span></div><div class="m-header-icons">Sair</div></div>
+            <div class="wf-body">
+              <p class="eyebrow">Painel do artista</p>
+              <h2 style="margin:0 0 6px;font-size:22px">Cadastrar música</h2>
+              <p class="sub" style="margin-bottom:12px">Publicação direta após envio válido.</p>
+              <div class="form-card" style="padding:12px">
+                <div class="field"><label>Título <span class="req">*</span></label><div class="input">Nome da música</div></div>
+                <div class="field"><label>Descrição</label><div class="input-area" style="min-height:72px">Descrição...</div></div>
+                <div class="field"><label>Gênero <span class="req">*</span></label><div class="input-select">Selecionar ▾</div></div>
+                <div class="field"><label>Anime/jogo/obra relacionada</label><div class="input">Ex.: Naruto</div></div>
+                <div class="field"><label>Tipo de lançamento</label><div class="input-select">Single ▾</div></div>
+                <div class="field"><label>Arte de capa</label><div class="upload-box" style="min-height:90px"><div>🖼 Enviar capa</div></div></div>
+                <div class="field"><label>Link Spotify</label><div class="input">https://...</div></div>
+                <div class="field"><label>Link YouTube</label><div class="input">https://...</div></div>
+                <div class="field"><label>Deezer/outra</label><div class="input">https://...</div></div>
+                <span class="field-label">Usou IA na produção? <span class="req">*</span></span>
+                <div class="radio-row"><label><input type="radio" name="ia5m"> Não</label><label><input type="radio" name="ia5m"> Sim</label></div>
+                <label class="check-row"><input type="checkbox"><span>Tenho permissão para divulgar e os links são oficiais. <span class="req">*</span></span></label>
+                <span class="btn btn-red btn-block">Publicar música</span>
+              </div>
+              <div class="alert alert-success" style="margin-top:12px"><strong>Exemplo sucesso:</strong> música publicada no catálogo.</div>
+            </div>
+            <div class="m-footer"><div class="f-brand">Geek Music</div><div class="f-links">Painel · Sair</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- TELA A6: EDIÇÃO DE PERFIL DO ARTISTA -->
+    <section class="screen" id="tela-a6">
+      <div class="screen-title">
+        <h2>A6 - Edição de perfil do artista</h2>
+        <span class="file">pages/editar-perfil-artista.php (planejado, pós-MVP)</span>
+      </div>
+      <p class="screen-meta">Permite ao artista aprovado atualizar sua apresentação pública. Alterações aqui não mudam o status de aprovação do cadastro. A administração mantém a seleção de destaques da Home.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <div class="frame-label">Desktop - 1440 px</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span></div><nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav><div class="wf-search">Buscar...</div><div class="wf-icons">Olá, LZ · Sair</div></div>
+            <div class="wf-body">
+              <p class="eyebrow">Painel do artista</p>
+              <h2 style="margin:0 0 6px">Editar perfil</h2>
+              <p class="sub">Essas informações aparecem na sua página pública de artista.</p>
+              <div class="detail-split" style="margin-top:14px">
+                <div class="form-card">
+                  <div class="profile-top"><div class="avatar" style="width:88px;height:88px">Foto</div><div><div style="font-weight:700;margin-bottom:6px">Foto / avatar</div><div class="h-row"><span class="btn btn-dark">Enviar foto</span><span class="mini-note">JPG/PNG/WebP</span></div></div></div>
+                  <div class="field"><label>Nome artístico <span class="req">*</span></label><div class="input">LZ</div></div>
+                  <div class="field"><label>Biografia</label><div class="input-area">Artista geek independente focado em trap e rap inspirados em animes e games. Lançamentos oficiais nas plataformas digitais.</div></div>
+                  <div class="field"><label>Gêneros musicais</label><div class="input">Trap, Rap geek, Hip hop</div><div class="help">Separe por vírgula. Use gêneros que representem seu som.</div></div>
+                </div>
+                <div class="stack">
+                  <div class="form-card">
+                    <h3 style="margin:0 0 10px;font-size:15px">Redes sociais e plataformas oficiais</h3>
+                    <div class="field"><label>YouTube</label><div class="input">https://youtube.com/@lzoficial</div></div>
+                    <div class="field"><label>Spotify</label><div class="input">https://open.spotify.com/artist/...</div></div>
+                    <div class="field"><label>Instagram</label><div class="input">https://instagram.com/lzoficial</div></div>
+                    <div class="field"><label>Deezer / outra plataforma</label><div class="input">https://deezer.com/artist/...</div></div>
+                    <div class="field"><label>Site oficial (opcional)</label><div class="input">https://...</div></div>
+                  </div>
+                  <div class="alert alert-info"><strong>Nota:</strong> a seleção de destaques da Home é feita pela administração.</div>
+                  <span class="btn btn-red btn-block">Salvar alterações</span>
+                  <span class="btn btn-dark btn-block">Cancelar</span>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">Geek Music</div><div class="f-links">Painel do artista · Minhas músicas</div><div class="legal">© 2026 Geek Music.</div></div>
+          </div>
+
+          <div style="height:16px"></div>
+          <div class="frame-label">Desktop - estado salvo com sucesso</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span></div><nav class="wf-menu"><a>Início</a><a>Músicas</a><a>Artistas</a><a>Lançamentos</a><a>Eventos</a></nav><div class="wf-search">Buscar...</div><div class="wf-icons">Olá, LZ · Sair</div></div>
+            <div class="wf-body" style="max-width:760px">
+              <div class="alert alert-success"><strong>Alterações salvas.</strong> Seu perfil público foi atualizado.</div>
+              <div class="form-card"><div class="h-row"><div class="avatar">LZ</div><div><h3 style="margin:0 0 4px">LZ</h3><p class="mini-note">Trap, Rap geek • Perfil público atualizado</p></div></div><div class="h-row" style="margin-top:12px"><span class="btn btn-red">Ver perfil público</span><span class="btn btn-dark">Voltar ao painel</span></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <div class="frame-label">Mobile - 390 px</div>
+          <div class="wf wf-mobile mobile-stack">
+            <div class="m-header"><div class="wf-brand">Geek <span>Music</span></div><div class="m-header-icons">Sair</div></div>
+            <div class="wf-body">
+              <p class="eyebrow">Painel do artista</p>
+              <h2 style="margin:0 0 10px;font-size:22px">Editar perfil</h2>
+              <div class="form-card" style="padding:12px">
+                <div class="profile-top"><div class="avatar">Foto</div><span class="btn btn-dark">Enviar foto</span></div>
+                <div class="field"><label>Nome artístico <span class="req">*</span></label><div class="input">LZ</div></div>
+                <div class="field"><label>Biografia</label><div class="input-area" style="min-height:72px">Artista geek independente...</div></div>
+                <div class="field"><label>Gêneros musicais</label><div class="input">Trap, Rap geek</div></div>
+                <div class="field"><label>YouTube</label><div class="input">https://youtube.com/@lzoficial</div></div>
+                <div class="field"><label>Spotify</label><div class="input">https://open.spotify.com/artist/...</div></div>
+                <div class="field"><label>Instagram</label><div class="input">https://instagram.com/lzoficial</div></div>
+                <div class="field"><label>Deezer/outra</label><div class="input">https://...</div></div>
+                <span class="btn btn-red btn-block">Salvar alterações</span>
+              </div>
+            </div>
+            <div class="m-footer"><div class="f-brand">Geek Music</div><div class="f-links">Painel · Sair</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA A7: PAINEL ADMINISTRATIVO -->
+    <section class="screen" id="tela-a7">
+      <div class="screen-title">
+        <h2>A7 - Painel administrativo (avaliação de artistas)</h2>
+        <span class="file">pages/admin/artistas.php (planejado, pós-MVP)</span>
+      </div>
+      <p class="screen-meta">Área restrita à administração. Usada para avaliar cadastros de artistas (não músicas). Exibe critérios obrigatórios, links de comprovação, visualizações/inscritos informados para verificação e permite aprovar/rejeitar com justificativa. A administração também é responsável pelos destaques do carrossel da Home.</p>
+
+      <div class="frames">
+        <div class="frame-wrap">
+          <div class="frame-label">Desktop - 1440 px (visão geral + lista)</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span> <span style="color:#bbb;font-size:12px;font-weight:500;margin-left:8px">Admin</span></div><nav class="wf-menu"><a class="active">Artistas</a><a>Destaques da Home</a><a>Eventos</a></nav><div class="wf-search">Buscar artista...</div><div class="wf-icons">Admin · Sair</div></div>
+            <div class="wf-body">
+              <p class="eyebrow">Administração</p>
+              <h2 style="margin:0 0 6px">Solicitações de artistas</h2>
+              <p class="sub">Avalie o cadastro do artista. Após aprovação, ele publica músicas diretamente no painel.</p>
+              <div class="admin-stats">
+                <div class="stat-card"><div class="num">3</div><div class="lbl">Pendentes</div></div>
+                <div class="stat-card"><div class="num">12</div><div class="lbl">Aprovados</div></div>
+                <div class="stat-card"><div class="num">2</div><div class="lbl">Rejeitados</div></div>
+                <div class="stat-card"><div class="num">17</div><div class="lbl">Total</div></div>
+              </div>
+              <div class="h-row" style="margin-bottom:12px"><span class="filter-chip active">Pendentes</span><span class="filter-chip">Aprovados</span><span class="filter-chip">Rejeitados</span><span class="filter-chip">Todos</span></div>
+              <div class="table">
+                <div class="table-head table-admin"><div>Artista</div><div>Comprovação</div><div>Views / Inscritos</div><div>Status</div><div>Ações</div></div>
+                <div class="table-row table-admin">
+                  <div data-label="Artista"><strong>LZ</strong><div class="mini-note">lz@email.com • 14/12/2026</div></div>
+                  <div data-label="Comprovação"><span class="action-link">Canal YouTube ↗</span><br><span class="action-link">Música (views) ↗</span></div>
+                  <div data-label="Views/Inscritos"><div>12.400 views</div><div class="mini-note">6.100 inscritos</div></div>
+                  <div data-label="Status"><span class="status-badge status-pending">Pendente</span></div>
+                  <div data-label="Ações"><span class="action-link">Analisar</span></div>
+                </div>
+                <div class="table-row table-admin">
+                  <div data-label="Artista"><strong>MC Neo</strong><div class="mini-note">neo@email.com • 13/12/2026</div></div>
+                  <div data-label="Comprovação"><span class="action-link">Canal YouTube ↗</span><br><span class="action-link">Música (views) ↗</span></div>
+                  <div data-label="Views/Inscritos"><div>8.200 views</div><div class="mini-note">3.200 inscritos</div></div>
+                  <div data-label="Status"><span class="status-badge status-pending">Pendente</span></div>
+                  <div data-label="Ações"><span class="action-link">Analisar</span></div>
+                </div>
+                <div class="table-row table-admin">
+                  <div data-label="Artista"><strong>Yumi</strong><div class="mini-note">yumi@email.com • 10/12/2026</div></div>
+                  <div data-label="Comprovação"><span class="action-link">Canal YouTube ↗</span><br><span class="action-link">Música (views) ↗</span></div>
+                  <div data-label="Views/Inscritos"><div>25.000 views</div><div class="mini-note">9.800 inscritos</div></div>
+                  <div data-label="Status"><span class="status-badge status-approved">Aprovado</span></div>
+                  <div data-label="Ações"><span class="action-link">Ver</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="wf-footer"><div class="f-brand">Geek Music — Admin</div><div class="f-links">Artistas · Destaques da Home · Eventos</div><div class="legal">Área restrita. Avaliação de artistas (não de músicas individuais).</div></div>
+          </div>
+
+          <div style="height:16px"></div>
+          <div class="frame-label">Desktop - análise do cadastro (aprovar / rejeitar com justificativa)</div>
+          <div class="wf wf-desktop">
+            <div class="wf-header"><div class="wf-brand">Geek <span>Music</span> <span style="color:#bbb;font-size:12px;font-weight:500;margin-left:8px">Admin</span></div><nav class="wf-menu"><a class="active">Artistas</a><a>Destaques da Home</a><a>Eventos</a></nav><div class="wf-search">Buscar artista...</div><div class="wf-icons">Admin · Sair</div></div>
+            <div class="wf-body">
+              <div class="breadcrumb">Admin &gt; Artistas &gt; MC Neo</div>
+              <div class="h-row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0 0 6px">Analisar solicitação: MC Neo</h2><p class="sub">Verifique os critérios obrigatórios antes de decidir.</p></div><span class="status-badge status-pending">Pendente</span></div>
+              <div class="detail-split" style="margin-top:14px">
+                <div class="form-card">
+                  <h3 style="margin:0 0 10px;font-size:16px">Dados e comprovação</h3>
+                  <div class="field"><span class="field-label">Nome artístico</span><div class="input">MC Neo</div></div>
+                  <div class="field"><span class="field-label">E-mail</span><div class="input">neo@email.com</div></div>
+                  <div class="field"><span class="field-label">Canal no YouTube</span><div class="input"><span class="link-inline">https://youtube.com/@mcneo ↗</span></div><div class="help">Inscritos informados/verificados: <strong>3.200</strong> (mínimo 5.000).</div></div>
+                  <div class="field"><span class="field-label">Música com 10 mil+ visualizações</span><div class="input"><span class="link-inline">https://youtube.com/watch?v=abc123 ↗</span></div><div class="help">Visualizações informadas/verificadas: <strong>8.200</strong> (mínimo 10.000).</div></div>
+                  <div class="field"><span class="field-label">Declaração de IA</span><div class="input">Declarou que NÃO utilizou IA na produção musical.</div></div>
+                  <div class="alert alert-warn" style="margin:0"><strong>Critérios obrigatórios:</strong> os dois devem ser atendidos (10k views em 1 música E 5k inscritos no canal). IA não é aceita.</div>
+                </div>
+                <div class="form-card">
+                  <h3 style="margin:0 0 10px;font-size:16px">Decisão</h3>
+                  <div class="field"><span class="field-label">Ação</span><div class="radio-row"><label><input type="radio" name="dec"> Aprovar</label><label><input type="radio" name="dec" checked> Rejeitar</label></div></div>
+                  <div class="field"><label>Justificativa da rejeição <span class="req">*</span></label><div class="input-area">O canal informado possui 3.200 inscritos e a música informada possui 8.200 visualizações. Para aprovação, é necessário cumprir os dois critérios obrigatórios: mínimo de 10.000 visualizações em uma música e 5.000 inscritos no canal do YouTube.</div><div class="help">A justificativa será exibida ao artista.</div></div>
+                  <div class="h-row"><span class="btn btn-red">Confirmar rejeição</span><span class="btn btn-dark">Voltar</span></div>
+                  <div class="divider"></div>
+                  <p class="mini-note" style="margin:0"><strong>Lembrete:</strong> a aprovação é do artista. Não há aprovação individual por música após o cadastro aprovado.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frame-wrap">
+          <div class="frame-label">Mobile - 390 px</div>
+          <div class="wf wf-mobile mobile-stack">
+            <div class="m-header"><div class="wf-brand">Geek <span>Music</span></div><div class="m-header-icons">Admin</div></div>
+            <div class="wf-body">
+              <p class="eyebrow">Administração</p>
+              <h2 style="margin:0 0 8px;font-size:22px">Solicitações</h2>
+              <div class="kpi-row"><div class="kpi" style="min-width:0;flex:1"><div class="kpi-num">3</div><div class="kpi-lbl">Pendentes</div></div><div class="kpi" style="min-width:0;flex:1"><div class="kpi-num">12</div><div class="kpi-lbl">Aprovados</div></div></div>
+              <div class="h-row" style="margin:10px 0"><span class="filter-chip active">Pendentes</span><span class="filter-chip">Aprovados</span><span class="filter-chip">Rejeitados</span></div>
+              <div class="table">
+                <div class="table-row table-admin">
+                  <div data-label="Artista"><strong>MC Neo</strong><div class="mini-note">neo@email.com</div></div>
+                  <div data-label="Comprovação"><span class="action-link">Canal ↗</span> · <span class="action-link">Música ↗</span></div>
+                  <div data-label="Views/Inscritos">8.200 views / 3.200 inscritos</div>
+                  <div data-label="Status"><span class="status-badge status-pending">Pendente</span></div>
+                  <div data-label="Ações"><span class="btn btn-red" style="padding:8px 10px;font-size:12px">Analisar</span></div>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div class="form-card" style="padding:12px">
+                <h3 style="margin:0 0 8px;font-size:16px">Rejeitar com justificativa</h3>
+                <div class="field"><label>Motivo <span class="req">*</span></label><div class="input-area" style="min-height:72px">Não atingiu os critérios obrigatórios...</div></div>
+                <span class="btn btn-red btn-block">Confirmar rejeição</span>
+              </div>
+            </div>
+            <div class="m-footer"><div class="f-brand">Geek Music Admin</div><div class="f-links">Artistas · Destaques</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="note-box" style="margin-top:16px">
+        <p><strong>Regra de produto:</strong> a administração avalia o artista no cadastro (10k views em 1 música + 5k inscritos no YouTube, ambos obrigatórios; IA não aceita). Após aprovação, o artista publica músicas diretamente. Não há aprovação individual por música. A administração seleciona os destaques do carrossel da Home.</p>
+      </div>
+    </section></main>
 </body>
 </html>

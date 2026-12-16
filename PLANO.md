@@ -36,7 +36,7 @@ geek-music/
 ├── .gitignore                 # Ignora arquivos locais/secretos
 ├── AGENTS.md                  # Regras para trabalhar no projeto
 ├── PLANO.md                   # Este plano
-└── PRODUCT (1).md             # Especificação do produto
+└── PRODUCT.md             # Especificação do produto
 ```
 
 ### Por que essa estrutura é boa para começar
@@ -46,7 +46,7 @@ geek-music/
 - `config/db.example.php` mostra o formato sem expor senha.
 - `sql/` guarda o banco versionado (estrutura e dados de teste).
 
-> Observação: já existem `index.php` e `PRODUCT (1).md` na pasta. Não sobrescrever sem necessidade.
+> Observação: já existem `index.php` e `PRODUCT.md` na pasta. Não sobrescrever sem necessidade.
 
 ---
 
@@ -140,7 +140,7 @@ Marque cada item ao concluir: `[x]`.
   - Verificação: checklist manual passa (ver AGENTS.md, seção “Procedimento de testes”).
 
 - [ ] **P4.4 Revisão final do MVP**
-  - Ação: comparar o site com os critérios de aceitação do `PRODUCT (1).md` (seção 8).
+  - Ação: comparar o site com os critérios de aceitação do `PRODUCT.md` (seção 8).
   - Verificação: todos os critérios da seção 8 estão atendidos ou têm observação registrada.
 
 ---

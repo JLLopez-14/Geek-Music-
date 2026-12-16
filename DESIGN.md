@@ -1,6 +1,6 @@
 # DESIGN.md — Geek Music (MVP)
 
-Guia visual e de interface do Geek Music, derivado de `PRODUCT (1).md`, `PLANO.md`, `NAVEGACAO.md` e `AGENTS.md`.
+Guia visual e de interface do Geek Music, derivado de `PRODUCT.md`, `PLANO.md`, `NAVEGACAO.md` e `AGENTS.md`.
 Objetivo: manter o MVP **simples, consistente e responsivo**, usando apenas HTML, CSS e JS mínimo (sem frameworks).
 
 **Arquivo de estilos:** `assets/css/style.css`

@@ -1,7 +1,7 @@
 # AGENTS.md — Geek Music
 
 Guia rápido para trabalhar neste projeto com segurança e consistência.
-O produto está descrito em `PRODUCT (1).md`. O plano de execução está em `PLANO.md`.
+O produto está descrito em `PRODUCT.md`. O plano de execução está em `PLANO.md`.
 
 ## 1) Tecnologias permitidas
 
@@ -47,7 +47,7 @@ O produto está descrito em `PRODUCT (1).md`. O plano de execução está em `PL
 ### Git / mudanças
 - Commits pequenos e descritivos (quando houver git).
 - Não misturar refatoração grande com mudança funcional no mesmo commit.
-- Não apagar arquivos existentes sem confirmar (ex.: `PRODUCT (1).md`, `index.php`).
+- Não apagar arquivos existentes sem confirmar (ex.: `PRODUCT.md`, `index.php`).
 
 ## 3) Cuidados com segredos e dados sensíveis
 
@@ -99,4 +99,4 @@ Como não há suíte automatizada nesta fase, usar este checklist manual.
 - Executar o teste da funcionalidade alterada.
 - Verificar no mobile/viewport menor (layout não quebra totalmente).
 - Registrar qualquer limitação conhecida no PR/nota da tarefa.
-- Repassar os critérios de aceitação do MVP em `PRODUCT (1).md` (seção 8) quando a tarefa afetar o fluxo principal.
+- Repassar os critérios de aceitação do MVP em `PRODUCT.md` (seção 8) quando a tarefa afetar o fluxo principal.

@@ -1,7 +1,7 @@
-﻿# NAVEGACAO.md — Geek Music (MVP)
+# NAVEGACAO.md — Geek Music (MVP)
 
 Documento de navegação e telas da primeira versão do Geek Music.
-Base: `PRODUCT (1).md` (seção 7 — MVP), `PLANO.md` (Fases 1 a 4) e `DESIGN.md` (identidade visual e estrutura da home).
+Base: `PRODUCT.md` (seção 7 — MVP), `PLANO.md` (Fases 1 a 4) e `DESIGN.md` (identidade visual e estrutura da home).
 
 **Escopo deste documento:** telas públicas do MVP, campos, botões, mensagens e estados de interface. Login, favoritos, ranking automático, player integrado e área do artista **não** fazem parte do MVP (ver seção 16).
 
@@ -735,23 +735,160 @@ Usada para `id` inválido, página inexistente ou falha de conexão.
 
 ---
 
-## 16. Fora do MVP (planejado para depois)
 
-| Recurso | Impacto na navegação |
-|---------|----------------------|
-| Cadastro e login | Novas telas "Entrar" e "Criar conta" no cabeçalho |
-| Favoritos | Botão "Favoritar" no detalhe e no perfil; página "Meus favoritos" |
-| Player integrado | Player fixo no rodapé ou no detalhe da música |
-| Ranking automático | Seção "Mais ouvidas" com contagem real de reproduções |
-| Área do artista | Login próprio e telas de gestão de conteúdo |
-| Recomendações personalizadas | Seção "Para você" com base em histórico |
-| Página de notícia/artigo | Destino próprio para destaques editoriais longos |
+## 16. Telas e fluxos planejados - cadastro e aprovação de artistas (pós-MVP)
 
-Esses itens não devem gerar botões "mortos" no MVP. Se aparecerem visualmente, devem estar desabilitados com aviso "Em breve".
+> **Status:** documentação de planejamento. Não implementar no MVP atual e não criar arquivos de código nesta etapa. As telas abaixo só devem ser desenvolvidas após a fase pública do MVP, conforme prioridade do PRODUCT.md.
 
----
+### 16.1 Regras de navegação (obrigatórias)
 
-## 17. Decisões pendentes
+- Artista **não aprovado** não publica conteúdo e não acessa ações de publicação.
+- Após a aprovação do cadastro do artista, suas músicas podem ser publicadas diretamente pelo painel, **sem aprovação administrativa individual por música**.
+- A administração continua responsável pela seleção dos destaques do carrossel da Home.
+- Toda rejeição de **cadastro de artista** deve exibir motivo ao artista.
+- A administração pode remover/ocultar conteúdos publicados que violem as regras (IA, direitos autorais, links inválidos, fora do foco geek).
+- Links externos de comprovação devem abrir em nova aba (	arget="_blank" rel="noopener noreferrer").
+### 16.2 Mapa das novas telas
+
+| # | Tela | Acesso | Objetivo |
+|---|------|--------|----------|
+| A1 | Cadastro de artista | Cabeçalho (quando habilitado): **Criar conta** | Criar conta e enviar solicitação de avaliação |
+| A2 | Login | Cabeçalho: **Entrar** | Autenticar artista/administrador |
+| A3 | Área de avaliação do cadastro | Após login do artista | Mostrar status: pendente, aprovado ou rejeitado |
+| A4 | Painel do artista aprovado | Após login + status aprovado | Gerenciar músicas publicadas e perfil |
+| A5 | Formulário de cadastro de música | Painel do artista | Cadastrar música e metadados |
+| A6 | Envio de capa e links externos | Etapa do formulário/cadastro | Anexar capa e informar plataformas oficiais |
+| A7 | Painel administrativo — artistas | Login admin | Analisar solicitações de artistas |
+| A8 | Aprovação/rejeição de artista com justificativa | Painel admin | Registrar decisão e motivo |
+
+### 16.3 Fluxo - cadastro e avaliação do artista
+
+`	ext
+[Visitante] -> Cadastro de artista -> Envia solicitação
+    -> Status: PENDENTE (aguardando administração)
+        -> APROVADO  -> Acessa painel do artista
+        -> REJEITADO -> Vê motivo -> (se habilitado) corrige e reenvia
+`
+
+#### A1 - Cadastro de artista
+
+| Campo | Tipo | Obrigatório | Regras |
+|-------|------|-------------|--------|
+| Nome artístico | texto | Sim | 2-80 caracteres |
+| E-mail | e-mail | Sim | Único; formato válido |
+| Senha | senha | Sim | Mínimo 8 caracteres (definir política final) |
+| Confirmar senha | senha | Sim | Deve coincidir |
+| Link do canal no YouTube | URL | Sim | Deve permitir verificar inscritos |
+| Link da música com 10 mil+ visualizações | URL | Sim | Deve permitir verificar visualizações |
+| Links de plataformas externas | URL (lista) | Não | Spotify/YouTube/Deezer etc. |
+| Usou IA na produção musical? | rádio (Sim/Não) | Sim | Se "Sim", bloqueia envio (IA não aceita) |
+| Declaração de veracidade | checkbox | Sim | Obrigatória para enviar |
+| Aceite das regras | checkbox | Sim | Obrigatório |
+
+**Botões:** **Enviar para avaliação**, **Cancelar**.
+**Mensagens:** sucesso ("Solicitação enviada. Aguarde a avaliação da administração."), erro de validação por campo, erro de sistema.
+**Estados:** carregando (envio), validação, sucesso, erro. Usuário não aprovado permanece sem acesso de publicação.
+
+#### A2 - Login
+
+| Campo | Tipo | Obrigatório |
+|-------|------|-------------|
+| E-mail | e-mail | Sim |
+| Senha | senha | Sim |
+
+**Botões:** **Entrar**, **Criar conta**, **Esqueci minha senha** (se implementado).
+**Estados:** erro de credencial ("E-mail ou senha inválidos." - sem indicar qual), conta pendente/rejeitada redireciona para A3, conta aprovada redireciona para A4, admin redireciona para A7.
+
+#### A3 - Área de avaliação do cadastro
+
+| Status | Exibição | Ações |
+|--------|----------|-------|
+| Pendente | "Sua solicitação está em análise." + data de envio | **Sair**; sem botão de publicar |
+| Aprovado | "Seu cadastro foi aprovado." + data da decisão | **Ir para o painel do artista** |
+| Rejeitado | "Seu cadastro foi rejeitado." + motivo da administração + data | **Ver motivo**; **Editar e reenviar** (se habilitado) |
+
+**Campos exibidos:** nome artístico, e-mail, links enviados, declaração de IA, status, motivo (quando rejeitado).
+
+### 16.4 Fluxo - painel e publicação de música (artista aprovado)
+
+`	ext
+Artista aprovado -> Painel -> Nova música
+    -> Preenche dados + capa + links + declaração de IA
+    -> Clica em Publicar
+    -> Música fica disponível publicamente no catálogo/perfil
+`
+
+#### A4 - Painel do artista aprovado
+
+- Resumo: status da conta (Aprovado), total de músicas publicadas.
+- Lista de músicas publicadas (título, data, links, capa).
+- **Botões:** **Cadastrar nova música**, **Editar** (quando permitido), **Remover/ocultar** (quando permitido), **Sair**.
+- Estado vazio: "Você ainda não publicou músicas." + **Cadastrar nova música**.
+- Não há status de moderação por música.
+
+#### A5 - Formulário de cadastro de música
+
+| Campo | Tipo | Obrigatório | Regras |
+|-------|------|-------------|--------|
+| Título | texto | Sim | 2-120 caracteres |
+| Descrição | textarea | Não | Até 600 caracteres |
+| Gênero | select | Sim | Lista cadastrada |
+| Obra relacionada (anime/jogo/etc.) | texto/select | Não | Facilita filtro do catálogo |
+| Tipo | select | Não | Single/EP/Álbum/faixa |
+| Usou IA na produção? | rádio (Sim/Não) | Sim | "Sim" bloqueia publicação; não aceitar música com IA |
+| Declaração de autoria/direitos | checkbox | Sim | Confirma permissão de divulgação |
+
+**Botões:** **Salvar rascunho** (se habilitado), **Continuar para capa e links**, **Cancelar**.
+
+#### A6 - Envio de capa e links externos
+
+| Campo | Tipo | Obrigatório | Regras |
+|-------|------|-------------|--------|
+| Capa da música | upload de imagem | Sim (recomendado) | Formatos aceitos/limite a definir; preview antes do envio |
+| Link Spotify | URL | Não | URL válida |
+| Link YouTube | URL | Não | URL válida |
+| Link Deezer/outro | URL | Não | URL válida |
+| Link principal para ouvir | URL | Sim (ao menos 1) | Deve ser plataforma oficial |
+
+**Botões:** **Voltar**, **Publicar música**.
+**Mensagens:** "Música publicada com sucesso." (disponível publicamente sem aguardar autorização da administração).
+
+### 16.5 Fluxo - avaliação administrativa (apenas cadastro de artista)
+
+`	ext
+Admin -> Painel admin -> Avalia artistas pendentes
+    -> Aprovar (com registro)
+    -> Rejeitar (motivo obrigatório)
+    -> Solicitar ajustes (opcional, com observação)
+`
+
+#### A7 - Área administrativa: análise de artistas
+
+- Lista com filtros por status (Pendente/Aprovado/Rejeitado).
+- Exibe: nome artístico, e-mail, data, links de comprovação (canal + música), declaração de IA, status.
+- Ações: **Abrir links**, **Aprovar**, **Rejeitar**, **Solicitar ajuste** (opcional).
+- Ao rejeitar/solicitar ajuste: campo **Motivo/observação** obrigatório.
+
+#### A8 - Aprovação ou rejeição de artista com justificativa
+
+| Campo | Tipo | Obrigatório |
+|-------|------|-------------|
+| Decisão | Aprovar / Rejeitar / Solicitar ajustes | Sim |
+| Motivo/justificativa | textarea | Sim para rejeitar/ajustes; opcional para aprovar |
+| Observação interna | textarea | Não |
+
+**Regras:** motivo fica visível ao artista; histórico de decisões deve ser registrado (auditoria).
+
+### 16.6 Estados e permissões (resumo)
+
+| Situação | Pode publicar música? | Pode ver painel? | Vê motivo de rejeição do cadastro? |
+|----------|-----------------------|------------------|------------------------------------|
+| Visitante não logado | Não | Não | - |
+| Artista pendente | Não | Sim (A3) | - |
+| Artista aprovado | Sim, publicação direta | Sim (A4) | - |
+| Artista rejeitado | Não | Sim (A3) | Sim |
+| Admin | Não publica como artista; gerencia cadastros e destaques | Sim (A7) | Registra |
+## 17. Fora do MVP (demais itens)
 
 1. **Origem dos destaques do carrossel** — tabela de curadoria (`destaques_home`) ou campos de destaque nas tabelas existentes.
 2. **Vigência dos destaques** — data de início/fim para semana/mês ou apenas ordem manual.
@@ -761,5 +898,12 @@ Esses itens não devem gerar botões "mortos" no MVP. Se aparecerem visualmente,
 6. **Rótulo final do carrossel** — "Destaques", "Novidades da semana" ou outro nome que não sugira portal generalista.
 7. **Comportamento com 1 destaque** — card estático no topo (recomendado) ou bloco reduzido.
 8. **Busca do cabeçalho** — cobrir só música/artista (como no catálogo) ou também obra/gênero no MVP.
+9. **Recuperação de senha** - incluir "Esqueci minha senha" na primeira versão do login de artista ou adiar.
+10. **Reenvio após rejeição** - permitir correção/reenvio na própria solicitação ou exigir nova solicitação.
+11. **Comprovação de 10 mil visualizações** - aceitar apenas YouTube ou permitir outras plataformas oficiais.
+12. **Política de upload de capa** - formatos (JPG/PNG/WebP), tamanho máximo e dimensões mínimas.
+13. **Edição de música após publicação** - se artista pode editar livremente ou se haverá fluxo de revisão em casos específicos.
+14. **Limite/anti-spam de envios** - quantidade máxima de músicas pendentes por artista.
+15. **Conta de administrador** - criação manual no banco/seed inicial ou tela interna de gestão de admins.
 
 
