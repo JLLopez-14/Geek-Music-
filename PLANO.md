@@ -1,153 +1,101 @@
-# PLANO.md — Geek Music (MVP)
+# PLANO.md - Geek Music (MVP)
 
 Plano simples para um iniciante, com tarefas pequenas e verificáveis.
-**Regra desta etapa:** não implementar funcionalidades completas agora; seguir as tarefas em ordem.
+**Status:** documentação atualizada para refletir o andamento real do projeto (UI com dados fictícios em PHP; sem banco nesta fase).
 
-## 1) Estrutura de arquivos proposta (simples)
+## 1) Estrutura de arquivos (estado atual + previsto)
 
 Estrutura pensada para XAMPP + PHP + MySQL, sem frameworks:
 
-```text
+`	ext
 geek-music/
-├── index.php                  # Página inicial (destaques / entrada do site)
-├── pages/                     # Páginas do site (uma responsabilidade por arquivo)
-│   ├── musicas.php            # Catálogo com lista de músicas
-│   ├── musica.php             # Detalhe de uma música (por id)
-│   ├── artistas.php           # Lista de artistas
-│   ├── artista.php            # Perfil do artista (por id)
-│   ├── lancamentos.php        # Lançamentos e novos artistas
-│   └── eventos.php            # Shows e eventos
+├── index.php                  # Página inicial (implementada)
+├── pages/                     # Páginas do site
+│   ├── musicas.php            # Catálogo com lista de músicas (implementada)
+│   ├── musica.php             # Detalhe de uma música (PENDENTE)
+│   ├── artistas.php           # Lista de artistas (implementada)
+│   ├── artista.php            # Perfil do artista (PENDENTE)
+│   ├── lancamentos.php        # Lançamentos e novos artistas (implementada)
+│   └── eventos.php            # Shows e eventos (implementada)
 ├── includes/                  # Trechos reaproveitados
-│   ├── header.php             # <head>, topo e menu de navegação
-│   ├── footer.php             # Rodapé
-│   └── db.php                 # Conexão com o banco (arquivo local, NÃO versionar)
+│   ├── header.php             # <head>, topo e menu de navegação (implementado)
+│   ├── footer.php             # Rodapé (implementado)
+│   └── db.php                 # Conexão com o banco (PENDENTE; arquivo local, NÃO versionar)
 ├── config/
-│   └── db.example.php         # Exemplo de configuração (sem senha real)
+│   └── db.example.php         # Exemplo de configuração (PENDENTE; sem senha real)
 ├── assets/
 │   ├── css/
-│   │   └── style.css          # Estilos do site
+│   │   └── style.css          # Estilos principais (implementado)
 │   ├── js/
-│   │   └── main.js            # JS opcional (só se precisar)
-│   └── img/                   # Imagens locais (logos/placeholders)
-├── sql/
-│   ├── schema.sql             # Criação do banco e tabelas
-│   └── seed.sql               # Dados de exemplo para testes
-├── admin/                     # (futuro) telas administrativas simples
-├── .gitignore                 # Ignora arquivos locais/secretos
-├── AGENTS.md                  # Regras para trabalhar no projeto
-├── PLANO.md                   # Este plano
-└── PRODUCT.md             # Especificação do produto
-```
+│   │   └── main.js            # JS simples (menu mobile/carrossel/carregar mais) (implementado)
+│   └── images/                # Logo e imagens locais
+│       └── logo-geek-music.webp
+└── sql/                       # Scripts de banco (PENDENTE)
+    ├── schema.sql             # Criação das tabelas
+    └── seed.sql               # Dados de exemplo
+`
 
-### Por que essa estrutura é boa para começar
-- **Poucas pastas** e nomes óbvios.
-- Cada página tem um arquivo claro.
-- `includes/` evita repetir cabeçalho/rodapé.
-- `config/db.example.php` mostra o formato sem expor senha.
-- `sql/` guarda o banco versionado (estrutura e dados de teste).
+**Pastas/arquivos ainda não criados (previstos):** pages/musica.php, pages/artista.php, includes/db.php, config/db.example.php, sql/schema.sql, sql/seed.sql, .gitignore, README.md.
 
-> Observação: já existem `index.php` e `PRODUCT.md` na pasta. Não sobrescrever sem necessidade.
+## 2) Fases do MVP (checklist)
 
----
+### Fase 0 - Preparação
+- [ ] 0.1 Confirmar que o Apache e o MySQL sobem pelo XAMPP.
+- [ ] 0.2 Criar a estrutura de pastas/arquivos do item 1 (ainda incompleta: faltam sql/, config/, db.php, páginas de detalhe).
+- [ ] 0.3 Definir o nome do banco (sugestão: geek_music) e a collation (utf8mb4_unicode_ci).
+- [x] 0.4 Criar includes/header.php e includes/footer.php com o menu básico.
 
-## 2) Tarefas pequenas e verificáveis
+### Fase 1 - Banco de dados (MySQL) (PENDENTE)
+- [ ] 1.1 Criar sql/schema.sql com as tabelas (artistas, músicas, eventos e tabelas de apoio, se necessário).
+- [ ] 1.2 Criar sql/seed.sql com poucos dados de exemplo (2-3 artistas, 5-8 músicas, 2 eventos).
+- [ ] 1.3 Criar o banco no phpMyAdmin (ou MySQL) e importar o schema.sql.
+- [ ] 1.4 Importar o seed.sql e conferir se os dados aparecem.
+- [ ] 1.5 Criar config/db.example.php (exemplo) e includes/db.php (local) com a conexão PDO/mysqli.
 
-Marque cada item ao concluir: `[x]`.
+### Fase 2 - Layout base e página inicial
+- [x] 2.1 Montar o index.php usando header.php e ooter.php.
+- [x] 2.2 Criar a seção de destaques na home (conteúdo fictício, com carrossel manual).
+- [x] 2.3 Criar o ssets/css/style.css com estilo simples, identidade preto/vermelho/branco e layout responsivo base (Home + páginas internas implementadas).
+- [ ] 2.4 Garantir que a home funciona sem banco (para teste de layout). **Observação:** a home atual funciona sem banco usando arrays fictícios em PHP.
 
-### Fase 0 — Preparação (ambiente)
-- [ ] **P0.1 Confirmar ambiente local**
-  - Ação: abrir o projeto no XAMPP (pasta `htdocs/geek music`) e iniciar Apache e MySQL.
-  - Verificação: acessar `http://localhost/geek%20music/` no navegador e ver a página carregar sem erro 404.
+### Fase 3 - Catálogo de músicas (PENDENTE integração com banco)
+- [ ] 3.1 Fazer a home listar destaques/lançamentos vindos do banco (atualmente usa dados fictícios).
+- [x] 3.2 Criar pages/musicas.php com a listagem de músicas (dados fictícios).
+- [x] 3.3 Exibir em cada música: título, artista, gênero e anime/jogo (obra relacionada).
+- [x] 3.4 Tratar o caso de lista vazia ("Nenhuma música encontrada" + ação para limpar filtros).
 
-- [ ] **P0.2 Criar o `.gitignore`**
-  - Ação: criar `.gitignore` ignorando `includes/db.php`, arquivos de SO/editor (ex.: `.DS_Store`, `Thumbs.db`, `.vscode/` se desejado) e uploads locais futuros.
-  - Verificação: `git status` não mostra `includes/db.php` nem arquivos temporários.
+### Fase 4 - Busca, filtros e páginas de detalhe
+- [x] 4.1 Adicionar busca por nome da música/artista/obra em musicas.php (GET q).
+- [ ] 4.2 Criar pages/musica.php (detalhe por id) com informações completas e link para ouvir. **PENDENTE** (links atuais apontam para esta rota).
+- [x] 4.3 Criar pages/artistas.php (lista de artistas). **Pendente:** pages/artista.php (perfil por id).
+- [x] 4.4 Criar pages/lancamentos.php (lançamentos e novos artistas) com abas/filtros.
+- [x] 4.5 Criar pages/eventos.php (lista simples de shows/eventos).
+- [x] 4.6 Adicionar filtros (por gênero/estilo/anime/jogo/cidade/tipo/ordem conforme a página) e manter a navegação simples.
 
-- [ ] **P0.3 Criar `config/db.example.php`**
-  - Ação: criar arquivo de exemplo com placeholders (`DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASS`) sem credenciais reais.
-  - Verificação: o arquivo existe, não contém senha real e pode ser copiado para `includes/db.php`.
+### Fase 5 - Ajustes finais do MVP (PENDENTE validação completa)
+- [ ] 5.1 Revisar textos e rótulos (português claro).
+- [ ] 5.2 Testar em tela pequena (celular) e ajustar o que quebrar.
+- [ ] 5.3 Revisar acessibilidade básica: contraste, foco visível, textos alternativos, labels.
+- [ ] 5.4 Validar links externos (abrir em nova aba) e tratar link ausente.
+- [ ] 5.5 Conferir o checklist de testes do AGENTS.md (smoke test + funcionalidade + segurança básica).
 
-### Fase 1 — Base do site (estrutura visual)
-- [ ] **P1.1 Criar pastas base**
-  - Ação: criar `pages/`, `includes/`, `config/`, `assets/css/`, `assets/js/`, `assets/img/`, `sql/`.
-  - Verificação: as pastas existem e o projeto continua abrindo no navegador.
+### Fase 6 - Revisão para concluir
+- [x] 6.1 Confirmar que todas as páginas implementadas usam o mesmo cabeçalho/rodapé.
+- [ ] 6.2 Confirmar que os critérios de aceite do MVP (PRODUCT.md) foram atendidos.
+- [ ] 6.3 Limpar arquivos temporários e anotar o que ficou para a versão 2.
 
-- [ ] **P1.2 Criar `includes/header.php` e `includes/footer.php`**
-  - Ação: montar cabeçalho (HTML básico, `<meta charset="UTF-8">`, link do CSS, menu) e rodapé simples.
-  - Verificação: uma página de teste que inclui header/footer mostra menu e rodapé corretamente.
+## 3) Definição de "pronto" (MVP)
 
-- [ ] **P1.3 Criar `assets/css/style.css` com estilo básico**
-  - Ação: definir estilos mínimos (fonte, cores, layout, menu, cards simples).
-  - Verificação: a página de teste aparece estilizada (CSS carregado, sem 404 no DevTools).
+Uma tarefa está pronta quando:
+- funciona no XAMPP local;
+- não quebra as páginas já existentes;
+- está simples de entender (código legível);
+- foi testada pelo checklist do AGENTS.md;
+- atende ao escopo do PRODUCT.md.
 
-- [ ] **P1.4 Ajustar `index.php` para usar header/footer**
-  - Ação: fazer `index.php` incluir `includes/header.php` e `includes/footer.php`.
-  - Verificação: `index.php` abre com o layout comum; não há duplicação de `<html>`/`<body>`.
-
-### Fase 2 — Banco de dados
-- [ ] **P2.1 Definir o esquema em `sql/schema.sql`**
-  - Ação: criar tabelas mínimas do MVP: `artistas`, `musicas`, `eventos` (e tabelas auxiliares simples se necessário, ex.: `generos`). Incluir chaves primárias e estrangeiras.
-  - Verificação: o script roda no phpMyAdmin (ou MySQL) sem erro e as tabelas aparecem no banco.
-
-- [ ] **P2.2 Criar `sql/seed.sql` com dados de exemplo**
-  - Ação: inserir alguns artistas, músicas, lançamentos e eventos fictícios (conteúdo geek).
-  - Verificação: `SELECT` em cada tabela retorna os registros de exemplo.
-
-- [ ] **P2.3 Criar conexão em `includes/db.php` (local)**
-  - Ação: copiar `config/db.example.php` para `includes/db.php` e preencher dados locais; conectar com PDO (ou mysqli) e charset `utf8mb4`.
-  - Verificação: uma página simples que faz `SELECT 1` (ou lista 1 registro) funciona sem erro de conexão.
-
-### Fase 3 — Páginas do MVP (uma de cada vez)
-- [ ] **P3.1 Catálogo (`pages/musicas.php`)**
-  - Ação: listar músicas do banco com título, artista, gênero e obra relacionada.
-  - Verificação: a página mostra os registros do `seed.sql`; links/IDs abrem o detalhe correto.
-
-- [ ] **P3.2 Detalhe da música (`pages/musica.php?id=...`)**
-  - Ação: exibir dados de uma música pelo `id` (com tratamento para id inválido).
-  - Verificação: id válido mostra a música; id inexistente mostra mensagem amigável (sem erro fatal).
-
-- [ ] **P3.3 Lista e perfil de artistas (`pages/artistas.php`, `pages/artista.php?id=...`)**
-  - Ação: listar artistas e mostrar perfil com as músicas do artista.
-  - Verificação: clicar em um artista leva ao perfil; o perfil lista apenas músicas daquele artista.
-
-- [ ] **P3.4 Lançamentos/novos artistas (`pages/lancamentos.php`)**
-  - Ação: exibir lançamentos e novos artistas (dados do banco).
-  - Verificação: a página carrega e mostra apenas conteúdo relacionado a música geek cadastrado.
-
-- [ ] **P3.5 Shows e eventos (`pages/eventos.php`)**
-  - Ação: listar eventos com nome, artista/atração, data, local e link oficial.
-  - Verificação: cada evento mostra fonte/link oficial quando existir; datas e locais aparecem corretamente.
-
-- [ ] **P3.6 Pesquisa e filtros básicos (no catálogo)**
-  - Ação: adicionar formulário de busca (nome da música/artista) e filtros (gênero, obra relacionada) usando consulta parametrizada.
-  - Verificação: buscar um termo conhecido retorna o item esperado; filtro reduz a lista; busca vazia volta a listar tudo.
-
-- [ ] **P3.7 Destaques na página inicial (`index.php`)**
-  - Ação: mostrar uma seção de destaques (selecionados por campo no banco, ex.: `destaque = 1`).
-  - Verificação: alterar o campo de destaque no banco reflete na home após recarregar.
-
-### Fase 4 — Qualidade e acabamento do MVP
-- [ ] **P4.1 Navegação completa**
-  - Ação: garantir que o menu leve a todas as páginas principais.
-  - Verificação: clicar em cada item do menu abre a página correta, sem link quebrado.
-
-- [ ] **P4.2 Validação básica e segurança mínima**
-  - Ação: usar prepared statements em todas as consultas com entrada do usuário; escapar saída com `htmlspecialchars`.
-  - Verificação: busca com `'` ou `<script>` não quebra a página nem executa script.
-
-- [ ] **P4.3 Revisar conteúdo e links**
-  - Ação: conferir textos, links externos (`target="_blank"` + `rel="noopener noreferrer"`) e dados obrigatórios.
-  - Verificação: checklist manual passa (ver AGENTS.md, seção “Procedimento de testes”).
-
-- [ ] **P4.4 Revisão final do MVP**
-  - Ação: comparar o site com os critérios de aceitação do `PRODUCT.md` (seção 8).
-  - Verificação: todos os critérios da seção 8 estão atendidos ou têm observação registrada.
-
----
-
-## 3) Definição de “pronto” para cada tarefa
-Uma tarefa só está concluída quando:
-1. O código foi salvo.
-2. A verificação descrita foi executada.
-3. Não há erro visível na página nem erro fatal de PHP para o caso testado.
-4. Nenhum segredo (senha real) foi colocado em arquivo de exemplo/versionado.
+## 4) Fora do escopo (não fazer agora)
+- Login/cadastro de usuário.
+- Favoritos e ranking automático.
+- Upload/streaming de áudio próprio.
+- Área administrativa completa.
+- Player próprio.

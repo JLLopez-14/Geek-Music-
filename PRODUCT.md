@@ -1,4 +1,4 @@
-﻿# PRODUCT.md — Geek Music
+# PRODUCT.md — Geek Music
 
 ## 1. Visão geral
 
