@@ -1,6 +1,10 @@
 <?php
+require_once __DIR__ . '/auth.php';
+geek_music_session_start();
+
 $paginaAtual = $paginaAtual ?? '';
 $baseUrl = $baseUrl ?? '';
+$usuarioLogado = geek_music_auth_user();
 
 function gm_nav_class(string $pagina, string $paginaAtual): string
 {
@@ -26,6 +30,13 @@ function gm_aria_current(string $pagina, string $paginaAtual): string
     <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo</a>
     <header class="site-header" id="site-header">
         <div class="container header-inner">
+            <div class="header-auth">
+                <a class="account-button" href="<?php echo htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8'); ?>pages/<?php echo $usuarioLogado ? 'minha-conta.php' : 'login.php'; ?>" aria-label="<?php echo $usuarioLogado ? 'Minha conta' : 'Entrar na conta'; ?>" title="<?php echo $usuarioLogado ? 'Minha conta' : 'Entrar'; ?>">
+                    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true" focusable="false">
+                        <path d="M12 12.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6.5 7c0-3.314 2.91-5.5 6.5-5.5s6.5 2.186 6.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                    </svg>
+                </a>
+            </div>
             <a class="brand" href="<?php echo htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8'); ?>index.php" aria-label="Geek Music - Página inicial">
                 <img class="brand-logo" src="<?php echo htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8'); ?>assets/images/logo-geek-music.webp" alt="Logo Geek Music" width="96" height="96">
                 <span class="brand-text">Geek <span class="brand-accent">Music</span></span>
