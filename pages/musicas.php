@@ -3,22 +3,8 @@ $paginaAtual = 'musicas';
 $tituloPagina = 'Catálogo de Músicas — Geek Music';
 $baseUrl = '../';
 
-$musicas = [
-    ['id' => 1, 'titulo' => 'Akuma no Ko (Rock Ver.)', 'artista' => 'Hiro Tanaka', 'genero' => 'Rock', 'anime' => 'Attack on Titan', 'jogo' => '', 'obra' => 'Attack on Titan', 'capa' => 'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 2, 'titulo' => 'Neon Respawn', 'artista' => 'Lia Kurogane', 'genero' => 'Synthwave', 'anime' => '', 'jogo' => 'Cyber Drift', 'obra' => 'Cyber Drift', 'capa' => 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-    ['id' => 3, 'titulo' => 'Boss Battle', 'artista' => 'Ryu Beats', 'genero' => 'Eletrônico', 'anime' => '', 'jogo' => 'Final Fantasy', 'obra' => 'Final Fantasy', 'capa' => 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 4, 'titulo' => 'Luz de Konoha', 'artista' => 'Neko Flow', 'genero' => 'Lo-fi', 'anime' => 'Naruto', 'jogo' => '', 'obra' => 'Naruto', 'capa' => 'https://images.unsplash.com/photo-1453090927415-5f45085b65c0?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-    ['id' => 5, 'titulo' => 'Pixel Hearts', 'artista' => 'Lia Kurogane', 'genero' => 'J-pop', 'anime' => '', 'jogo' => 'Stardew Valley', 'obra' => 'Stardew Valley', 'capa' => 'https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 6, 'titulo' => 'Shinigami Pulse', 'artista' => 'Sakura Noise', 'genero' => 'Metal', 'anime' => 'Death Note', 'jogo' => '', 'obra' => 'Death Note', 'capa' => 'https://images.unsplash.com/photo-1471478331149-c72f17e33c73?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 7, 'titulo' => 'Overdrive Horizon', 'artista' => 'Kenta Vox', 'genero' => 'Rock', 'anime' => '', 'jogo' => 'Sonic Frontiers', 'obra' => 'Sonic Frontiers', 'capa' => 'https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-    ['id' => 8, 'titulo' => 'Midnight Summon', 'artista' => 'Yumi Eclipse', 'genero' => 'J-pop', 'anime' => 'Jujutsu Kaisen', 'jogo' => '', 'obra' => 'Jujutsu Kaisen', 'capa' => 'https://images.unsplash.com/photo-1483412033650-1015ddeb83d1?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 9, 'titulo' => '8-Bit Rebellion', 'artista' => 'Ryu Beats', 'genero' => 'Chiptune', 'anime' => '', 'jogo' => 'Mega Man', 'obra' => 'Mega Man', 'capa' => 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-    ['id' => 10, 'titulo' => 'Crimson Titan', 'artista' => 'Hiro Tanaka', 'genero' => 'Rock', 'anime' => 'Attack on Titan', 'jogo' => '', 'obra' => 'Attack on Titan', 'capa' => 'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 11, 'titulo' => 'Starlight Quest', 'artista' => 'Mika Aozora', 'genero' => 'Orquestral', 'anime' => '', 'jogo' => 'The Legend of Zelda', 'obra' => 'The Legend of Zelda', 'capa' => 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-    ['id' => 12, 'titulo' => 'Afterlife Frequency', 'artista' => 'Neko Flow', 'genero' => 'Lo-fi', 'anime' => 'Bleach', 'jogo' => '', 'obra' => 'Bleach', 'capa' => 'https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 13, 'titulo' => 'Arena Zero', 'artista' => 'Kenta Vox', 'genero' => 'Eletrônico', 'anime' => '', 'jogo' => 'Valorant', 'obra' => 'Valorant', 'capa' => 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-    ['id' => 14, 'titulo' => 'Sakura Rising', 'artista' => 'Yumi Eclipse', 'genero' => 'J-pop', 'anime' => 'Demon Slayer', 'jogo' => '', 'obra' => 'Demon Slayer', 'capa' => 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-];
+// Fonte única das músicas (usada também por pages/musica.php).
+require __DIR__ . '/dados-musicas.php';
 
 function normalizar_texto(string $texto): string
 {

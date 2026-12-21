@@ -3,18 +3,26 @@ $paginaAtual = 'lancamentos';
 $tituloPagina = 'Lançamentos e Novos Artistas — Geek Music';
 $baseUrl = '../';
 
-$lancamentos = [
-    ['id' => 1, 'titulo' => 'Crimson Titan', 'artista' => 'Hiro Tanaka', 'genero' => 'Rock', 'anime' => 'Attack on Titan', 'jogo' => '', 'obra' => 'Attack on Titan', 'tipo' => 'Single', 'data' => '2026-05-10', 'capa' => 'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 2, 'titulo' => 'Neon Respawn', 'artista' => 'Lia Kurogane', 'genero' => 'Synthwave', 'anime' => '', 'jogo' => 'Cyber Drift', 'obra' => 'Cyber Drift', 'tipo' => 'Single', 'data' => '2026-05-07', 'capa' => 'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-    ['id' => 3, 'titulo' => 'Midnight Summon', 'artista' => 'Yumi Eclipse', 'genero' => 'J-pop', 'anime' => 'Jujutsu Kaisen', 'jogo' => '', 'obra' => 'Jujutsu Kaisen', 'tipo' => 'EP', 'data' => '2026-05-02', 'capa' => 'https://images.unsplash.com/photo-1483412033650-1015ddeb83d1?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 4, 'titulo' => 'Boss Rush Protocol', 'artista' => 'Ryu Beats', 'genero' => 'Chiptune', 'anime' => '', 'jogo' => 'Mega Man', 'obra' => 'Mega Man', 'tipo' => 'Single', 'data' => '2026-04-28', 'capa' => 'https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-    ['id' => 5, 'titulo' => 'Sakura Rising', 'artista' => 'Yumi Eclipse', 'genero' => 'J-pop', 'anime' => 'Demon Slayer', 'jogo' => '', 'obra' => 'Demon Slayer', 'tipo' => 'Single', 'data' => '2026-04-24', 'capa' => 'https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 6, 'titulo' => 'Afterlife Frequency', 'artista' => 'Neko Flow', 'genero' => 'Lo-fi', 'anime' => 'Bleach', 'jogo' => '', 'obra' => 'Bleach', 'tipo' => 'Álbum', 'data' => '2026-04-20', 'capa' => 'https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-    ['id' => 7, 'titulo' => 'Arena Zero', 'artista' => 'Kenta Vox', 'genero' => 'Eletrônico', 'anime' => '', 'jogo' => 'Valorant', 'obra' => 'Valorant', 'tipo' => 'Single', 'data' => '2026-04-16', 'capa' => 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 8, 'titulo' => 'Starlight Quest', 'artista' => 'Mika Aozora', 'genero' => 'Orquestral', 'anime' => '', 'jogo' => 'The Legend of Zelda', 'obra' => 'The Legend of Zelda', 'tipo' => 'EP', 'data' => '2026-04-11', 'capa' => 'https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-    ['id' => 9, 'titulo' => 'Shinigami Pulse', 'artista' => 'Sakura Noise', 'genero' => 'Metal', 'anime' => 'Death Note', 'jogo' => '', 'obra' => 'Death Note', 'tipo' => 'Single', 'data' => '2026-04-06', 'capa' => 'https://images.unsplash.com/photo-1471478331149-c72f17e33c73?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://www.youtube.com/'],
-    ['id' => 10, 'titulo' => 'Overdrive Horizon', 'artista' => 'Kenta Vox', 'genero' => 'Rock', 'anime' => '', 'jogo' => 'Sonic Frontiers', 'obra' => 'Sonic Frontiers', 'tipo' => 'Single', 'data' => '2026-03-30', 'capa' => 'https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=700&q=80', 'ouvir' => 'https://open.spotify.com/'],
-];
+// Fonte única de músicas: os lançamentos usam os mesmos IDs do catálogo/detalhe.
+require __DIR__ . '/dados-musicas.php';
+
+$lancamentos = array_map(static function (array $musica): array {
+    $extra = isset($musica['extra']) && is_string($musica['extra']) ? trim($musica['extra']) : '';
+
+    return [
+        'id' => (int) ($musica['id'] ?? 0),
+        'titulo' => (string) ($musica['titulo'] ?? ''),
+        'artista' => (string) ($musica['artista'] ?? ''),
+        'genero' => (string) ($musica['genero'] ?? ''),
+        'anime' => (string) ($musica['anime'] ?? ''),
+        'jogo' => (string) ($musica['jogo'] ?? ''),
+        'obra' => (string) ($musica['obra'] ?? ''),
+        'tipo' => $extra !== '' ? $extra : 'Single digital',
+        'data' => (string) ($musica['lancamento'] ?? ''),
+        'capa' => (string) ($musica['capa'] ?? ''),
+        'ouvir' => (string) ($musica['ouvir'] ?? ''),
+    ];
+}, $musicas);
 
 $novosArtistas = [
     ['id' => 3, 'nome' => 'Lia Kurogane', 'estilo' => 'Synthwave / Game Music', 'generos' => ['Synthwave', 'Game Music'], 'descricao' => 'Produz faixas neon inspiradas em arcades, corridas futuristas e noites de gameplay.', 'independente' => true, 'foto' => 'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=500&q=80'],
