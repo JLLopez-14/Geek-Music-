@@ -1,5 +1,5 @@
 /**
- * Geek Music - interações da Home (menu mobile e carrossel)
+ * Geek Music - interações compartilhadas (menu mobile, carrossel e login demonstrativo)
  */
 (function () {
   'use strict';
@@ -171,8 +171,66 @@
     updateUi();
   }
 
+  function initAuthDemo() {
+    var message = document.getElementById('login-mensagem');
+
+    document.querySelectorAll('[data-password-toggle]').forEach(function (toggle) {
+      var input = document.getElementById(toggle.getAttribute('data-password-toggle'));
+      var toggleText = toggle.querySelector('.auth-password-toggle-text');
+      if (!input) return;
+
+      var mostrarLabel = toggle.getAttribute('data-label-mostrar') || 'Mostrar senha';
+      var ocultarLabel = toggle.getAttribute('data-label-ocultar') || 'Ocultar senha';
+
+      toggle.hidden = false;
+      toggle.addEventListener('click', function () {
+        var mostrar = input.type === 'password';
+        input.type = mostrar ? 'text' : 'password';
+        toggle.setAttribute('aria-pressed', mostrar ? 'true' : 'false');
+        toggle.setAttribute('aria-label', mostrar ? ocultarLabel : mostrarLabel);
+        if (toggleText) {
+          toggleText.textContent = mostrar ? 'Ocultar' : 'Mostrar';
+        }
+      });
+    });
+
+    var forgot = document.querySelector('[data-demo-forgot]');
+    if (forgot && message) {
+      forgot.addEventListener('click', function (event) {
+        event.preventDefault();
+        message.className = 'auth-message auth-message--info';
+        message.setAttribute('role', 'status');
+        message.textContent = 'Demonstração: a recuperação de senha ainda não está disponível. Ela poderá ser implementada após a integração com o banco de dados.';
+        message.focus();
+      });
+    }
+  }
+
+  function forEachElement(nodes, callback) {
+    if (!nodes) return;
+    if (typeof nodes.forEach === 'function') {
+      nodes.forEach(callback);
+      return;
+    }
+    for (var i = 0; i < nodes.length; i += 1) {
+      callback(nodes[i]);
+    }
+  }
+
+  function initImageFallbacks() {
+    forEachElement(document.querySelectorAll('[data-image-frame]'), function (frame) {
+      forEachElement(frame.querySelectorAll('[data-image-fallback]'), function (image) {
+        image.addEventListener('error', function () {
+          frame.classList.add('has-image-error');
+        });
+      });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initMenu();
     initCarousel();
+    initAuthDemo();
+    initImageFallbacks();
   });
 })();
