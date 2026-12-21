@@ -1,0 +1,24 @@
+# Geek Music - arquivos locais/sensiveis
+
+# Credenciais locais do banco (NAO versionar)
+config/database.local.php
+config/database.local.php.*
+!config/database.example.php
+
+# Arquivos temporarios de teste local (nao versionar)
+pages/_db_test.php
+
+# Dependencias/ambientes (caso usados no futuro)
+.env
+.env.*
+vendor/
+
+# Sistema operacional / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
