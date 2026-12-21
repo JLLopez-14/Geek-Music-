@@ -544,7 +544,7 @@
 <body>
   <header class="doc-header">
     <h1>Wireframes visuais — Geek Music (MVP)</h1>
-    <p>Representação visual das telas descritas em <code>NAVEGACAO.md</code>. Wireframes de baixa/média fidelidade para alinhar estrutura, conteúdo, navegação e estados antes da implementação.</p>
+    <p>Representação visual das telas descritas em <code>NAVEGACAO.md</code>. Wireframes de baixa/média fidelidade alinhados ao código atual. Legenda: <strong>Implementado</strong> (rota existe e funciona), <strong>Parcial</strong> (consulta/exibição existem, ações pendentes) e <strong>Futuro</strong> (regra ilustrativa, sem implementação).</p>
   </header>
   <nav class="doc-nav" aria-label="Navegação do documento">
     <a href="#globais">Globais</a>
@@ -560,7 +560,7 @@
     <a href="#tela-a1">A1. Cadastro</a>
     <a href="#tela-a2">A2. Login</a>
     <a href="#tela-a3">A3. Avaliação</a>
-    <a href="#tela-a4">A4. Painel artista</a>
+    <a href="#tela-a4">A4. Minha Conta</a>
     <a href="#tela-a5">A5. Publicar música</a>
     <a href="#tela-a6">A6. Editar perfil</a>
     <a href="#tela-a7">A7. Admin</a>
@@ -574,7 +574,7 @@
         <h2>Elementos globais</h2>
         <span class="file">includes/header.php · includes/footer.php</span>
       </div>
-      <p class="screen-meta">Presentes em todas as telas públicas. O cabeçalho contém logo/link para Home, menu com página atual destacada e busca. O rodapé contém links e avisos legais obrigatórios.</p>
+      <p class="screen-meta">Implementado com ressalva de fidelidade. Cabeçalho: logo/link para Home, menu com página atual destacada, busca por música/artista/obra e ação de conta que alterna entre “Entrar” e “Minha conta” conforme a sessão. Rodapé: links e avisos legais. Este wireframe não ilustra o estado autenticado nem o FlyonUI por CDN.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -634,7 +634,7 @@
         <h2>Tela 1 — Início (Home)</h2>
         <span class="file">index.php</span>
       </div>
-      <p class="screen-meta">Apresenta a plataforma e conduz à descoberta por destaques, recomendações, artistas, populares, lançamentos e eventos. Ordem fixa das seções conforme NAVEGACAO.md.</p>
+      <p class="screen-meta"><strong>Implementada</strong> com dados fictícios em <code>index.php</code>. Apresenta destaques, recomendações, artistas, populares, lançamentos e eventos em ordem fixa. Não há carregamento assíncrono nem estado global de erro nesta tela.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -783,19 +783,19 @@
       </div>
 
       <div class="state-notes">
-        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton no carrossel e em cada seção (ou carregamento do servidor).</p></div>
-        <div class="state-note empty"><h4>Vazio</h4><p>Carrossel: "Nenhum destaque publicado ainda." + [Ver catálogo]. Lançamentos/eventos: mensagem curta. Seções opcionais sem dados podem ser ocultadas.</p></div>
-        <div class="state-note success"><h4>Sucesso</h4><p>Seções na ordem definida, limites respeitados, CTAs e links funcionando.</p></div>
-        <div class="state-note error"><h4>Erro</h4><p>Erro parcial: aviso só na seção afetada + [Tentar novamente]. Erro total: mensagem geral + [Tentar novamente].</p></div>
+        <div class="state-note loading"><h4>Estado atual</h4><p>Home renderiza arrays locais no servidor; não há skeleton nem carregamento assíncrono.</p></div>
+        <div class="state-note empty"><h4>Vazio</h4><p>Não há estado vazio global: as seções são preenchidas pelos arrays de <code>index.php</code>.</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Seções na ordem definida, com links internos e externos funcionando.</p></div>
+        <div class="state-note error"><h4>Erro</h4><p>Não há bloco genérico de erro na Home; o conteúdo é estático nesta etapa.</p></div>
       </div>
-    </section> lockers
+    </section>
     <!-- TELA 2: CATÁLOGO -->
     <section class="screen" id="tela-2">
       <div class="screen-title">
         <h2>Tela 2 — Catálogo de músicas</h2>
         <span class="file">pages/musicas.php</span>
       </div>
-      <p class="screen-meta">Lista, busca e filtra músicas. Filtros por GET (persistem na URL). Consulta com prepared statements. Paginação de 12 itens.</p>
+      <p class="screen-meta"><strong>Implementada</strong> com dados fictícios em <code>pages/dados-musicas.php</code> (14 músicas). Busca e filtros por GET persistem na URL; o limite inicial é 8 itens e “Carregar mais” incrementa 8. Não há paginação numerada nem consulta ao banco.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -824,10 +824,7 @@
                     <label>Obra relacionada</label>
                     <div class="input">Todas ▾</div>
                   </div>
-                  <div class="field">
-                    <label>Ordem</label>
-                    <div class="input">Mais recentes ▾</div>
-                  </div>
+                  <!-- Não há filtro de ordem no catálogo atual. -->
                   <div class="filter-actions">
                     <span class="btn btn-primary">Filtrar</span>
                     <span class="btn btn-secondary">Limpar filtros</span>
@@ -835,7 +832,7 @@
                 </div>
               </div>
 
-              <div style="margin: 0 0 10px; color:#cfd3da; font-size:12px;">Mostrando 12 músicas</div>
+              <div style="margin: 0 0 10px; color:#cfd3da; font-size:12px;">Mostrando 8 de 14 músicas</div>
               <div class="grid grid-3">
                 <div class="card">
                   <div class="ph img"><span>capa / placeholder</span></div>
@@ -887,12 +884,8 @@
                 </div>
               </div>
 
-              <div style="display:flex; gap:10px; justify-content:center; align-items:center; margin-top:18px; font-size:12px;">
-                <span class="btn btn-secondary btn-sm">← Anterior</span>
-                <span style="color:#fff; font-weight:700;">1</span>
-                <span class="muted">2</span>
-                <span class="muted">3</span>
-                <span class="btn btn-secondary btn-sm">Próxima →</span>
+              <div style="display:flex; justify-content:center; margin-top:18px; font-size:12px;">
+                <span class="btn btn-secondary btn-sm">Carregar mais músicas</span>
               </div>
             </div>
             <div class="wf-footer"><div class="f-brand">GEEK MUSIC — Música geek em um só lugar</div><div class="f-links">Início · Músicas · Artistas · Lançamentos · Eventos</div><div class="f-legal">Avisos legais no rodapé.</div></div>
@@ -915,7 +908,7 @@
                 <div class="field" style="margin-bottom:8px;"><label>Obra relacionada</label><div class="input">Todas ▾</div></div>
                 <div style="display:flex; gap:8px;"><span class="btn btn-primary btn-sm">Filtrar</span><span class="btn btn-secondary btn-sm">Limpar</span></div>
               </div>
-              <div class="small muted" style="margin-bottom:8px;">12 músicas</div>
+              <div class="small muted" style="margin-bottom:8px;">8 de 14 músicas</div>
               <div class="card" style="margin-bottom:10px;">
                 <div class="ph img wide"><span>capa</span></div>
                 <div class="body">
@@ -938,10 +931,10 @@
       </div>
 
       <div class="state-notes">
-        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton de 6 cards + "Carregando músicas..."</p></div>
-        <div class="state-note empty"><h4>Vazio / sem resultado</h4><p>Sem registros: "Ainda não há músicas cadastradas...". Busca vazia: "Nenhuma música encontrada para “termo”..." + [Limpar filtros].</p></div>
-        <div class="state-note success"><h4>Sucesso</h4><p>Grade de cards + contador ("Mostrando 12 músicas" / "3 músicas encontradas para “anime”"). URL mantém filtros.</p></div>
-        <div class="state-note error"><h4>Erro</h4><p>Validação: "Digite um termo com pelo menos 2 caracteres." Consulta: "Não foi possível carregar o catálogo..." + [Tentar novamente].</p></div>
+        <div class="state-note loading"><h4>Carregando</h4><p>Não há carregamento assíncrono; os cards são renderizados no servidor a partir dos arrays.</p></div>
+        <div class="state-note empty"><h4>Vazio / sem resultado</h4><p>"Nenhuma música encontrada", com variação para o termo buscado + [Limpar filtros] e [Voltar ao início].</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Grade de cards + contador (“Mostrando 8 de 14 músicas”). “Carregar mais” mantém os filtros na URL.</p></div>
+        <div class="state-note error"><h4>Erro</h4><p>Validação: texto limitado a 60 caracteres; filtros inválidos são ignorados. Não há mensagem de erro de consulta nesta página.</p></div>
       </div>
     </section>
 
@@ -951,7 +944,7 @@
         <h2>Tela 3 — Detalhe da música</h2>
         <span class="file">pages/musica.php?id=...</span>
       </div>
-      <p class="screen-meta">Mostra todos os dados da música e o caminho para ouvi-la legalmente. Links externos abrem em nova aba.</p>
+      <p class="screen-meta"><strong>Implementada</strong> com dados fictícios em <code>pages/musica.php</code>, usando <code>dados-musicas.php</code> e <code>dados-artistas.php</code>. Exibe capa, título, artista, gêneros, obra, descrição e um link externo para ouvir. ID ausente/inválido gera estado amigável na própria página, sem redirect ou status 404.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -979,9 +972,7 @@
                   <p class="desc">Descrição curta da música, contexto da obra relacionada e informações relevantes para o fã. Texto com até ~600 caracteres, exibido apenas quando houver.</p>
 
                   <div class="stack-actions">
-                    <span class="btn btn-primary">Ouvir no Spotify ↗</span>
-                    <span class="btn btn-secondary">Ouvir no YouTube ↗</span>
-                    <span class="btn btn-secondary">Ouvir no Deezer ↗</span>
+                    <span class="btn btn-primary">Ouvir música ↗</span>
                   </div>
 
                   <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -1010,8 +1001,7 @@
               <div class="badges"><span class="badge badge-neutral">rock</span><span class="badge badge-neutral">Anime: Naruto</span></div>
               <p class="desc" style="font-size:12px;">Descrição curta da música...</p>
               <div class="stack-actions" style="max-width:none;">
-                <span class="btn btn-primary">Ouvir no Spotify ↗</span>
-                <span class="btn btn-secondary">Ouvir no YouTube ↗</span>
+                <span class="btn btn-primary">Ouvir música ↗</span>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <span class="btn btn-secondary btn-sm">Ver artista</span>
@@ -1023,10 +1013,10 @@
       </div>
 
       <div class="state-notes">
-        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton do cabeçalho + blocos. "Carregando música..."</p></div>
-        <div class="state-note empty"><h4>Sem link / ID ausente</h4><p>Sem link: "Link para ouvir ainda não disponível." ID ausente: redireciona para catálogo com aviso.</p></div>
-        <div class="state-note success"><h4>Sucesso</h4><p>Dados completos, badges, descrição e botões de ouvir no Spotify/YouTube/Deezer etc.</p></div>
-        <div class="state-note error"><h4>Não encontrado / erro</h4><p>ID inválido/inexistente: "Não encontramos esta música." + [Ir para o catálogo]. Erro: "Não foi possível carregar esta música..." + [Tentar novamente].</p></div>
+        <div class="state-note loading"><h4>Carregando</h4><p>Não há carregamento assíncrono; a música é resolvida no servidor pelo parâmetro <code>id</code>.</p></div>
+        <div class="state-note empty"><h4>Sem link</h4><p>Quando não há link de ouvir, o botão não é exibido; a página não mostra uma mensagem específica para esse caso.</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Dados da música, badges, descrição, cartão do artista e um link externo para ouvir.</p></div>
+        <div class="state-note error"><h4>Não encontrado</h4><p>ID ausente/inválido/inexistente: “Música não encontrada”, com [Voltar ao catálogo] e [Ir para o início]. Sem redirect e sem status HTTP 404.</p></div>
       </div>
     </section>
 
@@ -1036,7 +1026,7 @@
         <h2>Tela 4 — Artistas</h2>
         <span class="file">pages/artistas.php</span>
       </div>
-      <p class="screen-meta">Lista artistas cadastrados. Busca opcional por nome (2–60 caracteres).</p>
+      <p class="screen-meta"><strong>Implementada</strong> com dados fictícios em <code>pages/dados-artistas.php</code> (10 artistas). Busca por nome/estilo/descrição e filtro por estilo, ambos por GET; limite inicial de 8 itens com “Carregar mais”.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -1052,11 +1042,12 @@
               <div class="section-head" style="margin-top:0;"><h3 style="font-size:24px;">Artistas</h3></div>
               <div class="filters">
                 <div class="filter-row">
-                  <div class="field" style="max-width:420px;"><label>Buscar artista</label><div class="input">🔍 Nome do artista...</div></div>
-                  <div class="filter-actions"><span class="btn btn-primary">Buscar</span><span class="btn btn-secondary">Limpar</span></div>
+                  <div class="field" style="max-width:420px;"><label>Buscar artista</label><div class="input">🔍 Nome, estilo ou descrição...</div></div>
+                  <div class="field"><label>Estilo</label><div class="input">Todos ▾</div></div>
+                  <div class="filter-actions"><span class="btn btn-primary">Filtrar</span><span class="btn btn-secondary">Limpar</span></div>
                 </div>
               </div>
-              <div style="margin: 0 0 10px; color:#cfd3da; font-size:12px;">8 artistas</div>
+              <div style="margin: 0 0 10px; color:#cfd3da; font-size:12px;">8 de 10 artistas</div>
               <div class="grid grid-4">
                 <div class="card">
                   <div class="ph img"><span>foto / inicial</span></div>
@@ -1138,7 +1129,7 @@
       <div class="state-notes">
         <div class="state-note loading"><h4>Carregando</h4><p>Skeleton de cards. "Carregando artistas..."</p></div>
         <div class="state-note empty"><h4>Vazio</h4><p>Sem registros: "Ainda não há artistas cadastrados." Busca vazia: "Nenhum artista encontrado para “termo”."</p></div>
-        <div class="state-note success"><h4>Sucesso</h4><p>Grade de cards + contador ("8 artistas").</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Grade de cards + contador (“8 de 10 artistas”). “Carregar mais artistas” mantém os filtros.</p></div>
         <div class="state-note error"><h4>Erro</h4><p>"Não foi possível carregar os artistas. Tente novamente." + [Tentar novamente].</p></div>
       </div>
     </section>
@@ -1149,7 +1140,7 @@
         <h2>Tela 5 — Perfil do artista</h2>
         <span class="file">pages/artista.php?id=...</span>
       </div>
-      <p class="screen-meta">Apresenta o artista e reúne suas músicas. Mostra links oficiais externos e, opcionalmente, outros artistas para continuar navegando.</p>
+      <p class="screen-meta"><strong>Implementado</strong> com dados fictícios em <code>pages/artista.php</code>, usando <code>dados-artistas.php</code> e <code>dados-musicas.php</code>. Mostra nome, foto, bio, gêneros, links externos e as músicas do artista. A contagem é dinâmica; não há seção “Outros artistas”.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -1182,23 +1173,13 @@
               </div>
 
               <div class="section-head">
-                <h3>Músicas (4)</h3>
+                <h3>Músicas</h3>
                 <span class="link">Ver todas as músicas</span>
               </div>
               <div class="grid grid-3">
                 <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Gênero · Obra: Naruto</p><div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div></div></div>
                 <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Gênero · Obra: —</p><div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div></div></div>
                 <div class="card"><div class="ph img"><span>capa</span></div><div class="body"><p class="title">Título da música</p><p class="meta">Gênero · Obra: Bleach</p><div class="actions"><span class="btn btn-secondary btn-sm">Ouvir ↗</span><span class="btn btn-ghost btn-sm">Detalhes →</span></div></div></div>
-              </div>
-
-              <div class="section-head">
-                <h3>Outros artistas</h3>
-                <span class="muted small">(opcional)</span>
-              </div>
-              <div class="grid grid-4">
-                <div class="card"><div class="ph img" style="aspect-ratio:1/1;"><span>foto</span></div><div class="body"><p class="title">Outro artista</p><p class="meta">gênero</p></div></div>
-                <div class="card"><div class="ph img" style="aspect-ratio:1/1;"><span>foto</span></div><div class="body"><p class="title">Outro artista</p><p class="meta">gênero</p></div></div>
-                <div class="card"><div class="ph img" style="aspect-ratio:1/1;"><span>foto</span></div><div class="body"><p class="title">Outro artista</p><p class="meta">gênero</p></div></div>
               </div>
 
               <div style="margin-top:18px;"><span class="btn btn-ghost">← Voltar aos artistas</span></div>
@@ -1242,10 +1223,10 @@
       </div>
 
       <div class="state-notes">
-        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton do cabeçalho + cards. "Carregando artista..."</p></div>
-        <div class="state-note empty"><h4>Vazio</h4><p>Sem músicas: "Este artista ainda não tem músicas cadastradas." Sem links oficiais: bloco oculto.</p></div>
-        <div class="state-note success"><h4>Sucesso</h4><p>Perfil completo + links oficiais + lista de músicas do artista.</p></div>
-        <div class="state-note error"><h4>Não encontrado / erro</h4><p>ID inválido: "Não encontramos este artista." + [Ver todos os artistas]. Erro: aviso + [Tentar novamente].</p></div>
+        <div class="state-note loading"><h4>Carregando</h4><p>Não há carregamento assíncrono; o perfil é resolvido no servidor pelo parâmetro <code>id</code>.</p></div>
+        <div class="state-note empty"><h4>Vazio</h4><p>Artista sem músicas: estado específico com “Nenhuma música cadastrada para este artista” e link ao catálogo.</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Perfil com links oficiais e contagem dinâmica de músicas.</p></div>
+        <div class="state-note error"><h4>Não encontrado</h4><p>ID ausente/inválido/inexistente: “Artista não encontrado”, com volta aos artistas. Sem redirect e sem status HTTP 404.</p></div>
       </div>
     </section>
 
@@ -1255,7 +1236,7 @@
         <h2>Tela 6 — Lançamentos e novos artistas</h2>
         <span class="file">pages/lancamentos.php</span>
       </div>
-      <p class="screen-meta">Divulga novidades de música geek. Abas/seções: "Lançamentos" e "Novos artistas" (estado na URL: <code>?tipo=novos</code>).</p>
+      <p class="screen-meta"><strong>Implementada</strong> com dados fictícios. Abas “Lançamentos” e “Novos artistas” refletidas em <code>?tipo=...</code>; filtros GET por busca, gênero e obra; carregamento progressivo de 6 em 6. Os lançamentos vêm de <code>dados-musicas.php</code>, mantendo os IDs do catálogo.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -1371,10 +1352,10 @@
       </div>
 
       <div class="state-notes">
-        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton das duas seções/abas. "Carregando novidades..."</p></div>
-        <div class="state-note empty"><h4>Vazio</h4><p>"Nenhum lançamento divulgado no momento." (na aba ativa).</p></div>
-        <div class="state-note success"><h4>Sucesso</h4><p>Lista ordenada por data (mais recente primeiro). Aba ativa refletida na URL.</p></div>
-        <div class="state-note error"><h4>Erro</h4><p>"Não foi possível carregar os lançamentos. Tente novamente." + [Tentar novamente].</p></div>
+        <div class="state-note loading"><h4>Carregando</h4><p>Não há carregamento assíncrono; as abas são renderizadas no servidor.</p></div>
+        <div class="state-note empty"><h4>Vazio</h4><p>“Nenhum lançamento encontrado” ou “Nenhum novo artista encontrado”, com limpeza de filtros.</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Lançamentos ordenados por data; novos artistas priorizam independentes. Aba ativa e filtros refletidos na URL.</p></div>
+        <div class="state-note error"><h4>Erro</h4><p>Filtros inválidos são ignorados; não há mensagem de erro de consulta nesta página.</p></div>
       </div>
     </section>
 
@@ -1384,7 +1365,7 @@
         <h2>Tela 7 — Shows e eventos</h2>
         <span class="file">pages/eventos.php</span>
       </div>
-      <p class="screen-meta">Divulga eventos com informações verificáveis. Ordem padrão: data crescente (próximos primeiro). Eventos passados ficam ao final/ocultos com selo.</p>
+      <p class="screen-meta"><strong>Implementada</strong> com dados fictícios. Busca, cidade, tipo (presencial/online) e ordenação (<code>proximos</code> padrão ou <code>recentes</code>). Eventos passados recebem selo e ficam ao final na ordem padrão; não são ocultos. Links são placeholders identificados.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -1410,7 +1391,6 @@
                     <p class="meta">Descrição curta do evento com informações úteis ao público.</p>
                     <div class="actions">
                       <span class="btn btn-primary btn-sm">Mais informações ↗</span>
-                      <span class="btn btn-secondary btn-sm">Ver artista</span>
                     </div>
                   </div>
                 </div>
@@ -1423,7 +1403,6 @@
                     <p class="meta">Descrição curta do evento.</p>
                     <div class="actions">
                       <span class="btn btn-primary btn-sm">Ingressos ↗</span>
-                      <span class="btn btn-secondary btn-sm">Ver artista</span>
                     </div>
                   </div>
                 </div>
@@ -1488,10 +1467,10 @@
       </div>
 
       <div class="state-notes">
-        <div class="state-note loading"><h4>Carregando</h4><p>Skeleton de cards. "Carregando eventos..."</p></div>
-        <div class="state-note empty"><h4>Vazio</h4><p>"Nenhum evento divulgado no momento. Volte em breve." Evento sem link: "Link oficial ainda não disponível."</p></div>
-        <div class="state-note success"><h4>Sucesso</h4><p>Cards ordenados por data crescente. Selo "Evento passado" aplicado automaticamente.</p></div>
-        <div class="state-note error"><h4>Erro</h4><p>"Não foi possível carregar os eventos. Tente novamente." + [Tentar novamente].</p></div>
+        <div class="state-note loading"><h4>Carregando</h4><p>Não há carregamento assíncrono; os eventos são renderizados no servidor.</p></div>
+        <div class="state-note empty"><h4>Vazio</h4><p>“Nenhum evento encontrado” + limpar filtros / voltar ao início.</p></div>
+        <div class="state-note success"><h4>Sucesso</h4><p>Ordenação configurável; selo “Evento passado” calculado por data. Links de exemplo identificados como placeholder.</p></div>
+        <div class="state-note error"><h4>Erro</h4><p>Parâmetros inválidos são ignorados; não há mensagem de erro de consulta nesta página.</p></div>
       </div>
     </section>
 
@@ -1501,7 +1480,7 @@
         <h2>Tela 8 — Não encontrado / erro</h2>
         <span class="file">includes/ (bloco reutilizável) · 404 / 500</span>
       </div>
-      <p class="screen-meta">Usada para ID inválido, página inexistente ou falha de conexão. Nunca exibe erro fatal do PHP, stack trace ou detalhes técnicos.</p>
+      <p class="screen-meta"><strong>Parcial:</strong> não existe bloco reutilizável em <code>includes/</code> nem tratamento de 404/500. O que existe são estados inline em <code>musica.php</code>, <code>artista.php</code>, listagens e <code>logout.php</code>. Esses estados evitam erro fatal e oferecem caminho de volta, mas mantêm status HTTP 200.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -1549,10 +1528,10 @@
       </div>
 
       <div class="state-notes">
-        <div class="state-note empty"><h4>404 / não encontrado</h4><p>"Página não encontrada" ou "Não encontramos esta música/artista". Ações: Ir para o catálogo / Ver todos os artistas / Voltar para a Home.</p></div>
-        <div class="state-note error"><h4>500 / erro de sistema</h4><p>"Não foi possível carregar o conteúdo agora. Tente novamente." Sem detalhes técnicos. Botão [Tentar novamente].</p></div>
-        <div class="state-note loading"><h4>Regra técnica</h4><p>Nenhum ID inválido pode gerar erro fatal do PHP, página em branco ou stack trace visível.</p></div>
-        <div class="state-note success"><h4>Saída segura</h4><p>Sempre oferecer caminho de volta (catálogo, listagem ou Home).</p></div>
+        <div class="state-note empty"><h4>Não encontrado (inline)</h4><p>“Música não encontrada” / “Artista não encontrado”, com voltar ao catálogo, aos artistas ou à Home.</p></div>
+        <div class="state-note error"><h4>Falha de carregamento</h4><p>Minha Conta exibe mensagem genérica sem detalhes técnicos; logout com CSRF inválido responde 403.</p></div>
+        <div class="state-note loading"><h4>Regra técnica</h4><p>IDs inválidos não geram erro fatal, mas ainda não retornam status HTTP 404.</p></div>
+        <div class="state-note success"><h4>Saída segura</h4><p>Os estados existentes sempre oferecem caminho de volta.</p></div>
       </div>
     </section>
 
@@ -1566,7 +1545,7 @@
           <li>8 telas do MVP representadas (Home, Catálogo, Detalhe da música, Artistas, Perfil do artista, Lançamentos/novos artistas, Eventos, Não encontrado/erro).</li>
           <li>Elementos globais incluídos: cabeçalho (logo, menu, busca, hambúrguer mobile), rodapé e avisos legais.</li>
           <li>Componentes-chave representados: carrossel com indicadores/setas/CTA, filtros do catálogo, cards de música/artista/lançamento/evento, breadcrumb, abas de lançamentos, selo de evento passado, estados de erro/vazio.</li>
-          <li>Fora do MVP (login, favoritos, player, ranking automático, recomendações personalizadas) não geram botões ativos.</li>
+          <li>Login, cadastro e Minha Conta estão implementados e são representados em A1–A4 com status explícito. Favoritos, player, ranking automático e recomendações personalizadas permanecem como futuro.</li>
           <li>Links externos marcados com ↗ (nova aba + <code>rel="noopener noreferrer"</code> na implementação).</li>
           <li>Paleta visual do wireframe alinhada à identidade Geek Music (preto/cinza/vermelho/branco), conforme DESIGN.md.</li>
         </ul>
@@ -1575,16 +1554,16 @@
 
   
     <!-- ========================================================= -->
-    <!-- TELAS PLANEJADAS - CONTA, ARTISTA E ADMINISTRAÇÃO (A1-A7) -->
+    <!-- TELAS DE CONTA, ARTISTA E ADMINISTRAÇÃO (A1-A7) -->
     <!-- ========================================================= -->
 
     <!-- TELA A1: CADASTRO DE ARTISTA -->
     <section class="screen" id="tela-a1">
       <div class="screen-title">
-        <h2>A1 - Cadastro de artista</h2>
-        <span class="file">pages/cadastro-artista.php (planejado, pós-MVP)</span>
+        <h2>A1 - Cadastro (comum/artista)</h2>
+        <span class="file">pages/cadastro.php (implementado parcialmente; pages/cadastro-artista.php não existe)</span>
       </div>
-      <p class="screen-meta">Solicitação de conta para avaliação administrativa. Regras obrigatórias visíveis no formulário: <strong>2 critérios de alcance</strong> (10 mil visualizações em uma música E 5 mil inscritos no YouTube) e <strong>músicas com IA não são aceitas</strong>. O cadastro não publica conteúdo automaticamente.</p>
+      <p class="screen-meta"><strong>Parcial.</strong> O cadastro real está em <code>pages/cadastro.php</code>, com opção “Você é artista?”, validação no servidor, senha com hash, CSRF e criação de perfil com <code>status_aprovacao = nao_solicitado</code>. Este wireframe mantém as regras de produto — <strong>10 mil visualizações em uma música E 5 mil inscritos no YouTube</strong>, além da proibição de músicas com IA — mas os campos de comprovação, declaração de IA e envio de solicitação ainda não estão implementados. O cadastro não publica conteúdo automaticamente.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -1679,9 +1658,9 @@
     <section class="screen" id="tela-a2">
       <div class="screen-title">
         <h2>A2 - Login</h2>
-        <span class="file">pages/login.php (planejado, pós-MVP)</span>
+        <span class="file">pages/login.php (implementado)</span>
       </div>
-      <p class="screen-meta">Acesso para artistas e administração. O resultado do login direciona conforme o perfil/status: artista pendente/rejeitado vai para acompanhamento (A3), artista aprovado para o painel (A4) e admin para o painel administrativo (A7).</p>
+      <p class="screen-meta"><strong>Implementado:</strong> login real por e-mail/senha com PDO, <code>password_verify()</code>, CSRF e sessão. Usuários ativos são direcionados para <code>pages/minha-conta.php</code>; contas bloqueadas ou excluídas não entram. Não há redirecionamento por tipo de conta, nem opções “Lembrar de mim” ou recuperação de senha.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -1697,13 +1676,12 @@
               <div class="form-card">
                 <p class="eyebrow">Conta</p>
                 <h2 style="margin:0 0 6px">Entrar</h2>
-                <p class="sub" style="margin-bottom:16px">Acesse sua conta de artista ou administração.</p>
+                <p class="sub" style="margin-bottom:16px">Acesse sua conta do Geek Music.</p>
                 <div class="field"><label>E-mail</label><div class="input">voce@exemplo.com</div></div>
                 <div class="field"><label>Senha</label><div class="input input-muted">Sua senha</div></div>
-                <div class="h-row" style="justify-content:space-between; margin-bottom:14px"><label class="check-row" style="margin:0"><input type="checkbox"> <span>Lembrar de mim</span></label><span class="link-inline" style="font-size:12px">Esqueci minha senha</span></div>
                 <span class="btn btn-red btn-block">Entrar</span>
                 <div class="divider"></div>
-                <p class="mini-note" style="text-align:center;margin:0">Ainda não é artista aprovado? <span class="link-inline">Criar conta de artista</span></p>
+                <p class="mini-note" style="text-align:center;margin:0">Ainda não tem conta? <span class="link-inline">Criar conta</span></p>
               </div>
               <div class="alert alert-error" style="margin-top:14px"><strong>E-mail ou senha inválidos.</strong> Verifique os dados e tente novamente.</div>
             </div>
@@ -1719,13 +1697,12 @@
               <div class="form-card" style="padding:14px">
                 <p class="eyebrow">Conta</p>
                 <h2 style="margin:0 0 6px;font-size:22px">Entrar</h2>
-                <p class="sub" style="margin-bottom:14px">Acesse sua conta de artista ou administração.</p>
+                <p class="sub" style="margin-bottom:14px">Acesse sua conta do Geek Music.</p>
                 <div class="field"><label>E-mail</label><div class="input">voce@exemplo.com</div></div>
                 <div class="field"><label>Senha</label><div class="input input-muted">Sua senha</div></div>
-                <div style="text-align:right;margin:-4px 0 12px"><span class="link-inline" style="font-size:12px">Esqueci minha senha</span></div>
                 <span class="btn btn-red btn-block">Entrar</span>
                 <div class="divider"></div>
-                <p class="mini-note" style="text-align:center;margin:0">Novo por aqui? <span class="link-inline">Criar conta de artista</span></p>
+                <p class="mini-note" style="text-align:center;margin:0">Novo por aqui? <span class="link-inline">Criar conta</span></p>
               </div>
             </div>
             <div class="m-footer"><div class="f-brand">Geek Music</div><div class="f-links">Início · Músicas · Artistas</div></div>
@@ -1737,9 +1714,9 @@
     <section class="screen" id="tela-a3">
       <div class="screen-title">
         <h2>A3 - Acompanhamento da avaliação</h2>
-        <span class="file">pages/status-cadastro.php (planejado, pós-MVP)</span>
+        <span class="file">pages/minha-conta.php (implementado parcialmente; pages/status-cadastro.php não existe)</span>
       </div>
-      <p class="screen-meta">Área do artista após login. Mostra a solicitação recebida, status (pendente/aprovado/rejeitado), critérios avaliados e próximo passo. Artista não aprovado não publica conteúdo. A rejeição sempre exibe motivo.</p>
+      <p class="screen-meta"><strong>Parcial.</strong> A aba “Aprovação” de <code>pages/minha-conta.php</code> exibe status, links de solicitação registrada, declaração de IA e resposta administrativa quando existem. Os critérios de 10 mil visualizações e 5 mil inscritos aparecem como regra de produto. Não há envio de solicitação, reenvio nem fluxo administrativo implementado; estados e botões abaixo são ilustrativos.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -1772,14 +1749,14 @@
             <div class="wf-body" style="max-width:900px">
               <p class="eyebrow">Área do artista</p>
               <div class="h-row" style="justify-content:space-between;align-items:flex-start"><div><h2 style="margin:0 0 6px">Cadastro aprovado</h2><p class="sub">Decisão registrada em 15/12/2026.</p></div><span class="status-badge status-approved">Aprovado</span></div>
-              <div class="alert alert-success" style="margin-top:14px"><strong>Seu cadastro foi aprovado.</strong> Você já pode acessar o painel e publicar suas músicas diretamente.</div>
+              <div class="alert alert-success" style="margin-top:14px"><strong>Seu cadastro foi aprovado.</strong> Você pode acompanhar o status em Minha Conta. A publicação de músicas ainda não está disponível nesta etapa.</div>
               <div class="form-card">
                 <ul class="criteria-list">
                   <li><span class="criteria-icon ok">✓</span><div><strong>1 música com 10.000 visualizações</strong><div class="mini-note">Comprovado pela administração.</div></div></li>
                   <li><span class="criteria-icon ok">✓</span><div><strong>Canal no YouTube com 5.000 inscritos</strong><div class="mini-note">Comprovado pela administração.</div></div></li>
                   <li><span class="criteria-icon ok">✓</span><div><strong>Declaração de IA</strong><div class="mini-note">Sem uso de IA declarado.</div></div></li>
                 </ul>
-                <div class="h-row" style="margin-top:8px"><span class="btn btn-red">Ir para o painel do artista</span></div>
+                <div class="h-row" style="margin-top:8px"><span class="btn btn-red">Ver Minha Conta</span></div>
               </div>
             </div>
           </div>
@@ -1800,7 +1777,7 @@
                 </ul>
                 <div class="divider"></div>
                 <div class="field"><span class="field-label">Motivo da rejeição (administração)</span><div class="input-area" style="min-height:72px">O canal informado apresenta 3.200 inscritos no momento da verificação. Os dois critérios são obrigatórios: 10 mil visualizações em uma música E 5 mil inscritos no canal. Você pode reenviar a solicitação quando atingir o critério.</div></div>
-                <div class="h-row"><span class="btn btn-red">Editar e reenviar solicitação</span><span class="btn btn-dark">Voltar ao início</span></div>
+                <div class="h-row"><span class="btn btn-dark">Envio em etapa futura</span><span class="btn btn-dark">Voltar ao início</span></div>
               </div>
             </div>
           </div>
@@ -1825,7 +1802,7 @@
               <div class="divider"></div>
               <div class="h-row" style="justify-content:space-between"><h3 style="margin:0;font-size:16px">Exemplo rejeitado</h3><span class="status-badge status-rejected">Rejeitado</span></div>
               <div class="alert alert-error" style="margin-top:10px"><strong>Motivo:</strong> canal com 3.200 inscritos (mínimo 5.000). Os dois critérios são obrigatórios.</div>
-              <span class="btn btn-red btn-block">Editar e reenviar</span>
+              <span class="btn btn-dark btn-block">Envio em etapa futura</span>
             </div>
             <div class="m-footer"><div class="f-brand">Geek Music</div><div class="f-links">Ajuda · Sair</div></div>
           </div>
@@ -1835,10 +1812,10 @@
     <!-- TELA A4: PAINEL DO ARTISTA -->
     <section class="screen" id="tela-a4">
       <div class="screen-title">
-        <h2>A4 - Painel do artista aprovado</h2>
-        <span class="file">pages/painel-artista.php (planejado, pós-MVP)</span>
+        <h2>A4 - Minha Conta / recursos do artista (parcial)</h2>
+        <span class="file">pages/minha-conta.php (implementado; pages/painel-artista.php não existe)</span>
       </div>
-      <p class="screen-meta">Disponível apenas para artista com cadastro aprovado. Aqui o artista publica músicas diretamente (sem aprovação individual por música), gerencia seu catálogo e acessa a edição de perfil. A seleção de destaques da Home continua sendo da administração.</p>
+      <p class="screen-meta"><strong>Parcial.</strong> O dashboard <code>pages/minha-conta.php</code> exibe dados reais do artista: perfil, gêneros, links, solicitação, status e músicas próprias. Mesmo com perfil aprovado, a publicação não está disponível nesta etapa; os botões abaixo aparecem desabilitados ou como ilustração de regra futura. A edição de perfil e a publicação direta dependem de etapa posterior.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -1856,13 +1833,13 @@
                   <a>Sair</a>
                 </aside>
                 <div class="panel-main">
-                  <div class="h-row" style="justify-content:space-between;align-items:flex-start"><div><p class="eyebrow">Painel do artista</p><h2 style="margin:0 0 6px">Olá, LZ</h2><p class="sub">Seu cadastro está aprovado. Você pode publicar músicas diretamente.</p></div><span class="btn btn-red">+ Cadastrar nova música</span></div>
+                  <div class="h-row" style="justify-content:space-between;align-items:flex-start"><div><p class="eyebrow">Minha Conta · artista</p><h2 style="margin:0 0 6px">Olá, LZ</h2><p class="sub">Você pode consultar seus dados. A publicação de músicas ainda não está disponível nesta etapa.</p></div><span class="btn btn-dark">Adicionar música (em breve)</span></div>
                   <div class="kpi-row">
                     <div class="kpi"><div class="kpi-num">12</div><div class="kpi-lbl">Músicas publicadas</div></div>
                     <div class="kpi"><div class="kpi-num">4.2k</div><div class="kpi-lbl">Cliques em links</div></div>
                     <div class="kpi"><div class="kpi-num">Aprovado</div><div class="kpi-lbl">Status da conta</div></div>
                   </div>
-                  <div class="alert alert-success"><strong>Publicação direta ativa.</strong> Ao cadastrar uma música, ela fica disponível publicamente sem aprovação administrativa individual.</div>
+                  <div class="alert alert-warn"><strong>Regra futura:</strong> após a aprovação do artista, a publicação será direta, sem aprovação individual por música. Nesta etapa as ações estão desabilitadas.</div>
                   <div class="section-head"><div><h3 style="margin:0">Minhas músicas publicadas</h3></div><a class="link-more">Ver perfil público →</a></div>
                   <div class="table">
                     <div class="table-head table-songs"><div>Música</div><div>Gênero</div><div>Status</div><div>Ações</div></div>
@@ -1874,7 +1851,7 @@
                   <div class="form-card">
                     <h3 style="margin:0 0 8px;font-size:16px">Informações básicas do perfil</h3>
                     <p class="mini-note" style="margin:0 0 10px">Nome artístico: LZ • Gêneros: Trap, Rap geek • Canais: YouTube, Spotify</p>
-                    <span class="btn btn-dark">Editar perfil</span>
+                    <span class="btn btn-dark">Editar perfil (em breve)</span>
                   </div>
                 </div>
               </div>
@@ -1890,15 +1867,15 @@
             <div class="wf-body">
               <p class="eyebrow">Painel do artista</p>
               <div class="profile-top"><div class="avatar">LZ</div><div><h2 style="margin:0;font-size:22px">LZ</h2><div class="mini-note"><span class="status-badge status-approved">Aprovado</span></div></div></div>
-              <span class="btn btn-red btn-block">+ Cadastrar nova música</span>
+              <span class="btn btn-dark btn-block">Adicionar música (em breve)</span>
               <div class="kpi-row" style="margin-top:12px"><div class="kpi" style="min-width:0;flex:1"><div class="kpi-num">12</div><div class="kpi-lbl">Publicadas</div></div><div class="kpi" style="min-width:0;flex:1"><div class="kpi-num">4.2k</div><div class="kpi-lbl">Cliques</div></div></div>
-              <div class="alert alert-success">Publicação direta ativa (sem aprovação por música).</div>
+              <div class="alert alert-warn">Publicação direta: regra futura. Nesta etapa as ações estão desabilitadas.</div>
               <h3 style="margin:0 0 8px;font-size:16px">Minhas músicas</h3>
               <div class="table">
                 <div class="table-row table-songs"><div data-label="Música"><strong>Naruto Type Beat</strong><div class="mini-note">Trap • Naruto</div></div><div data-label="Status"><span class="status-badge status-published">Publicada</span></div><div data-label="Ações"><span class="action-link">Visualizar</span> · <span class="action-link">Editar</span></div></div>
                 <div class="table-row table-songs"><div data-label="Música"><strong>Level Up</strong><div class="mini-note">Rock • RPG</div></div><div data-label="Status"><span class="status-badge status-published">Publicada</span></div><div data-label="Ações"><span class="action-link">Visualizar</span> · <span class="action-link">Editar</span></div></div>
               </div>
-              <span class="btn btn-dark btn-block" style="margin-top:12px">Editar perfil</span>
+              <span class="btn btn-dark btn-block" style="margin-top:12px">Editar perfil (em breve)</span>
             </div>
             <div class="m-footer"><div class="f-brand">Geek Music</div><div class="f-links">Painel · Sair</div></div>
           </div>
@@ -1910,9 +1887,9 @@
     <section class="screen" id="tela-a5">
       <div class="screen-title">
         <h2>A5 - Cadastro e publicação de música</h2>
-        <span class="file">pages/nova-musica.php (planejado, pós-MVP)</span>
+        <span class="file">pages/nova-musica.php (Futuro, não implementado)</span>
       </div>
-      <p class="screen-meta">Formulário do artista aprovado. A música é publicada diretamente após o envio válido — <strong>não existe aprovação administrativa individual por música</strong>. IA deve ser declarada e músicas com IA não são aceitas.</p>
+      <p class="screen-meta"><strong>Futuro (não implementado).</strong> Regra de produto para o painel do artista aprovado: a música será publicada diretamente após envio válido, <strong>sem aprovação administrativa individual</strong>. A declaração de uso de IA será obrigatória e músicas com IA não serão aceitas.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -2007,9 +1984,9 @@
     <section class="screen" id="tela-a6">
       <div class="screen-title">
         <h2>A6 - Edição de perfil do artista</h2>
-        <span class="file">pages/editar-perfil-artista.php (planejado, pós-MVP)</span>
+        <span class="file">pages/editar-perfil-artista.php (Futuro, não implementado)</span>
       </div>
-      <p class="screen-meta">Permite ao artista aprovado atualizar sua apresentação pública. Alterações aqui não mudam o status de aprovação do cadastro. A administração mantém a seleção de destaques da Home.</p>
+      <p class="screen-meta"><strong>Futuro (não implementado).</strong> O botão “Editar perfil” existe desabilitado em Minha Conta. A edição permitirá atualizar a apresentação pública sem alterar o status de aprovação; a seleção de destaques da Home continua com a administração.</p>
 
       <div class="frames">
         <div class="frame-wrap">
@@ -2085,9 +2062,9 @@
     <section class="screen" id="tela-a7">
       <div class="screen-title">
         <h2>A7 - Painel administrativo (avaliação de artistas)</h2>
-        <span class="file">pages/admin/artistas.php (planejado, pós-MVP)</span>
+        <span class="file">pages/admin/artistas.php (Futuro, não implementado)</span>
       </div>
-      <p class="screen-meta">Área restrita à administração. Usada para avaliar cadastros de artistas (não músicas). Exibe critérios obrigatórios, links de comprovação, visualizações/inscritos informados para verificação e permite aprovar/rejeitar com justificativa. A administração também é responsável pelos destaques do carrossel da Home.</p>
+      <p class="screen-meta"><strong>Futuro (não implementado).</strong> Área restrita à administração para avaliar cadastros de artistas (não músicas), com critérios, links de comprovação e decisão com justificativa. A administração também seleciona os destaques do carrossel da Home. Não há painel administrativo nem permissão de admin implementada.</p>
 
       <div class="frames">
         <div class="frame-wrap">

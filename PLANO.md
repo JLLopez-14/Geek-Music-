@@ -1,119 +1,146 @@
 # PLANO.md - Geek Music (MVP / Evolução)
 
 Plano simples para um iniciante, com tarefas pequenas e verificáveis.
-**Status:** documentação atualizada para refletir o andamento real do projeto e a nova sequência de desenvolvimento (UI primeiro, banco depois).
 
-## 1) Estrutura de arquivos (estado atual + previsto)
+**Status (21/12/2026):** documentação sincronizada com o estado real do código. A base pública, a infraestrutura de banco, a autenticação real e o dashboard Minha Conta já estão implementados. As pendências atuais são ações desabilitadas, integração completa do catálogo público ao banco, fluxo administrativo e recursos futuros de produto.
 
-Estrutura pensada para XAMPP + PHP + MySQL, sem frameworks:
+## 1) Estrutura de arquivos (estado atual)
+
+Estrutura usada no XAMPP, sem frameworks:
 
 ```text
 geek-music/
-├── index.php                  # Página inicial (implementada)
-├── pages/                     # Páginas do site
-│   ├── musicas.php            # Catálogo com lista de músicas (implementada)
-│   ├── musica.php             # Detalhe de uma música (PENDENTE)
-│   ├── artistas.php           # Lista de artistas (implementada)
-│   ├── artista.php            # Perfil do artista (PENDENTE)
-│   ├── lancamentos.php        # Lançamentos e novos artistas (implementada)
-│   ├── eventos.php            # Shows e eventos (implementada)
-│   ├── login.php              # Login (PENDENTE - ETAPA 1: interface)
-│   └── cadastro.php           # Cadastro (PENDENTE - ETAPA 1: interface)
-├── includes/                  # Trechos reaproveitados
-│   ├── header.php             # <head>, topo e menu de navegação (implementado)
-│   ├── footer.php             # Rodapé (implementado)
-│   └── db.php                 # Conexão com o banco (PENDENTE - ETAPA 2; arquivo local, NÃO versionar)
+├── index.php                       # Home (implementada)
+├── pages/
+│   ├── musicas.php                 # Catálogo: busca, filtros, estado vazio e carregar mais
+│   ├── musica.php                  # Detalhe da música por id (implementado; dados fictícios)
+│   ├── artistas.php                # Diretório de artistas
+│   ├── artista.php                 # Perfil do artista por id (implementado; dados fictícios)
+│   ├── lancamentos.php             # Lançamentos e novos artistas (abas)
+│   ├── eventos.php                 # Shows e eventos
+│   ├── dados-musicas.php           # Fonte compartilhada de músicas fictícias
+│   ├── dados-artistas.php          # Fonte compartilhada de artistas fictícios
+│   ├── login.php                   # Login real (PDO + password_verify)
+│   ├── cadastro.php                # Cadastro real (comum/artista)
+│   ├── logout.php                  # Logout por POST com CSRF
+│   └── minha-conta.php             # Dashboard com dados reais do banco
+├── includes/
+│   ├── header.php                  # Cabeçalho, menu e ação Entrar/Minha conta
+│   ├── footer.php                  # Rodapé
+│   ├── auth.php                    # Sessão, autenticação e CSRF
+│   └── db.php                      # Conexão PDO (credenciais fora do Git)
 ├── config/
-│   └── db.example.php         # Exemplo de configuração (PENDENTE - ETAPA 2; sem senha real)
+│   ├── database.example.php        # Modelo versionável, sem senha real
+│   └── database.local.php          # Configuração local, ignorada pelo Git
 ├── assets/
-│   ├── css/
-│   │   └── style.css          # Estilos principais (implementado)
-│   ├── js/
-│   │   └── main.js            # JS simples (menu/carrossel/carregar mais) (implementado)
-│   └── images/                # Logo e imagens locais
-│       └── logo-geek-music.webp
-└── sql/                       # Scripts de banco (PENDENTE - ETAPA 2)
-    ├── schema.sql             # Criação das tabelas
-    └── seed.sql               # Dados de exemplo
+│   ├── css/style.css               # Tema escuro preto/vermelho/branco e responsividade
+│   ├── js/main.js                  # JavaScript simples
+│   └── images/logo-geek-music.webp # Logo oficial
+├── sql/
+│   └── schema.sql                  # Estrutura MySQL/MariaDB (usuários, artistas, músicas etc.)
+├── .gitignore                      # Protege configuração local e arquivos temporários
+├── AGENTS.md
+├── DESIGN.md
+├── NAVEGACAO.md
+├── PRODUCT.md
+└── wireframes.html
 ```
 
-**Pastas/arquivos ainda não criados (previstos):** pages/musica.php, pages/artista.php, pages/login.php, pages/cadastro.php, includes/db.php, config/db.example.php, sql/schema.sql, sql/seed.sql, .gitignore, README.md.
+**Observações de arquivo:**
 
-## 2) Sequência de desenvolvimento (atualizada)
+- Não há `sql/seed.sql` neste momento.
+- `config/database.local.php` existe localmente, mas é ignorado pelo Git.
+- `pages/lancamentos.php` usa `pages/dados-musicas.php` como fonte compartilhada para manter os IDs coerentes com catálogo e detalhe.
+- O tema visual usa FlyonUI por CDN e CSS próprio; não há framework front-end instalado.
 
-### Concluído (base pública atual)
-- [x] Home (index.php) com layout base e destaques.
-- [x] Catálogo de músicas (pages/musicas.php) com busca/filtros/estado vazio/carregar mais (dados fictícios).
-- [x] Diretório de artistas (pages/artistas.php).
-- [x] Lançamentos e novos artistas (pages/lancamentos.php).
-- [x] Eventos (pages/eventos.php).
-- [x] Componentes globais reutilizáveis (includes/header.php, includes/footer.php).
-- [x] Estilo base/responsivo e JS simples (assets/css/style.css, assets/js/main.js).
+## 2) Etapas concluídas
 
-### ETAPA 1 — Área de usuários (PRÓXIMA implementação, interface apenas)
-**Objetivo:** criar as telas de acesso com foco em UI/UX, sem autenticação real.
+### Base pública
 
-- [ ] 1.1 Criar página de login (pages/login.php) — interface visual.
-- [ ] 1.2 Criar página de cadastro (pages/cadastro.php) — interface visual.
-- [ ] 1.3 Implementar navegação entre login e cadastro.
-- [ ] 1.4 Criar formulários com validação visual (campos obrigatórios, formato de e-mail, confirmação de senha, etc.).
-- [ ] 1.5 Exibir mensagens de erro e sucesso (estado visual/simulado, sem backend real).
-- [ ] 1.6 Garantir layout responsivo seguindo a identidade visual atual.
-- [ ] 1.7 Revisar acessibilidade básica dos formulários (labels, foco, mensagens).
-- [ ] 1.8 Revisar/adicionar wireframes das telas de login/cadastro quando a ETAPA 1 for iniciada (`wireframes.html` já possui **A2 - Login** e **A1 - Cadastro de artista**; falta uma tela específica para `pages/cadastro.php` de usuário comum).
+- [x] Home (`index.php`) com layout, destaques e seções de descoberta.
+- [x] Catálogo de músicas (`pages/musicas.php`) com busca, filtros, estado vazio e carregamento progressivo.
+- [x] Detalhe da música (`pages/musica.php`) com tratamento de id ausente/inválido.
+- [x] Diretório de artistas (`pages/artistas.php`) com busca, filtro e badge de independente.
+- [x] Perfil do artista (`pages/artista.php`) com tratamento de id inválido e músicas relacionadas.
+- [x] Lançamentos e novos artistas (`pages/lancamentos.php`) com abas, filtros e estados vazios.
+- [x] Eventos (`pages/eventos.php`) com busca, cidade, tipo, ordenação e links placeholder.
+- [x] Componentes globais (`includes/header.php`, `includes/footer.php`).
+- [x] Estilo base/responsivo e JavaScript simples (`assets/css/style.css`, `assets/js/main.js`).
 
-**Fora desta etapa (não fazer):** autenticação real, armazenamento de usuários, sessão/login funcional, integração com banco de dados, recuperação real de senha, permissões.
+### Infraestrutura de banco
 
-### ETAPA 2 — Banco de dados e autenticação (somente após aprovação visual da ETAPA 1)
-- [ ] 2.1 Confirmar Apache e MySQL no XAMPP.
-- [ ] 2.2 Criar estrutura sql/ e config/ (quando iniciar).
-- [ ] 2.3 Criar sql/schema.sql com tabelas necessárias (incluindo usuários).
-- [ ] 2.4 Criar tabela de usuários (usuário comum e artista, com campos mínimos planejados).
-- [ ] 2.5 Criar config/db.example.php (sem senha real) e includes/db.php (local).
-- [ ] 2.6 Configurar conexão PHP com banco (PDO/mysqli) com prepared statements.
-- [ ] 2.7 Implementar cadastro real (validação no servidor + persistência).
-- [ ] 2.8 Implementar login e autenticação real.
-- [ ] 2.9 Utilizar hash seguro para senhas e sessões adequadas.
-- [ ] 2.10 Integrar páginas existentes ao banco quando aplicável (catálogo/artistas/eventos etc.).
+- [x] Criar `sql/schema.sql` com `usuarios`, `perfis_artistas`, `artista_links`, `solicitacoes_aprovacao_artista`, `generos`, `artista_generos`, `musicas`, `musica_generos`, `obras` e `musica_obras`.
+- [x] Criar `config/database.example.php` com placeholders e sem senha real.
+- [x] Criar `config/database.local.php` localmente e protegê-lo via `.gitignore`.
+- [x] Implementar conexão PDO centralizada em `includes/db.php`, com prepared statements e `EMULATE_PREPARES = false`.
 
-### ETAPA 3 — Área do artista (planejamento futuro)
-**Manter como futuro (não iniciar agora).** Preservar regras de aprovação já documentadas no PRODUCT.md.
+### Contas e autenticação
 
-- [ ] 3.1 Painel do artista (somente após autenticação/banco da ETAPA 2).
-- [ ] 3.2 Acompanhamento de inscrição e aprovação (pendente/aprovado/rejeitado).
-- [ ] 3.3 Edição de perfil do artista.
-- [ ] 3.4 Publicação de músicas pelo artista aprovado.
-- [ ] 3.5 Demais recursos relacionados à conta do artista.
+- [x] Cadastro real de usuário comum e artista com validação no servidor.
+- [x] Senha armazenada com `password_hash()` e verificada com `password_verify()`.
+- [x] Login real por e-mail/senha com prepared statements.
+- [x] Sessão própria (`geekmusic_session`), regeneração de ID e cookie `httponly`/`SameSite=Lax`.
+- [x] Tokens CSRF por formulário em cadastro, login e logout.
+- [x] Logout somente por POST com CSRF válido.
+- [x] Bloqueio de contas `bloqueado` e `excluido` no login.
+- [x] Revalidação da conta ativa no banco ao acessar Minha Conta.
+- [x] Header alternando entre “Entrar” e “Minha conta”.
 
-### ETAPA 4 — Administração (futuro, fora do escopo atual)
-**Não implementar nem iniciar nesta fase.**
+### Minha Conta
 
-- [ ] 4.1 Painel administrativo (futuro).
-- [ ] 4.2 Análise de inscrições de artistas (futuro).
-- [ ] 4.3 Moderação/gestão de denúncias e remoções (futuro).
+- [x] Dashboard protegido com dados reais do banco.
+- [x] Separação visual entre usuário comum e artista.
+- [x] Exibição de perfil do artista, biografia, gêneros, links externos, status de aprovação e músicas próprias.
+- [x] Exibição de solicitação de aprovação quando existe registro no banco.
+- [x] Ações indisponíveis sinalizadas como “em breve” ou desabilitadas.
 
-## 3) Pendências do MVP público (backlog técnico)
+## 3) Estado atual: implementado, parcial e futuro
 
-- [ ] P1. Criar pages/musica.php (detalhe por id) com tratamento de id inválido.
-- [ ] P2. Criar pages/artista.php (perfil por id) com tratamento de id inválido.
-- [ ] P3. Revisar textos/encoding visual em navegador (garantir exibição correta em pt-BR).
-- [ ] P4. Testar responsividade e acessibilidade em todas as páginas implementadas.
-- [ ] P5. Validar links externos (nova aba + rel="noopener noreferrer") e tratar links ausentes.
-- [ ] P6. Criar .gitignore quando iniciar fase com arquivos locais/sensíveis.
+| Item | Estado | Observação |
+|---|---|---|
+| Home, catálogo, detalhe, artistas, perfil, lançamentos e eventos | **Implementado** | Conteúdo público ainda em arrays PHP |
+| Cadastro comum/artista, login, hash, sessão, CSRF, logout, bloqueio de contas | **Implementado** | Base real com PDO |
+| Minha Conta e separação comum/artista | **Implementado** | Dashboard de consulta com dados reais |
+| Perfil/gêneros/links/solicitação/músicas próprias do artista | **Implementado** | Exibição em Minha Conta |
+| Integração do catálogo público ao banco | **Parcial** | Infraestrutura pronta; páginas públicas ainda usam dados fictícios |
+| Edição de perfil, adicionar/editar/excluir música, enviar solicitação | **Parcial** | Botões desabilitados na interface |
+| Aprovação de artista com fluxo administrativo | **Futuro** | Status consultável; sem painel de análise |
+| Favoritos e configurações de conta | **Futuro** | Cards “Em breve” em Minha Conta |
+| Player interno e contagem de reproduções | **Futuro** | Reprodução atual por links externos |
+| Recuperação de senha e verificação de e-mail | **Futuro** | Não implementados |
+| Administração, moderação e denúncias | **Futuro** | Fora do escopo atual |
 
-## 4) Definição de "pronto"
+## 4) Backlog real (próximos trabalhos possíveis)
+
+- [ ] Integrar o catálogo público, artistas, lançamentos e eventos ao banco, mantendo os filtros e links atuais.
+- [ ] Habilitar o envio da solicitação de aprovação de artista e registrar a declaração sobre uso de IA.
+- [ ] Criar fluxo administrativo de avaliação de artistas, com motivo de rejeição e observações internas.
+- [ ] Habilitar cadastro de músicas pelo artista aprovado, com gêneros, obra, capa, links e declaração de IA.
+- [ ] Habilitar edição de perfil e edição/exclusão de músicas no dashboard.
+- [ ] Implementar favoritos e configurações de conta.
+- [ ] Avaliar player interno somente com autorização e viabilidade técnica.
+- [ ] Implementar ranking automático após existir contagem de reproduções confiável.
+- [ ] Revisar textos e encoding visual em navegador (pt-BR, sem BOM).
+- [ ] Testar responsividade e acessibilidade das telas existentes, incluindo Minha Conta.
+- [ ] Validar links externos (nova aba e `rel="noopener noreferrer"`) e manter placeholders identificados.
+
+## 5) Definição de “pronto”
 
 Uma tarefa está pronta quando:
+
 - funciona no XAMPP local;
 - não quebra as páginas já existentes;
-- está simples de entender (código legível);
-- foi testada pelo checklist do AGENTS.md;
-- atende ao escopo do PRODUCT.md;
-- respeita a etapa atual (ex.: ETAPA 1 = interface, sem autenticação real).
+- mantém o código simples e legível para iniciantes;
+- passa pelo checklist do `AGENTS.md`;
+- atende ao escopo do `PRODUCT.md`;
+- usa prepared statements para qualquer consulta com entrada do usuário;
+- preserva credenciais locais fora do Git;
+- não descreve como implementado algo que ainda está desabilitado ou apenas planejado.
 
-## 5) Fora do escopo imediato (não fazer agora)
-- Autenticação real/login funcional antes da ETAPA 2.
-- Banco de dados/SQL/conexão antes da conclusão e aprovação visual da ETAPA 1.
-- Painel do artista antes da ETAPA 2.
-- Painel administrativo, análise de inscrições e moderação (ETAPA 4/futuro).
-- Favoritos, ranking automático, player próprio, upload/streaming de áudio próprio.
+## 6) Fora do escopo imediato (não fazer agora)
+
+- Criar funcionalidades administrativas sem o fluxo de aprovação definido.
+- Habilitar publicação de músicas antes do painel do artista e das validações de IA.
+- Favoritos, ranking automático, player próprio, upload/streaming de áudio.
+- Recuperação de senha real ou verificação de e-mail.
+- Substituir o tema preto/vermelho/branco ou adicionar frameworks sem necessidade real.

@@ -1,10 +1,24 @@
-# PRODUCT.md — Geek Music
+# PRODUCT.md - Geek Music
 
 ## 1. Visão geral
 
 **Geek Music** é uma plataforma digital dedicada à descoberta e divulgação de músicas do universo geek. O objetivo é reunir, em um só lugar, músicas, artistas e novidades relacionadas a esse cenário, facilitando a descoberta de conteúdos pelo público e dando mais visibilidade a artistas independentes.
 
-A plataforma será apresentada inicialmente como um site, com possibilidade de evolução conforme o projeto crescer.
+A plataforma é apresentada como um site PHP e pode evoluir conforme o projeto crescer.
+
+### Estado atual resumido (21/12/2026)
+
+Legenda usada neste documento: **Implementado** (existe e funciona no estado atual), **Parcial** (existe apenas para consulta ou em parte, com ações pendentes) e **Futuro** (regra/ideia documentada, ainda sem implementação).
+
+| Área | Estado atual |
+|---|---|
+| Home, catálogo, detalhe da música, diretório de artistas, perfil do artista, lançamentos/novos artistas e eventos | **Implementado** com dados fictícios em arrays PHP; catálogo público ainda sem integração completa ao banco |
+| Cadastro real de usuário comum e artista, login com PDO, hash de senha, sessões reais, CSRF, logout via POST, validação de conta ativa e bloqueio de contas bloqueadas/excluídas | **Implementado** |
+| Minha Conta com dados reais do banco, separação usuário comum/artista e exibição de perfil, gêneros, links, solicitação e músicas próprias para artistas | **Implementado** como dashboard de consulta |
+| Edição de perfil, publicação de músicas, edição/exclusão de músicas e envio de solicitação de aprovação | **Parcial**: ações desabilitadas na interface |
+| Aprovação de artistas com fluxo administrativo, favoritos, ranking automático, player interno e administração | **Futuro** |
+
+> O banco MySQL já existe (`sql/schema.sql`) e é usado por cadastro, login, autenticação e Minha Conta. As páginas públicas de conteúdo continuam usando dados fictícios.
 
 ## 2. Problema que o produto resolve
 
@@ -27,68 +41,86 @@ Seu diferencial é manter o foco nesse segmento, em vez de funcionar como uma pl
 
 ## 5. Escopo e funcionalidades
 
-### 5.1 Catálogo de músicas
+### 5.1 Catálogo de músicas — **Implementado (parcial quanto ao banco)**
 
-O sistema deverá apresentar músicas cadastradas na plataforma, com informações como título, artista, gênero e obra ou tema relacionado, quando aplicável.
+O sistema apresenta músicas com título, artista, gênero e obra ou tema relacionado, quando aplicável. A listagem, a busca, os filtros e o carregamento progressivo funcionam com dados fictícios em PHP.
 
-### 5.2 Pesquisa e filtros
+**Parcial:** as páginas públicas ainda não consultam o banco para montar o catálogo.
 
-O usuário poderá localizar conteúdos por meio de pesquisa e filtros, como:
+### 5.2 Pesquisa e filtros — **Implementado**
+
+O usuário pode localizar conteúdos por meio de pesquisa e filtros, como:
 
 - Nome da música;
 - Nome do artista;
 - Gênero musical (por exemplo: rap, funk, rock, metal e eletrônico);
 - Anime, jogo ou outra obra relacionada.
 
-### 5.3 Perfis de artistas
+Os parâmetros são enviados por GET, combinados e preservados na URL nas páginas que implementam filtros.
 
-Cada artista poderá ter uma página de perfil com informações básicas e suas músicas cadastradas. O objetivo é facilitar o conhecimento e a divulgação de artistas, especialmente os independentes.
+### 5.3 Perfis de artistas — **Implementado com dados fictícios; parcial no painel**
 
-Na primeira versão, o cadastro e a atualização dos perfis poderão ser feitos pela administração da plataforma. A evolução para cadastro próprio do artista está definida na seção 5.9 (cadastro e aprovação), e será implementada em etapa posterior ao MVP.
+Cada artista tem uma página pública de perfil com informações básicas e suas músicas cadastradas, facilitando o conhecimento e a divulgação de artistas, especialmente os independentes.
 
-### 5.4 Lançamentos e novos artistas
+Na conta do artista, o dashboard **Minha Conta** exibe dados reais do banco: perfil, biografia, gêneros, links externos, solicitação de aprovação e músicas próprias. A edição desse perfil ainda está desabilitada.
 
-A plataforma terá uma área de novidades dedicada a:
-- Lançamentos de músicas e álbuns;
-- Apresentação e divulgação de novos artistas do cenário geek.
+### 5.4 Lançamentos e novos artistas — **Implementado**
 
-### 5.5 Shows e eventos
+A área de novidades apresenta lançamentos de músicas e álbuns e divulga novos artistas do cenário geek em abas separadas. Os lançamentos usam a mesma fonte de dados do catálogo para manter os links de detalhe consistentes.
 
-O Geek Music poderá divulgar shows e eventos relacionados à música geek. Cada publicação poderá apresentar informações como nome do evento, artista ou atração, data, local e link oficial para mais informações ou ingressos, quando disponíveis.
+### 5.5 Shows e eventos — **Implementado**
 
-A plataforma terá caráter informativo: a divulgação de um evento não significa que o Geek Music seja seu organizador ou responsável pela venda de ingressos.
+O Geek Music divulga shows e eventos relacionados à música geek. Cada publicação pode apresentar nome do evento, artista ou atração, data, local e link oficial para mais informações ou ingressos, quando disponível.
 
-### 5.6 Favoritos
+A plataforma tem caráter informativo: a divulgação de um evento não significa que o Geek Music seja seu organizador ou responsável pela venda de ingressos. Os links atuais são identificados como exemplos/placeholders.
 
-Usuários com conta poderão salvar músicas e artistas em uma lista de favoritos para encontrá-los com facilidade posteriormente.
+### 5.6 Favoritos — **Futuro**
 
-### 5.7 Destaques e ranking
+Usuários com conta poderão salvar músicas e artistas em uma lista de favoritos. A funcionalidade ainda não foi implementada.
 
-A página inicial poderá apresentar músicas e artistas em destaque. Também está prevista uma área de músicas mais ouvidas.
+### 5.7 Destaques e ranking — **Destaques implementados; ranking futuro**
 
-Na primeira versão, os destaques poderão ser selecionados manualmente pela administração. Um ranking automático dependerá da implementação de contagem de reproduções e será desenvolvido em uma etapa futura.
+A página inicial apresenta músicas e artistas em destaque. A seleção dos destaques do carrossel permanece sob responsabilidade da administração, inclusive com o cadastro de artistas já disponível. Essa seleção ainda não tem ferramenta administrativa implementada; hoje os destaques são conteúdo fictício definido no código.
 
-A seleção dos destaques do carrossel da página inicial permanece sob responsabilidade da administração, inclusive após a abertura do cadastro de artistas.
+Um ranking automático de músicas mais ouvidas depende de contagem de reproduções e será desenvolvido em etapa futura.
 
-### 5.8 Reprodução e acesso às músicas
+### 5.8 Reprodução e acesso às músicas — **Links externos implementados; player futuro**
 
-O projeto prevê duas possibilidades de acesso às músicas:
-- Reprodução por meio de um serviço ou player integrado, quando houver autorização e viabilidade técnica;
-- Acesso à música em plataformas externas, por meio de links oficiais.
+O acesso às músicas ocorre por links externos oficiais ou de exemplo, exibidos nos cards e nas páginas de detalhe. Não há player interno nem hospedagem de áudio.
 
-A reprodução interna completa não é requisito obrigatório da primeira versão. O sistema deverá respeitar direitos autorais e não disponibilizar arquivos de áudio sem autorização.
+A reprodução interna completa não é requisito obrigatório da primeira versão. O sistema deve respeitar direitos autorais e não disponibilizar arquivos de áudio sem autorização.
 
-### 5.9 Cadastro, avaliação e aprovação de artistas
+### 5.9 Área de usuários, login e cadastro — **Implementado**
 
-Esta funcionalidade faz parte do planejamento da plataforma e será implementada após o MVP. Ela define como artistas poderão solicitar acesso para publicar conteúdo no Geek Music.
+A área de usuários usa MySQL, PDO e prepared statements:
 
-#### 5.9.1 Conta do artista
+- **Cadastro real:** cria conta comum ou artista, valida os dados no servidor e armazena a senha com `password_hash()`. Não faz login automático; após o cadastro, o usuário entra pela página de login.
+- **Login real:** consulta o usuário por e-mail com prepared statement, verifica a senha com `password_verify()` e cria a sessão autenticada somente para contas ativas.
+- **Contas bloqueadas ou excluídas:** não entram; mensagens específicas evitam expor informações sensíveis.
+- **Sessão:** usada para autenticação e proteção CSRF, com regeneração de ID no login.
+- **CSRF:** tokens por formulário em cadastro, login e logout.
+- **Logout:** aceito apenas por POST com token CSRF válido.
+- **Minha Conta:** dashboard protegido, com revalidação da conta ativa no banco e dados reais do usuário.
+- **Header:** alterna entre a ação “Entrar” (visitante) e “Minha conta” (usuário autenticado).
 
-- O artista poderá criar uma conta e fazer login na plataforma.
-- A conta permite acompanhar o status da solicitação, receber o resultado da avaliação e, após aprovação, acessar o painel do artista.
+Tipos de conta:
+
+- **Usuário comum:** conta padrão para explorar a plataforma e acompanhar seus dados.
+- **Artista:** conta voltada ao perfil artístico e ao futuro fluxo de solicitação/publicação, sujeita às regras de aprovação da seção 5.10.
+
+Não há cadastro público de administrador nem permissões administrativas implementadas. Recuperação de senha e verificação de e-mail são funcionalidades futuras.
+
+### 5.10 Cadastro, avaliação e aprovação de artistas — **Parcial (regras definidas; fluxo administrativo futuro)**
+
+As regras abaixo permanecem válidas. O cadastro já cria a conta e o perfil inicial do artista com status `nao_solicitado`; o envio da solicitação, a análise administrativa e a publicação pelo painel ainda não estão disponíveis.
+
+#### 5.10.1 Conta do artista
+
+- O artista pode criar uma conta e fazer login na plataforma.
+- A conta permite acompanhar os dados do perfil e o status da solicitação quando houver registro no banco.
 - O cadastro não concede permissão de publicação automática.
 
-#### 5.9.2 Solicitação de aprovação
+#### 5.10.2 Solicitação de aprovação
 
 Para se tornar um artista aprovado, o artista deverá passar por uma avaliação da administração. A solicitação deverá incluir, no mínimo:
 
@@ -100,7 +132,9 @@ Para se tornar um artista aprovado, o artista deverá passar por uma avaliação
 - Declaração sobre uso de IA na produção musical;
 - Aceite das regras da plataforma.
 
-#### 5.9.3 Critérios obrigatórios de alcance
+**Parcial:** a tela de aprovação exibe o que já estiver registrado, mas o botão de envio está desabilitado.
+
+#### 5.10.3 Critérios obrigatórios de alcance
 
 Os dois critérios abaixo são obrigatórios e devem ser atendidos ao mesmo tempo:
 
@@ -109,13 +143,15 @@ Os dois critérios abaixo são obrigatórios e devem ser atendidos ao mesmo temp
 
 O artista deverá fornecer links que permitam à administração verificar esses números (ex.: vídeo/música e canal no YouTube). A administração poderá solicitar complemento de informação quando o link não for suficiente para comprovação.
 
-#### 5.9.4 Regra sobre uso de IA
+#### 5.10.4 Regra sobre uso de IA
 
 - Músicas produzidas com IA **não serão aceitas** na plataforma.
-- O artista deverá declarar se utilizou IA na produção musical no momento da solicitação de cadastro e em cada cadastro de música no painel.
+- A declaração sobre uso de IA faz parte das regras de solicitação e de publicação de músicas.
 - A declaração falsa ou omissão de uso de IA poderá levar à rejeição do cadastro, remoção do conteúdo e/ou suspensão do acesso, conforme análise administrativa.
 
-#### 5.9.5 Avaliação administrativa (do cadastro do artista)
+**Parcial:** o formulário atual de cadastro não coleta a declaração de IA; o campo aparece apenas quando há solicitação registrada para exibição em Minha Conta.
+
+#### 5.10.5 Avaliação administrativa (do cadastro do artista)
 
 - A administração é responsável por avaliar as informações, verificar os links e decidir pela **aprovação** ou **rejeição** do **cadastro do artista**.
 - O status da solicitação deverá ser visível ao artista: **pendente**, **aprovado** ou **rejeitado**.
@@ -123,7 +159,9 @@ O artista deverá fornecer links que permitam à administração verificar esses
 - A administração poderá registrar observações internas e solicitar correção/reenvio, quando essa opção for habilitada.
 - A avaliação administrativa acontece **apenas no cadastro do artista**. Não há aprovação individual por música.
 
-#### 5.9.6 Painel do artista aprovado
+**Futuro:** não há painel administrativo nem fluxo de análise implementado.
+
+#### 5.10.6 Painel do artista aprovado
 
 Após a aprovação, o artista terá acesso a um painel próprio, onde poderá:
 
@@ -136,7 +174,9 @@ Após a aprovação, o artista terá acesso a um painel próprio, onde poderá:
 
 Após o envio, a música deverá ficar **disponível publicamente** no catálogo/perfil do artista, sem precisar aguardar autorização da administração.
 
-#### 5.9.7 Publicação de músicas e responsabilidades após aprovação
+**Parcial:** o dashboard atual exibe as músicas do artista, mas os botões de adicionar, editar e excluir estão desabilitados. Mesmo perfis aprovados não publicam músicas nesta etapa.
+
+#### 5.10.7 Publicação de músicas e responsabilidades após aprovação
 
 - Depois que o artista for aprovado, ele terá liberdade para publicar suas músicas diretamente pelo próprio painel.
 - Não há fila de moderação prévia por música. A publicação é imediata após o envio válido.
@@ -145,6 +185,8 @@ Após o envio, a música deverá ficar **disponível publicamente** no catálogo
   - avaliar e aprovar/rejeitar **novos cadastros de artistas**;
   - selecionar os destaques do carrossel da página inicial;
   - revisar denúncias, corrigir informações e remover conteúdos que violem as regras (ex.: uso de IA, direitos autorais, links inválidos ou conteúdo fora do foco geek).
+
+**Futuro:** as ações descritas acima dependem do painel do artista e das ferramentas administrativas.
 
 ## 6. Regras do produto
 
@@ -155,7 +197,7 @@ Após o envio, a música deverá ficar **disponível publicamente** no catálogo
 5. A divulgação de shows deve utilizar informações verificáveis e links oficiais quando disponíveis.
 6. O cadastro de conteúdo deve manter informações organizadas para facilitar a pesquisa e a navegação.
 7. A plataforma não deve disponibilizar conteúdo protegido por direitos autorais sem a devida autorização.
-8. Na versão inicial, a administração poderá ser responsável por cadastrar e revisar músicas, artistas, lançamentos e eventos.
+8. Quando houver ferramentas administrativas, a administração poderá cadastrar e revisar músicas, artistas, lançamentos e eventos; hoje não há painel administrativo implementado.
 9. Artistas não aprovados não podem publicar conteúdo no Geek Music.
 10. Após a aprovação do artista, suas músicas podem ser publicadas diretamente pelo painel, sem aprovação administrativa individual por música.
 11. A seleção dos destaques do carrossel da página inicial é responsabilidade da administração.
@@ -166,70 +208,87 @@ Após o envio, a música deverá ficar **disponível publicamente** no catálogo
 
 ## 7. Primeira versão (MVP)
 
-O MVP é a primeira versão funcional do Geek Music. Seu objetivo é demonstrar a proposta central do produto sem tentar implementar todos os recursos de uma plataforma musical completa.
+O MVP demonstra a proposta central do produto sem tentar implementar todos os recursos de uma plataforma musical completa.
 
-### Incluído no MVP
+### Incluído e implementado
 
-- Catálogo de músicas;
-- Pesquisa e filtros básicos;
-- Páginas de artistas;
+- Home com destaques e seções de descoberta;
+- Catálogo de músicas com busca, filtros, estado vazio e carregamento progressivo;
+- Página de detalhe da música com tratamento de id inválido;
+- Diretório de artistas e perfil individual do artista;
 - Área de lançamentos e novos artistas;
-- Área de divulgação de shows e eventos;
-- Destaques selecionados pela administração;
-- Links para ouvir músicas em plataformas externas.
+- Divulgação de shows e eventos;
+- Destaques selecionados manualmente (conteúdo fictício);
+- Links para ouvir músicas em plataformas externas;
+- Cadastro real de usuário comum e artista;
+- Login real, sessões, CSRF e logout protegido;
+- Minha Conta com dados reais e separação entre usuário comum e artista.
 
-### Planejado para etapas posteriores
+### Implementado parcialmente
 
-- Cadastro e login de usuários ouvintes;
-- Lista de músicas e artistas favoritos;
-- Reprodução de áudio integrada, conforme direitos e viabilidade;
+- Exibição de perfil artístico, gêneros, links, solicitação e músicas próprias em Minha Conta;
+- Fluxo de aprovação de artista: status consultável, mas sem envio de solicitação nem análise administrativa;
+- Integração do catálogo público com o banco: infraestrutura pronta, mas conteúdo público ainda fictício.
+
+### Planejado para etapas futuras
+
+- Favoritos e configurações de conta;
 - Ranking automático de músicas mais ouvidas;
-- Cadastro, avaliação e aprovação de artistas (seção 5.9);
-- Painel do artista aprovado para cadastro/publicação direta de músicas;
-- Ferramentas administrativas para avaliação de artistas e gestão de denúncias/remoções;
-- Recomendações personalizadas.
+- Reprodução de áudio integrada, conforme direitos e viabilidade;
+- Envio de solicitação de aprovação e fluxo administrativo de análise;
+- Painel do artista com cadastro, edição, publicação e exclusão de músicas;
+- Ferramentas administrativas para avaliação de artistas, denúncias e remoções;
+- Recuperação de senha, verificação de e-mail e recomendações personalizadas.
 
-Os itens posteriores poderão ser priorizados conforme o andamento do desenvolvimento e o retorno dos usuários.
+Os itens futuros poderão ser priorizados conforme o andamento do desenvolvimento e o retorno dos usuários.
 
 ## 8. Critérios de aceitação iniciais
 
-A primeira versão poderá ser considerada funcional quando:
+A primeira versão pode ser considerada funcional quando:
 
-- O usuário conseguir abrir o site e visualizar o catálogo;
-- As músicas apresentarem informações básicas e links válidos;
-- A pesquisa permitir localizar músicas ou artistas cadastrados;
-- Os filtros permitirem explorar músicas por gênero e obra relacionada;
-- O usuário conseguir abrir o perfil de um artista e visualizar suas músicas;
-- As áreas de lançamentos, novos artistas e shows exibirem publicações relacionadas à música geek;
-- A página inicial apresentar conteúdos em destaque;
-- A navegação entre as páginas principais funcionar corretamente.
+- O usuário consegue abrir o site e visualizar o catálogo;
+- As músicas apresentam informações básicas e links válidos ou identificados como exemplo;
+- A pesquisa permite localizar músicas ou artistas cadastrados;
+- Os filtros permitem explorar músicas por gênero e obra relacionada;
+- O usuário consegue abrir o perfil de um artista e visualizar suas músicas;
+- As áreas de lançamentos, novos artistas e shows exibem publicações relacionadas à música geek;
+- A página inicial apresenta conteúdos em destaque;
+- A navegação entre as páginas principais funciona corretamente;
+- Um visitante consegue criar conta comum ou de artista e entrar com e-mail e senha;
+- Contas bloqueadas/excluídas não conseguem entrar;
+- A página Minha Conta exibe os dados reais do usuário e encerra a sessão somente por POST com CSRF válido.
 
 ## 9. Conteúdo e administração
 
-Para manter a qualidade e a organização do catálogo, a primeira versão poderá utilizar cadastro administrativo. Antes de publicar uma música, artista, lançamento ou evento, devem ser conferidas as informações essenciais e a origem dos links.
+Para manter a qualidade e a organização do catálogo, a primeira versão utiliza conteúdo fictício selecionado manualmente. Antes de divulgar uma música, artista, lançamento ou evento, devem ser conferidas as informações essenciais e a origem dos links.
 
 As publicações de shows devem informar claramente data, local e fonte oficial sempre que esses dados estiverem disponíveis. Informações desatualizadas devem ser corrigidas ou removidas.
 
-Com a implementação do cadastro de artistas (seção 5.9), a administração passará a ter também as responsabilidades de:
+Com a implementação do fluxo administrativo (seção 5.10), a administração passará a ter também as responsabilidades de:
 
 - Avaliar solicitações de cadastro de artistas;
 - Verificar links de comprovação de alcance (visualizações e inscritos);
 - Aprovar ou rejeitar cadastros, sempre com motivo em caso de rejeição;
-- Moderar músicas, capas, descrições e links enviados por artistas antes da publicação;
+- Revisar músicas, capas, descrições e links já publicados por artistas, sem criar aprovação individual prévia por música;
 - Garantir que conteúdos com uso de IA não sejam publicados.
+
+**Estado atual:** não existe painel administrativo nem fluxo de moderação implementado.
 
 ## 10. Tecnologias e ambiente de desenvolvimento
 
-Tecnologias previstas para o desenvolvimento inicial:
+Tecnologias usadas no desenvolvimento atual:
 
-- **PHP:** lógica do lado do servidor;
-- **MySQL:** armazenamento de dados;
-- **HTML:** estrutura das páginas;
-- **CSS:** apresentação visual;
+- **PHP:** lógica do servidor, autenticação e renderização das páginas;
+- **MySQL/MariaDB:** banco de dados com schema em `sql/schema.sql`;
+- **PDO:** acesso ao banco com prepared statements;
+- **HTML5:** estrutura das páginas;
+- **CSS3:** estilos próprios e responsivos;
+- **JavaScript simples:** interações locais, sem framework;
+- **FlyonUI por CDN:** componentes visuais e de abas;
 - **XAMPP:** ambiente local de desenvolvimento;
 - **Visual Studio Code:** editor de código.
 
-A arquitetura poderá evoluir conforme as necessidades do projeto.
+A configuração local de banco fica em `config/database.local.php`, fora do Git. O modelo versionável é `config/database.example.php`, sem credenciais reais.
 
 ## 11. Indicadores de evolução
 
@@ -240,8 +299,11 @@ Para avaliar o desenvolvimento e a utilidade do Geek Music, poderão ser acompan
 - Quantidade de lançamentos e eventos divulgados;
 - Acessos às páginas de músicas e artistas;
 - Cliques nos links externos para ouvir músicas ou consultar eventos;
-- Uso da pesquisa e dos filtros.
+- Uso da pesquisa e dos filtros;
+- Quantidade de contas comuns e de artistas criadas.
 
 ## 12. Resumo do produto
 
-O Geek Music é uma plataforma de descoberta e divulgação musical voltada ao universo geek. Seu foco é reunir músicas e artistas, facilitar a busca por gênero e obra relacionada e manter o público atualizado sobre lançamentos, novos artistas e shows. A primeira versão prioriza um catálogo organizado, perfis de artistas, pesquisa, filtros e divulgação de novidades, deixando recursos mais complexos para etapas futuras. O planejamento também já define as regras para cadastro e aprovação de artistas, com critérios de alcance, declaração de não uso de IA e publicação direta das músicas após a aprovação do artista.
+O Geek Music é uma plataforma de descoberta e divulgação musical voltada ao universo geek. Seu foco é reunir músicas e artistas, facilitar a busca por gênero e obra relacionada e manter o público atualizado sobre lançamentos, novos artistas e shows.
+
+O MVP público está implementado com dados fictícios. A base de contas também está implementada: cadastro comum e de artista, login com PDO e hash de senha, sessões reais, CSRF, logout por POST e Minha Conta com dados reais. Ainda são parciais as ações de edição, publicação, exclusão e envio de solicitação, além da integração completa do catálogo público ao banco. Favoritos, player interno, ranking automático e administração permanecem como etapas futuras, preservando as regras de aprovação de artistas, os critérios de alcance e a proibição de músicas produzidas com IA.

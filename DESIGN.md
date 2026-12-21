@@ -1,91 +1,96 @@
-# DESIGN.md - Geek Music (MVP)
+# DESIGN.md - Geek Music
 
 Guia visual e de interface do Geek Music, alinhado ao que está **implementado no código atual**.
-Base de referência: index.php, includes/header.php, includes/footer.php, pages/musicas.php, pages/artistas.php, pages/lancamentos.php, pages/eventos.php, ssets/css/style.css, ssets/js/main.js, PRODUCT.md, NAVEGACAO.md, wireframes.html.
+Base: `index.php`, `includes/header.php`, `includes/footer.php`, `pages/musicas.php`, `pages/musica.php`, `pages/artistas.php`, `pages/artista.php`, `pages/lancamentos.php`, `pages/eventos.php`, `pages/cadastro.php`, `pages/login.php`, `pages/logout.php`, `pages/minha-conta.php`, `assets/css/style.css`, `assets/js/main.js`, `PRODUCT.md`, `NAVEGACAO.md` e `wireframes.html`.
 
-**Escopo deste documento:** identidade visual e padrões implementados nas páginas públicas atuais (Home + páginas internas de listagem). Não documentar recursos fora do MVP (login, favoritos, player próprio, admin) nem padrões não implementados.
+**Escopo:** identidade visual, componentes e padrões de interação das telas existentes. Funcionalidades futuras são descritas apenas como regra/intenção, nunca como implementado. **Legenda:** Implementado (existe e funciona), Parcial (consulta/exibição existem, ações pendentes), Futuro (regra documentada, sem implementação).
 
-**Última atualização:** 17/05/2026 - documentação sincronizada com a implementação atual (Home + Músicas + Artistas + Lançamentos + Eventos).
+**Última atualização:** 21/12/2026 - documentação sincronizada com o estado real após as correções prioritárias.
 
 ---
 
 ## 1. Princípios de design (aplicados)
 
-1. **Música em primeiro lugar** - capa/título/artista/evento são o foco; CTAs apoiam descoberta e acesso a links externos (placeholders/oficiais quando configurados).
+1. **Música em primeiro lugar** - capa/título/artista/evento são o foco; CTAs apoiam descoberta e acesso a links externos (oficiais ou placeholders identificados).
 2. **Identidade preto/vermelho/branco** - preto/cinza escuro como base, vermelho como ação/destaque, branco para leitura/contraste.
-3. **Curadoria visível** - destaques e seções apresentados como seleção editorial (conteúdo fictício no estado atual).
+3. **Curadoria visível** - destaques e seções apresentados como seleção editorial; catálogo público ainda usa dados fictícios em PHP.
 4. **Clareza antes de efeito** - animações discretas; transições curtas; sem autoplay.
 5. **Mobile-first / responsivo** - layout funciona de 360px até desktop largo.
-6. **Consistência** - páginas internas reutilizam header/footer e os mesmos tokens/componentes da Home.
+6. **Consistência** - páginas reutilizam header/footer e os mesmos tokens/componentes.
+7. **Segurança visível** - formulários protegidos por CSRF e sessão real; erros não expõem detalhes técnicos nem senhas.
 
 ---
 
 ## 2. Identidade visual
 
-### 2.1 Cores (tokens implementados em :root)
+### 2.1 Cores (tokens implementados em `:root`)
 
 | Token | Valor | Uso |
 |---|---|---|
-| --bg | #080808 | Fundo da página |
-| --surface | #121212 | Superfície/cards |
-| --surface-2 | #1c1c1c | Superfície elevada/hover |
-| --surface-3 | #262626 | Estados/apoio |
-| --border | #2e2e2e | Bordas e divisores |
-| --text | #ffffff | Texto principal |
-| --text-muted | #b3b3b3 | Texto secundário |
-| --primary | #d90429 | Cor de marca/CTA primário |
-| --primary-hover | #ef233c | Hover/ativo do primário |
-| --on-primary | #ffffff | Texto sobre primário |
-| --accent | #ff6b7a | Acento técnico |
-| --focus | #ff6b7a | Foco visível |
-| --overlay | gba(0, 0, 0, 0.82) | Overlay |
+| `--bg` | `#080808` | Fundo da página |
+| `--surface` | `#121212` | Superfície/cards |
+| `--surface-2` | `#1c1c1c` | Superfície elevada/hover |
+| `--surface-3` | `#262626` | Estados/apoio |
+| `--border` | `#2e2e2e` | Bordas e divisores |
+| `--text` | `#ffffff` | Texto principal |
+| `--text-muted` | `#b3b3b3` | Texto secundário |
+| `--primary` | `#d90429` | Cor de marca/CTA primário |
+| `--primary-hover` | `#ef233c` | Hover/ativo do primário |
+| `--on-primary` | `#ffffff` | Texto sobre primário |
+| `--accent` | `#ff6b7a` | Acento técnico |
+| `--focus` | `#ff6b7a` | Foco visível |
+| `--overlay` | `rgba(0, 0, 0, 0.82)` | Overlay |
 
-Tokens de apoio também usados: --shadow-1, --shadow-2, --glow-primary, --radius-*, --space-*, --container: 1120px, --transition: 160ms ease-out.
+Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `--radius-*`, `--space-*`, `--container: 1120px`, `--transition: 160ms ease-out`.
 
 ### 2.2 Tipografia
 
-- Família: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif.
-- Base: 16px, line-height 1.6.
+- Família: `system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif`.
+- Base: 16px, `line-height: 1.6`.
 - Títulos de seção/página: peso forte (800), sem serif.
-- eyebrow: pequeno, uppercase, vermelho (--primary), usado em hero da Home e cabeçalhos de páginas.
+- `eyebrow`: pequeno, uppercase, vermelho (`--primary`), usado em hero da Home, páginas internas e painel da conta.
 
 ### 2.3 Logo
 
-- **Asset oficial:** ssets/images/logo-geek-music.webp (uso obrigatório no header e no rodapé).
-- **Header:** logo + wordmark Geek (branco) + Music (vermelho). Logo dimensionada por CSS (.brand-logo) para destaque visual sem aumentar a altura do header.
-- **Rodapé:** mesma logo oficial em imagem (.footer-brand-logo) + wordmark Geek Music. Não há ícone SVG de nota musical no rodapé atual.
+- **Asset oficial:** `assets/images/logo-geek-music.webp` (uso obrigatório no header e no rodapé).
+- **Header:** logo + wordmark Geek (branco) + Music (vermelho). Logo dimensionada por CSS (`.brand-logo`) sem aumentar a altura do header.
+- **Rodapé:** mesma logo oficial (`.footer-brand-logo`) + wordmark Geek Music.
 - O asset original não deve ser substituído por recriação CSS/SVG.
 
 ### 2.4 Iconografia e imagens
 
-- Ícones: SVG inline simples (busca, setas, menu, calendário, local, externo etc.), currentColor/traço leve.
-- Imagens: capas/fotos/banners com object-fit: cover; cantos arredondados conforme componente.
-- Estado atual usa imagens externas (Unsplash) e links de exemplo; isso é conteúdo fictício/placeholder de protótipo.
+- Ícones: SVG inline simples (busca, setas, menu, calendário, local, externo, conta etc.), `currentColor`/traço leve.
+- Imagens: capas/fotos/banners com `object-fit: cover`; cantos arredondados conforme componente.
+- Fallbacks visuais implementados para imagem ausente/quebrada (`data-image-frame`, `data-image-fallback`) em detalhe, perfil e Minha Conta.
+- Estado atual usa imagens externas (Unsplash) e links de exemplo; isso é conteúdo fictício/placeholder de protótipo. Links externos usam `target="_blank"` e `rel="noopener noreferrer"`.
 
 ---
 
 ## 3. Layout global (reutilizado em todas as páginas)
 
-### 3.1 Header (includes/header.php)
+### 3.1 Header (`includes/header.php`)
 
-- Sticky, fundo escuro com blur (ackdrop-filter), borda inferior.
-- Conteúdo: marca (logo + texto), menu principal, busca (desktop) e botão hambúrguer (mobile).
-- Menu: Início, Músicas, Artistas, Lançamentos, Eventos. Link ativo com classe is-active e ria-current="page".
-- Busca global (header e versão mobile): GET para pages/musicas.php?q=..., label acessível, minlength=2, maxlength=60.
-- Mobile: hambúrguer abre/fecha navegação; busca aparece em bloco mobile (.mobile-search).
+- Sticky, fundo escuro com blur (`backdrop-filter`), borda inferior.
+- Conteúdo: marca (logo + texto), menu principal, busca (desktop), botão de conta e botão hambúrguer (mobile).
+- Menu: Início, Músicas, Artistas, Lançamentos, Eventos. Link ativo usa classe `is-active` e `aria-current="page"`.
+- Busca global (header e versão mobile): GET para `pages/musicas.php?q=...`, label acessível “Buscar música, artista ou obra”, `minlength=2`, `maxlength=60`.
+- Estado da conta: botão `.account-button` com ícone de usuário. Visitante vai para `pages/login.php` com `aria-label="Entrar na conta"`; usuário autenticado vai para `pages/minha-conta.php` com `aria-label="Minha conta"`. O header não exibe nome/foto nem botão de logout.
+- Mobile: hambúrguer abre/fecha navegação; busca aparece em bloco mobile (`.mobile-search`).
+- FlyonUI é carregado por CDN; o CSS próprio fica em `assets/css/style.css`.
 
-### 3.2 Rodapé (includes/footer.php)
+### 3.2 Rodapé (`includes/footer.php`)
 
-- Bloco de marca: **logo oficial** (ssets/images/logo-geek-music.webp) + Geek Music + tagline/descrição.
-- Navegação do rodapé com links para as 5 páginas públicas.
-- Bloco de avisos (divulgação de terceiros/sem venda de ingressos; sem hospedagem de áudio sem autorização; links para plataformas oficiais).
+- Bloco de marca: logo oficial + Geek Music + tagline/descrição.
+- Navegação do rodapé com links para as cinco páginas públicas.
+- Bloco de avisos: divulgação de terceiros/sem venda de ingressos; sem hospedagem de áudio sem autorização; links para plataformas oficiais.
 - Linha inferior com copyright e nota.
 
-### 3.3 Padrões de página interna
+### 3.3 Padrão de página interna
 
-- **Breadcrumb**: Início / Página atual (.breadcrumb).
-- **Hero de página** (.page-hero): eyebrow, h1 (.page-title), descrição (.page-description).
-- **Container**: largura máxima --container com padding lateral responsivo.
+- **Breadcrumb:** Início / Página atual (`.breadcrumb`).
+- **Hero de página:** `.page-hero` com eyebrow, título (`.page-title`) e descrição (`.page-description`).
+- **Container:** largura máxima `--container` com padding lateral responsivo.
+- Páginas de detalhe e perfil adicionam `.music-detail-section` / `.artist-profile-section` abaixo do hero.
 
 ---
 
@@ -93,102 +98,156 @@ Tokens de apoio também usados: --shadow-1, --shadow-2, --glow-primary, --radius
 
 ### 4.1 Botões e links
 
-- .btn-geek base (altura mínima 44px, foco visível).
-- Primário: .btn-primary-geek (vermelho sólido).
-- Secundário: .btn-secondary-geek (borda/superfície escura).
-- Tamanho menor: .btn-sm-geek.
-- Links de seção: .section-link (texto + seta).
-- Links externos: ícone de saída + 	arget="_blank" + el="noopener noreferrer" + aviso sr-only quando aplicável.
+- `.btn-geek` base (altura mínima 44px, foco visível).
+- Primário: `.btn-primary-geek` (vermelho sólido); secundário: `.btn-secondary-geek` (borda/superfície escura); menor: `.btn-sm-geek`.
+- Links de seção: `.section-link` (texto + seta).
+- Links externos: ícone de saída + `target="_blank"` + `rel="noopener noreferrer"` + aviso `sr-only` quando aplicável.
+- Botões desabilitados em Minha Conta usam `disabled` e `aria-disabled="true"`, com texto “(em breve)” e `title` explicativo.
 
 ### 4.2 Filtros, busca e estados (padrão das páginas internas)
 
-- **Painel de filtros**: .filters-panel + formulário .filters-form.
-- Campos: .filter-group, .filter-label, .filter-input, .filter-select.
-- Ações: botão **Filtrar** (submit GET) e link **Limpar** (remove filtros da página).
-- **Chips de filtros ativos**: .active-filters / .filter-chip exibidos quando há filtros ativos; mostram os valores aplicados.
-- **Contagem de resultados**: texto com ria-live="polite" (ex.: “Mostrando X de Y...” ou “X resultados...”).
-- **Estado vazio**: .empty-state com ícone, título, texto explicativo e ações (limpar filtros / voltar).
-- **Carregar mais**: .load-more-wrap com botão/link que incrementa mostrar via query string (progressivo, sem JS obrigatório; JS apenas melhora o comportamento quando usado).
+- Painel `.filters-panel` + formulário `.filters-form`.
+- Campos: `.filter-group`, `.filter-label`, `.filter-input`, `.filter-select`.
+- Ações: botão **Filtrar** (submit GET) e link **Limpar** (remove/ajusta filtros da página).
+- Chips de filtros ativos: `.active-filters` / `.filter-chip`.
+- Contagem de resultados com `aria-live="polite"` (ex.: “Mostrando X de Y...”).
+- Estado vazio: `.empty-state` com título, texto e ações (limpar filtros / voltar).
+- **Carregar mais:** `.load-more-wrap` incrementa `mostrar` via query string. Não há paginação numerada.
 
 ### 4.3 Cards e badges
 
-- **Card mídia base**: .card-media (capa, corpo, título, meta).
-- **Card artista (Home)**: .card-artist circular.
-- **Card artista (diretório/listagem)**: .artist-directory-card com foto, nome, estilo, descrição e CTA “Ver perfil”; badge Independente.
-- **Card lançamento/música**: capa, tipo/data (quando houver), título, artista, obra/gênero, ação externa “Ouvir” e link “Detalhes”.
-- **Card evento (Home)**: badge de data, título, atração, local/hora, ação externa.
-- **Card evento (página Eventos)**: imagem/banner, badge de data, tipo (Presencial/Online), status (Próximo evento/Evento passado), local/cidade, descrição e botão de informação/ingresso (placeholder).
-- **Badges**: .badge-style, .badge-cat, .badge-indie, labels de evento.
+- **Card mídia base:** `.card-media` (capa, corpo, título, meta).
+- **Card artista (Home):** `.card-artist` circular.
+- **Card artista (diretório):** `.artist-directory-card` com foto, nome, estilo, descrição e CTA “Ver perfil”; badge `.badge-indie` para independentes.
+- **Card lançamento/música:** capa, tipo/data (quando houver), título, artista, obra/gênero, ação externa “Ouvir” e link “Detalhes”.
+- **Card evento (Home):** badge de data, título, atração, local/hora, ação externa.
+- **Card evento (página Eventos):** imagem/banner, badge de data, tipo (Presencial/Online), status (Próximo evento/Evento passado), local/cidade, descrição e botão de informação/ingresso (placeholder identificado).
+- **Badges:** `.badge-style`, `.badge-anime`, `.badge-game`, `.badge-muted`, `.badge-indie`, labels de evento e badges `.gm-badge` da conta.
 
 ---
 
-## 5. Padrões por página (implementado)
+## 5. Padrões por página
 
-### 5.1 Home (index.php)
+### 5.1 Home (`index.php`) — Implementada
 
-- Carrossel de destaques (data-carousel) com prev/next, indicadores, swipe/scroll e status acessível; sem autoplay.
-- Seções: Recomendações (rail de cards), Artistas em destaque (rail circular), Músicas populares (lista numerada), Lançamentos recentes (grid), Shows e eventos (grid).
+- Carrossel de destaques (`data-carousel`) com prev/next, indicadores, swipe/scroll e status acessível; sem autoplay.
+- Seções em ordem fixa: Recomendações (rail de cards), Artistas em destaque (rail circular), Músicas populares (lista numerada), Lançamentos recentes (grid), Shows e eventos (grid).
 - CTAs para páginas internas e links externos com aviso de nova aba.
+- Conteúdo fictício em arrays locais; sem filtros, carregamento assíncrono ou estado global de erro.
 
-### 5.2 Catálogo de Músicas (pages/musicas.php)
+### 5.2 Catálogo de Músicas (`pages/musicas.php`) — Implementada
 
-- Filtros GET: q (texto), estilo, nime, jogo, mostrar.
-- Listagem em grid de cards com capa, título, artista, badges de gênero/obra, “Ouvir” (externo) e “Detalhes”.
-- “Carregar mais músicas” quando há mais resultados.
-- Estado vazio com limpar filtros.
+- Filtros GET: `q` (texto), `estilo`, `anime`, `jogo`, `mostrar`.
+- Busca normaliza acentos/maiúsculas; filtros são combinados e preservados na URL.
+- Grid de cards com capa, título, artista, badges de gênero/obra, “Ouvir” (externo) e “Detalhes”.
+- “Carregar mais músicas” quando há mais resultados; estado vazio com limpar filtros/voltar.
+- Fonte: `pages/dados-musicas.php` (14 músicas fictícias).
 
-### 5.3 Diretório de Artistas (pages/artistas.php)
+### 5.3 Detalhe da Música (`pages/musica.php?id=...`) — Implementada
 
-- Filtros GET: q, estilo, mostrar.
+- Breadcrumb + `.music-detail-layout`: capa em `.music-cover-frame`, painel em `.music-detail-panel`.
+- Título, artista com link ao perfil, badges de gênero/obra, `.music-facts`, descrição e `.music-actions`.
+- Ação “Ouvir música” é um único link externo; quando não há link de ouvir, o botão não aparece.
+- Cartão `.music-artist-card` com avatar, nome e bio, levando ao perfil do artista.
+- ID ausente/inválido/inexistente mostra estado amigável na própria página, sem redirect e sem status HTTP 404.
+
+### 5.4 Diretório de Artistas (`pages/artistas.php`) — Implementada
+
+- Filtros GET: `q` (nome/estilo/descrição), `estilo`, `mostrar`.
 - Bloco textual de apoio ao destaque de artistas independentes.
 - Grid de artistas com badge “Independente” quando aplicável e CTA “Ver perfil”.
-- “Carregar mais artistas” e estado vazio.
+- “Carregar mais artistas” e estado vazio. Fonte: `pages/dados-artistas.php` (10 artistas fictícios).
 
-### 5.4 Lançamentos e Novos Artistas (pages/lancamentos.php)
+### 5.5 Perfil do Artista (`pages/artista.php?id=...`) — Implementada
 
-- Abas por URL/GET 	ipo=lancamentos|novos (ole="tablist"/	ab).
-- Filtros GET: q, genero, obra, 	ipo, mostrar.
-- Aba Lançamentos: cards de lançamentos (capa, tipo, data BR, obra, gênero, ouvir, detalhes).
-- Aba Novos artistas: cards de artistas.
-- “Carregar mais” e estados vazios por aba.
+- Breadcrumb + `.artist-profile-layout`: foto em `.artist-profile-photo`, painel em `.artist-profile-panel`.
+- Nome, estilo, badge “Artista independente”, biografia, gêneros, obras e links oficiais externos.
+- Seção `.artist-profile-music` com as músicas vinculadas por nome e contagem dinâmica.
+- Estado para artista sem músicas; ID inválido/inexistente mostra “Artista não encontrado” na própria página.
+- Não há seção “Outros artistas”.
 
-### 5.5 Eventos (pages/eventos.php)
+### 5.6 Lançamentos e Novos Artistas (`pages/lancamentos.php`) — Implementada
 
-- Filtros GET: q, cidade, 	ipo (presencial|online), ordem (proximos|recentes).
-- Sem paginação “carregar mais” no estado atual; lista renderizada conforme filtro.
-- Destaques: eventos futuros marcados como destaque (seção “Eventos em evidência”).
+- Abas por GET `tipo=lancamentos|novos`, com papéis `tablist`/`tab` e estado refletido na URL.
+- Filtros GET: `q`, `genero`, `obra`, `mostrar`.
+- Aba Lançamentos: cards com capa, tipo, data BR, obra, gênero, ouvir e detalhes; IDs coerentes com o catálogo por `pages/dados-musicas.php`.
+- Aba Novos artistas: cards de artistas com independentes primeiro.
+- “Carregar mais” por aba e estados vazios específicos.
+
+### 5.7 Eventos (`pages/eventos.php`) — Implementada
+
+- Filtros GET: `q`, `cidade`, `tipo` (`presencial|online`), `ordem` (`proximos|recentes`).
+- Destaques: até 2 eventos futuros em “Eventos em evidência”, respeitando filtros.
 - Lista/agenda: cards com imagem, data, hora, tipo, local/cidade/UF, descrição e ação externa.
-- Links de informação/ingresso são **placeholders fictícios** (example.com) e devem ser exibidos como exemplo/placeholder.
-- Estado vazio com limpar filtros.
+- Eventos passados recebem selo e ficam ao final na ordem padrão; não são ocultos.
+- Links de informação/ingresso são `example.com`, identificados como exemplo/placeholder.
+- Sem paginação “carregar mais”; estado vazio com limpar filtros.
+
+### 5.8 Cadastro (`pages/cadastro.php`) — Implementada
+
+- Reutiliza header/footer; conteúdo central em `.auth-section` com `.auth-card`, `.auth-card-header`, `.auth-form`.
+- Campos em `.auth-field`: e-mail, nome, nascimento, “Você é artista?” (`.auth-choice-options`), senha e confirmação.
+- Inputs com `.auth-input`, labels `.auth-label`, dicas `.auth-hint`, erros por campo `.auth-field-error` e mensagem geral `.auth-message--info|--erro`.
+- Botão de alternar visibilidade da senha (`.auth-password-toggle`) é progressivamente exibido pelo JS quando disponível.
+- O formulário é real: CSRF, validação no servidor, `password_hash()` e banco. Não faz login automático; a mensagem orienta a entrar pelo login.
+- A opção de artista registra interesse com `status_aprovacao = nao_solicitado`; não há campos de comprovação nem declaração de IA neste formulário.
+
+### 5.9 Login (`pages/login.php`) — Implementada
+
+- Mesmo padrão `.auth-section`/`.auth-card` do cadastro, com e-mail e senha.
+- Mensagens: sucesso (`?cadastro=1`), logout (`?logout=1`) e erro de autenticação, todas com `.auth-message` e `role`/`aria-live` adequados.
+- Texto “Recuperação de senha em breve” é estático, sem link/fluxo ativo.
+- Link “Cadastre-se” leva a `pages/cadastro.php`. Usuário já autenticado é redirecionado para Minha Conta.
+
+### 5.10 Logout (`pages/logout.php`) — Implementada
+
+- Não há tela própria: é um POST com CSRF a partir do botão “Sair da conta” em Minha Conta.
+- GET não encerra sessão; token inválido responde 403; sucesso retorna a `pages/login.php?logout=1`.
+
+### 5.11 Minha Conta (`pages/minha-conta.php`) — Implementada com ações parciais
+
+- `.account-dashboard` com layout em duas colunas: `.gm-account-sidebar` e `.gm-account-main`.
+- Sidebar: resumo com avatar/fallback, nome, estilo, e-mail, badges de tipo/status, links externos e formulário `.account-logout-form`.
+- Painel: `.gm-tabs-nav` com abas por tipo de conta. Usuário comum vê “Visão geral” e “Dados da conta”; artista vê “Perfil do artista”, “Minhas músicas”, “Aprovação” e “Dados da conta”.
+- Cartões de perfil: `.gm-artist-profile-grid`, `.gm-definitions`, `.gm-badge-list`, `.gm-links-list`.
+- Músicas do artista: `.gm-music-list` com capa/fallback, título, badge de publicação, gênero, obra e data; ações Editar/Excluir desabilitadas.
+- Aprovação: badge de status, critérios cumulativos (10 mil visualizações **e** 5 mil inscritos), links/resposta quando registrados e avisos `.gm-alert`. Envio de solicitação está desabilitado.
+- Favoritos e Configurações aparecem como “Em breve”.
+- Mesmo perfil aprovado não publica músicas nesta etapa; botões “Editar perfil (em breve)” e “Adicionar música (em breve)” permanecem desabilitados.
 
 ---
 
 ## 6. Responsividade (implementado)
 
 - Breakpoints principais usados no CSS: 560px, 700px, 900px, 980px, 1100px (além de ajustes específicos de componentes).
-- Mobile: menu hambúrguer, busca mobile, grids em 1 coluna, carrossel por swipe/setas.
-- Tablet/desktop: grids multi-coluna (músicas/artistas/lançamentos/eventos), filtros em colunas, busca no header.
+- Mobile: menu hambúrguer, busca mobile, grids em 1 coluna, carrossel por swipe/setas, formulários e dashboard em coluna.
+- Tablet/desktop: grids multi-coluna (músicas/artistas/lançamentos/eventos), filtros em colunas, busca no header, dashboard em duas colunas.
 
 ---
 
 ## 7. Acessibilidade (implementado)
 
-- Skip link “Pular para o conteúdo”.
-- lang="pt-BR", meta viewport e charset UTF-8 no layout.
-- Labels em inputs/selects; ria-label em ações icon-only.
-- Foco visível com :focus-visible.
-- Estados de menu/carrossel com ARIA (ria-expanded, ria-controls, ria-current, status do carrossel).
-- ria-live="polite" em contagens/status quando aplicável.
-- Links externos com aviso de nova aba (sr-only).
+- Skip link “Pular para o conteúdo”; `lang="pt-BR"`, viewport e charset UTF-8 no layout.
+- Labels em inputs/selects; `aria-label` em ações icon-only; campos obrigatórios marcados visualmente e para leitores de tela.
+- Foco visível com `:focus-visible`; alvos de toque com altura mínima de 44px.
+- ARIA em menu, carrossel, abas, contagens (`aria-live="polite"`) e mensagens (`role="alert"`/`role="status"`).
+- Erros de formulário associados aos campos; mensagens gerais com `aria-live` e ícone, sem depender apenas de cor.
+- Links externos com aviso de nova aba (`sr-only`).
 
 ---
 
-## 8. Fora do escopo visual (não implementado)
+## 8. Fora do escopo visual implementado (Futuro/Parcial)
 
-- Login/cadastro/perfil de usuário.
-- Favoritos, ranking automático, comentários.
-- Player interno.
-- Página de detalhes da música (pages/musica.php).
-- Perfil individual do artista (pages/artista.php).
-- Área administrativa.
-- Integração visual com dados reais do banco (estado atual: dados fictícios em PHP).
+Não desenhar como implementado:
+
+- Ranking automático, contagem de reproduções e recomendações personalizadas.
+- Player de áudio interno; reprodução ocorre por links externos.
+- Favoritos/salvos e configurações funcionais (hoje aparecem como “Em breve”).
+- Envio/reenvio de solicitação de aprovação e fluxo administrativo.
+- Publicação, edição e exclusão de músicas pelo artista.
+- Recuperação de senha, verificação de e-mail e cadastro/permissões de administrador.
+- Compra de ingressos; links de eventos são placeholders.
+- Integração completa do catálogo público ao banco (catálogo atual usa arrays fictícios).
+- Bloco reutilizável de 404/500 e status HTTP 404 para IDs inválidos (hoje há estados inline com status 200).
+
+Os wireframes A1–A7 em `wireframes.html` seguem a mesma distinção: A1/A2 implementados, A3/A4 parciais e A5/A6/A7 futuros.
