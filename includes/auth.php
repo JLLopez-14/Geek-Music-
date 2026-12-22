@@ -212,3 +212,55 @@ function geek_music_require_active_account(PDO $pdo, string $redirectTo = 'login
 
     return $usuario;
 }
+
+/**
+ * Exige usuário autenticado (alias explícito para proteção de rotas).
+ * Não duplica lógica: delega para geek_music_require_login().
+ */
+function geek_music_require_authenticated(string $redirectTo = 'login.php'): void
+{
+    geek_music_require_login($redirectTo);
+}
+
+/**
+ * Indica se o usuário tem perfil administrativo.
+ * Aceita array de usuário (banco/sessão). Não confia em ID vindo de URL/formulário.
+ */
+function geek_music_is_admin_user($usuario): bool
+{
+    return is_array($usuario) && (($usuario['tipo_conta'] ?? '') === 'admin');
+}
+
+/**
+ * Exige conta autenticada, ativa e com perfil administrativo.
+ * Revalida status e tipo da conta no banco via geek_music_require_active_account().
+ * Impede acesso de usuário comum/artista (ou qualquer perfil não-admin).
+ */
+function geek_music_require_admin(PDO $pdo, string $loginRedirect = 'login.php', string $deniedRedirect = 'minha-conta.php'): array
+{
+    $usuario = geek_music_require_active_account($pdo, $loginRedirect);
+
+    if (!geek_music_is_admin_user($usuario)) {
+        // Responde 403 de fato (Location reescreveria o status para 302), exibe
+        // a mensagem e encaminha o navegador para Minha Conta em seguida.
+        http_response_code(403);
+        header('Content-Type: text/html; charset=UTF-8');
+        $destino = htmlspecialchars($deniedRedirect, ENT_QUOTES, 'UTF-8');
+        echo '<!doctype html><html lang="pt-BR"><head><meta charset="UTF-8">'
+            . '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            . '<meta http-equiv="refresh" content="3;url=' . $destino . '">'
+            . '<title>Acesso restrito — Geek Music</title>'
+            . '<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;'
+            . 'background:#0b0b0b;color:#fff;font-family:system-ui,Arial,sans-serif;padding:24px}'
+            . 'main{max-width:460px;border:1px solid #333;border-radius:12px;padding:28px;background:#161616}'
+            . 'h1{font-size:1.3rem;margin:0 0 12px;color:#fff}p{color:#c9c9c9;line-height:1.6}'
+            . 'a{color:#ff4d6a;font-weight:600}</style></head><body><main>'
+            . '<h1>Acesso restrito</h1>'
+            . '<p>Esta área é exclusiva para administradores. Você será redirecionado para Minha Conta.'
+            . ' <a href="' . $destino . '">Ir agora</a>.</p>'
+            . '</main></body></html>';
+        exit;
+    }
+
+    return $usuario;
+}

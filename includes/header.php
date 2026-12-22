@@ -31,6 +31,13 @@ function gm_aria_current(string $pagina, string $paginaAtual): string
     <header class="site-header" id="site-header">
         <div class="container header-inner">
             <div class="header-auth">
+                <?php if (is_array($usuarioLogado) && (($usuarioLogado['tipo_conta'] ?? '') === 'admin')): ?>
+                    <a class="account-button" href="<?php echo htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8'); ?>pages/admin/index.php" aria-label="Painel administrativo" title="Painel administrativo">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true" focusable="false">
+                            <path d="M4 5.5h7v5H4v-5Zm9 0h7v5h-7v-5Zm-9 8h7v5H4v-5Zm9 0h7v5h-7v-5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                        </svg>
+                    </a>
+                <?php endif; ?>
                 <a class="account-button" href="<?php echo htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8'); ?>pages/<?php echo $usuarioLogado ? 'minha-conta.php' : 'login.php'; ?>" aria-label="<?php echo $usuarioLogado ? 'Minha conta' : 'Entrar na conta'; ?>" title="<?php echo $usuarioLogado ? 'Minha conta' : 'Entrar'; ?>">
                     <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true" focusable="false">
                         <path d="M12 12.5a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-6.5 7c0-3.314 2.91-5.5 6.5-5.5s6.5 2.186 6.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>

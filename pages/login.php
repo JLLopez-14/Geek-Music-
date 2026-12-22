@@ -12,7 +12,12 @@ require_once __DIR__ . '/../includes/db.php';
 geek_music_session_start();
 
 if (geek_music_is_logged_in()) {
-    header('Location: minha-conta.php');
+    $usuarioLogado = geek_music_auth_user();
+    if (is_array($usuarioLogado) && (($usuarioLogado['tipo_conta'] ?? '') === 'admin')) {
+        header('Location: admin/index.php');
+    } else {
+        header('Location: minha-conta.php');
+    }
     exit;
 }
 
@@ -84,8 +89,13 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                 } else {
                     geek_music_login_user($usuario);
                     // Não mantém senha em memória além do necessário.
+                    $tipoContaLogin = (string) ($usuario['tipo_conta'] ?? '');
                     unset($senha, $usuario);
-                    header('Location: minha-conta.php');
+                    if ($tipoContaLogin === 'admin') {
+                        header('Location: admin/index.php');
+                    } else {
+                        header('Location: minha-conta.php');
+                    }
                     exit;
                 }
             }
