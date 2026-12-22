@@ -197,7 +197,7 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - Mesmo padrão `.auth-section`/`.auth-card` do cadastro, com e-mail e senha.
 - Mensagens: sucesso (`?cadastro=1`), logout (`?logout=1`) e erro de autenticação, todas com `.auth-message` e `role`/`aria-live` adequados.
 - Texto “Recuperação de senha em breve” é estático, sem link/fluxo ativo.
-- Link “Cadastre-se” leva a `pages/cadastro.php`. Usuário já autenticado é redirecionado para Minha Conta.
+- Link “Cadastre-se” leva a `pages/cadastro.php`. Usuário já autenticado é redirecionado por perfil: admin -> `pages/admin/index.php`; comum/artista -> `pages/minha-conta.php`.
 
 ### 5.10 Logout (`pages/logout.php`) — Implementada
 
@@ -216,6 +216,15 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - Mesmo perfil aprovado não publica músicas nesta etapa; botões “Editar perfil (em breve)” e “Adicionar música (em breve)” permanecem desabilitados.
 
 ---
+
+### 5.12 Painel admin (`pages/admin/index.php`) — Implementada (somente leitura)
+
+- Página protegida por `geek_music_require_admin()` (sessão + conta ativa no banco + perfil admin).
+- Layout `.admin-shell` com hero (`.admin-hero`), barra de ações (Minha Conta + logout POST/CSRF), grid de cards de resumo (`.admin-summary-grid`) e bloco de observações.
+- Cards reais via PDO/prepared-safe counts: usuários (`usuarios`), artistas (`perfis_artistas`), músicas (`musicas`).
+- Eventos: card/status “Indisponível” + nota explicando ausência de tabela de eventos no schema atual (eventos públicos são fictícios).
+- Sem botões/ações de CRUD, aprovação, publicação, moderação ou edição. Visual dark red/black/white alinhado ao `DESIGN.md` e FlyonUI 2.4.1.
+- Responsivo: grid 4/2/1 colunas; ações e hero empilham em 360px.
 
 ## 6. Responsividade (implementado)
 
@@ -243,9 +252,9 @@ Não desenhar como implementado:
 - Ranking automático, contagem de reproduções e recomendações personalizadas.
 - Player de áudio interno; reprodução ocorre por links externos.
 - Favoritos/salvos e configurações funcionais (hoje aparecem como “Em breve”).
-- Envio/reenvio de solicitação de aprovação e fluxo administrativo.
+- Envio/reenvio de solicitação de aprovação e fluxo administrativo de gestão.
 - Publicação, edição e exclusão de músicas pelo artista.
-- Recuperação de senha, verificação de e-mail e cadastro/permissões de administrador.
+- Recuperação de senha, verificação de e-mail e cadastro público/permissões administrativas avançadas (admin padrão é criado por script local).
 - Compra de ingressos; links de eventos são placeholders.
 - Integração completa do catálogo público ao banco (catálogo atual usa arrays fictícios).
 - Bloco reutilizável de 404/500 e status HTTP 404 para IDs inválidos (hoje há estados inline com status 200).

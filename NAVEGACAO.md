@@ -3,14 +3,14 @@
 Documento de navegação e telas do Geek Music.
 Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 
-**Escopo deste documento:** rotas públicas, rotas de conta, campos, botões, mensagens e estados de interface. Favoritos, ranking automático, player integrado, fluxo administrativo, envio de solicitação de aprovação e publicação de músicas pelo artista **não** estão implementados.
+**Escopo deste documento:** rotas públicas, rotas de conta, campos, botões, mensagens e estados de interface. Favoritos, ranking automático, player integrado, fluxo administrativo de gestão, envio de solicitação de aprovação e publicação de músicas pelo artista **não** estão implementados. Existe apenas um **painel admin de visão geral (somente leitura)** protegido por perfil.
 
 **Status (21/12/2026):**
 
-- **Implementadas:** Home, catálogo, detalhe da música, diretório de artistas, perfil do artista, lançamentos/novos artistas, eventos, cadastro, login, logout e Minha Conta.
+- **Implementadas:** Home, catálogo, detalhe da música, diretório de artistas, perfil do artista, lançamentos/novos artistas, eventos, cadastro, login, logout, Minha Conta e painel administrativo (visão geral somente leitura).
 - **Dados públicos:** arrays fictícios em PHP; catálogo público ainda sem integração completa ao banco.
 - **Dados de conta:** MySQL/PDO em cadastro, login, autenticação e Minha Conta.
-- **Parcial:** ações de edição de perfil, publicação, edição/exclusão de músicas e envio de solicitação estão desabilitadas; aprovação não tem fluxo administrativo.
+- **Parcial:** ações de edição de perfil, publicação, edição/exclusão de músicas e envio de solicitação estão desabilitadas; o painel admin existe, mas **sem ações administrativas** (aprovação/moderação/publicação/edição).
 
 ---
 
@@ -26,9 +26,10 @@ Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 | 6 | Lançamentos / Novos Artistas | `pages/lancamentos.php` | Implementada | Menu: **Lançamentos** | Mostrar lançamentos e novos artistas em abas |
 | 7 | Shows e Eventos | `pages/eventos.php` | Implementada | Menu: **Eventos** | Divulgar eventos com filtros e links de informação/ingresso (placeholders) |
 | 8 | Cadastro | `pages/cadastro.php` | Implementada | Link “Criar conta” no login e no header | Criar conta comum ou de artista no banco |
-| 9 | Login | `pages/login.php` | Implementada | Header (“Entrar”) / redirect após cadastro | Autenticar usuário ativo e abrir sessão |
+| 9 | Login | `pages/login.php` | Implementada | Header (“Entrar”) / redirect após cadastro | Autenticar usuário ativo e abrir sessão; redirecionar por perfil (admin -> painel, comum/artista -> Minha Conta) |
 | 10 | Logout | `pages/logout.php` | Implementada | Formulário em Minha Conta (POST) | Encerrar sessão com token CSRF válido |
 | 11 | Minha Conta | `pages/minha-conta.php` | Implementada (ações parciais) | Header (“Minha conta”) / redirect do login | Exibir dados reais e separar usuário comum/artista |
+| 12 | Painel admin (visão geral) | `pages/admin/index.php` | Implementada (somente leitura) | Header (ícone admin) / redirect do login admin | Exibir resumo administrativo real sem ações de gestão |
 
 ---
 
@@ -42,7 +43,8 @@ Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 - Estado da conta:
   - Visitante: link com `aria-label="Entrar na conta"`, destino `pages/login.php`.
   - Autenticado: link com `aria-label="Minha conta"`, destino `pages/minha-conta.php`.
-- O header usa apenas a sessão para decidir o estado; não exibe nome/foto nem botão de logout.
+  - Admin autenticado: atalho adicional com `aria-label="Painel administrativo"`, destino `pages/admin/index.php` (exibição condicionada à sessão; proteção real no servidor).
+- O header usa a sessão para decidir os atalhos; não exibe nome/foto nem botão de logout.
 - FlyonUI é carregado por CDN; o CSS próprio fica em `assets/css/style.css`.
 
 ### 2.2 Footer (`includes/footer.php`)
@@ -63,8 +65,9 @@ Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 | Rota | Método/entrada | Comportamento |
 |---|---|---|
 | `pages/cadastro.php` | GET/POST | Formulário real. Cria usuário comum ou artista, valida campos, usa CSRF, `password_hash()` e prepared statements. Não faz login automático; mensagem orienta a entrar pelo login. |
-| `pages/login.php` | GET/POST | Formulário real. Consulta por e-mail, verifica senha com `password_verify()`, valida CSRF e cria sessão apenas para conta ativa. Usuário já autenticado é redirecionado para Minha Conta. |
+| `pages/login.php` | GET/POST | Formulário real. Consulta por e-mail, verifica senha com `password_verify()`, valida CSRF e cria sessão apenas para conta ativa. Usuário já autenticado é redirecionado por perfil (`admin` -> `pages/admin/index.php`; comum/artista -> `pages/minha-conta.php`). |
 | `pages/logout.php` | **Somente POST** | Exige usuário autenticado e token CSRF. GET não encerra a sessão. Token inválido responde 403. Sucesso redireciona para `login.php?logout=1`. |
+| `pages/admin/index.php` | GET | Área administrativa protegida por `geek_music_require_admin()`. Sem sessão/conta inválida: redireciona para login. Usuário comum/artista autenticado: recebe 403 com redirecionamento automático para Minha Conta (mensagem de acesso restrito). Admin vê visão geral somente leitura. |
 | `pages/minha-conta.php` | GET | Área protegida. Revalida a conta no banco; bloqueados/excluídos têm a sessão encerrada. Exibe dados reais por tipo de conta. |
 
 ### 3.1 Cadastro
@@ -108,6 +111,14 @@ Conta criada com `status_conta = ativo`. Para artistas, é criado perfil com `st
 - Mesmo artista aprovado não publica músicas nesta etapa.
 
 Logout é feito por formulário POST com token CSRF próprio.
+
+### 3.4 Painel administrativo (somente leitura)
+
+- Acesso exclusivo para `tipo_conta = admin` autenticado e ativo (revalidação no banco).
+- Mostra identificação do admin, atalho para Minha Conta e logout por POST+CSRF.
+- Cards de totais reais: usuários (`usuarios`), artistas (`perfis_artistas`) e músicas (`musicas`).
+- Eventos: exibidos como **Indisponível** porque não há tabela de eventos no schema atual; a página pública de eventos usa dados fictícios.
+- Não há botões/ações de CRUD, aprovação, moderação, publicação ou gerenciamento.
 
 ---
 
@@ -256,7 +267,8 @@ Logout é feito por formulário POST com token CSRF próprio.
 - Tela 8: estados de erro/não encontrado são parciais (inline), sem bloco reutilizável nem status HTTP 404.
 - A1 (cadastro) e A2 (login): implementados; o A1 mantém campos de solicitação/IA como regra futura, não como fluxo ativo.
 - A3 (aprovação) e A4 (Minha Conta/recursos do artista): parciais.
-- A5 (publicar música), A6 (editar perfil) e A7 (administração): futuros, sem implementação.
+- A7 (administração): parcial — visão geral somente leitura implementada em `pages/admin/index.php`; ações administrativas continuam futuras.
+- A5 (publicar música) e A6 (editar perfil): futuros, sem implementação.
 
 ---
 
@@ -265,9 +277,9 @@ Logout é feito por formulário POST com token CSRF próprio.
 - Favoritos/salvos e configurações de conta (“Em breve” em Minha Conta).
 - Ranking automático e contagem de reproduções.
 - Player de áudio próprio.
-- Envio de solicitação de aprovação e fluxo administrativo.
+- Envio de solicitação de aprovação e fluxo administrativo de gestão (aprovar/rejeitar/publicar/moderar).
 - Publicação, edição e exclusão de músicas pelo artista.
 - Recuperação de senha e verificação de e-mail.
-- Cadastro/permissões de administrador.
+- Cadastro público/permissões administrativas avançadas (o admin padrão é técnico/local via script).
 - Compra de ingressos.
 - Integração completa do catálogo público ao banco.

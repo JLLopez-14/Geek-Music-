@@ -15,8 +15,9 @@ Legenda usada neste documento: **Implementado** (existe e funciona no estado atu
 | Home, catálogo, detalhe da música, diretório de artistas, perfil do artista, lançamentos/novos artistas e eventos | **Implementado** com dados fictícios em arrays PHP; catálogo público ainda sem integração completa ao banco |
 | Cadastro real de usuário comum e artista, login com PDO, hash de senha, sessões reais, CSRF, logout via POST, validação de conta ativa e bloqueio de contas bloqueadas/excluídas | **Implementado** |
 | Minha Conta com dados reais do banco, separação usuário comum/artista e exibição de perfil, gêneros, links, solicitação e músicas próprias para artistas | **Implementado** como dashboard de consulta |
+| Painel admin em `/pages/admin/index.php` protegido por `tipo_conta = admin`, com contagens reais (usuários/artistas/músicas) e eventos indisponíveis por falta de tabela | **Implementado** como visão geral somente leitura (sem ações administrativas) |
 | Edição de perfil, publicação de músicas, edição/exclusão de músicas e envio de solicitação de aprovação | **Parcial**: ações desabilitadas na interface |
-| Aprovação de artistas com fluxo administrativo, favoritos, ranking automático, player interno e administração | **Futuro** |
+| Aprovação de artistas com fluxo administrativo de gestão, favoritos, ranking automático, player interno e ações administrativas (CRUD/moderação/publicação) | **Futuro** |
 
 > O banco MySQL já existe (`sql/schema.sql`) e é usado por cadastro, login, autenticação e Minha Conta. As páginas públicas de conteúdo continuam usando dados fictícios.
 
@@ -101,14 +102,16 @@ A área de usuários usa MySQL, PDO e prepared statements:
 - **CSRF:** tokens por formulário em cadastro, login e logout.
 - **Logout:** aceito apenas por POST com token CSRF válido.
 - **Minha Conta:** dashboard protegido, com revalidação da conta ativa no banco e dados reais do usuário.
-- **Header:** alterna entre a ação “Entrar” (visitante) e “Minha conta” (usuário autenticado).
+- **Painel admin:** `pages/admin/index.php` protegido por `geek_music_require_admin()` (sessão + conta ativa no banco + perfil `admin`), somente leitura, com contagens reais de usuários/artistas/músicas; eventos indisponíveis por ausência de tabela no schema atual.
+- **Redirecionamento por perfil:** login/usuário já autenticado admin vai para o painel admin; comum/artista vai para Minha Conta.
+- **Header:** alterna entre “Entrar” (visitante) e “Minha conta” (autenticado); admin autenticado também vê atalho para o painel admin.
 
 Tipos de conta:
 
 - **Usuário comum:** conta padrão para explorar a plataforma e acompanhar seus dados.
 - **Artista:** conta voltada ao perfil artístico e ao futuro fluxo de solicitação/publicação, sujeita às regras de aprovação da seção 5.10.
 
-Não há cadastro público de administrador nem permissões administrativas implementadas. Recuperação de senha e verificação de e-mail são funcionalidades futuras.
+Não há cadastro público de administrador. O admin padrão local é criado de forma idempotente pelo script `scripts/create_admin_user.php` (senha via variável de ambiente local; apenas hash no banco; sem credencial hardcoded). O controle de acesso administrativo implementado é centralizado em `includes/auth.php` (`geek_music_require_admin()`), protegendo apenas o painel admin somente leitura. Recuperação de senha e verificação de e-mail são funcionalidades futuras.
 
 ### 5.10 Cadastro, avaliação e aprovação de artistas — **Parcial (regras definidas; fluxo administrativo futuro)**
 
@@ -159,7 +162,7 @@ O artista deverá fornecer links que permitam à administração verificar esses
 - A administração poderá registrar observações internas e solicitar correção/reenvio, quando essa opção for habilitada.
 - A avaliação administrativa acontece **apenas no cadastro do artista**. Não há aprovação individual por música.
 
-**Futuro:** não há painel administrativo nem fluxo de análise implementado.
+**Futuro:** não há fluxo administrativo de gestão/análise implementado. Existe apenas painel admin de visão geral somente leitura (contagens), sem ações de aprovação/rejeição.
 
 #### 5.10.6 Painel do artista aprovado
 
@@ -197,7 +200,7 @@ Após o envio, a música deverá ficar **disponível publicamente** no catálogo
 5. A divulgação de shows deve utilizar informações verificáveis e links oficiais quando disponíveis.
 6. O cadastro de conteúdo deve manter informações organizadas para facilitar a pesquisa e a navegação.
 7. A plataforma não deve disponibilizar conteúdo protegido por direitos autorais sem a devida autorização.
-8. Quando houver ferramentas administrativas, a administração poderá cadastrar e revisar músicas, artistas, lançamentos e eventos; hoje não há painel administrativo implementado.
+8. Quando houver ferramentas administrativas de gestão, a administração poderá cadastrar e revisar músicas, artistas, lançamentos e eventos; hoje existe apenas painel admin de visão geral (somente leitura), sem ações de gestão.
 9. Artistas não aprovados não podem publicar conteúdo no Geek Music.
 10. Após a aprovação do artista, suas músicas podem ser publicadas diretamente pelo painel, sem aprovação administrativa individual por música.
 11. A seleção dos destaques do carrossel da página inicial é responsabilidade da administração.
@@ -235,9 +238,9 @@ O MVP demonstra a proposta central do produto sem tentar implementar todos os re
 - Favoritos e configurações de conta;
 - Ranking automático de músicas mais ouvidas;
 - Reprodução de áudio integrada, conforme direitos e viabilidade;
-- Envio de solicitação de aprovação e fluxo administrativo de análise;
+- Envio de solicitação de aprovação e fluxo administrativo de análise/gestão;
 - Painel do artista com cadastro, edição, publicação e exclusão de músicas;
-- Ferramentas administrativas para avaliação de artistas, denúncias e remoções;
+- Ferramentas administrativas de gestão para avaliação de artistas, denúncias e remoções (além do painel admin atual, que é somente leitura);
 - Recuperação de senha, verificação de e-mail e recomendações personalizadas.
 
 Os itens futuros poderão ser priorizados conforme o andamento do desenvolvimento e o retorno dos usuários.
@@ -272,7 +275,7 @@ Com a implementação do fluxo administrativo (seção 5.10), a administração 
 - Revisar músicas, capas, descrições e links já publicados por artistas, sem criar aprovação individual prévia por música;
 - Garantir que conteúdos com uso de IA não sejam publicados.
 
-**Estado atual:** não existe painel administrativo nem fluxo de moderação implementado.
+**Estado atual:** existe painel admin somente leitura (`pages/admin/index.php`) com contagens reais e acesso protegido por perfil; não existe fluxo de moderação/gestão administrativa implementado.
 
 ## 10. Tecnologias e ambiente de desenvolvimento
 

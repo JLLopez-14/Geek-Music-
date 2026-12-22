@@ -40,10 +40,10 @@ O produto está descrito em PRODUCT.md. O plano de execução está em PLANO.md.
 
 - **Implementadas com dados fictícios em PHP:** `index.php`, `pages/musicas.php`, `pages/musica.php`, `pages/artistas.php`, `pages/artista.php`, `pages/lancamentos.php`, `pages/eventos.php`.
 - `pages/lancamentos.php` usa `pages/dados-musicas.php` para manter IDs coerentes com catálogo e detalhe.
-- **Implementadas com banco de dados:** `pages/cadastro.php`, `pages/login.php`, `pages/logout.php`, `pages/minha-conta.php`.
+- **Implementadas com banco de dados:** `pages/cadastro.php`, `pages/login.php`, `pages/logout.php`, `pages/minha-conta.php`, `pages/admin/index.php` (painel admin somente leitura, protegido por perfil).
 - `pages/minha-conta.php` é um dashboard de consulta com dados reais: separa usuário comum/artista e exibe perfil, gêneros, links, solicitação de aprovação e músicas próprias do artista.
 - Ações de **edição de perfil, publicação de músicas, edição/exclusão de músicas e envio de solicitação** estão desabilitadas na interface.
-- Aprovação de artista tem status consultável quando registrado, mas **não há fluxo administrativo** implementado.
+- Painel admin (`pages/admin/index.php`) existe como visão geral **somente leitura** (contagens reais de usuários/artistas/músicas; eventos indisponíveis por falta de tabela). **Não há ações administrativas** (aprovação, moderação, publicação, edição/exclusão) implementadas.
 - Favoritos e configurações aparecem como “Em breve”; não há player interno, nem contagem de reproduções/ranking automático.
 - Catálogo público **ainda não tem integração completa ao banco**; a infraestrutura PDO/schema já existe.
 - Não há `sql/seed.sql` neste momento.
@@ -62,6 +62,8 @@ O produto está descrito em PRODUCT.md. O plano de execução está em PLANO.md.
   - `geek_music_csrf_validate()`
   - `geek_music_csrf_rotate()`
   - `geek_music_require_active_account()` para áreas protegidas que consultam banco.
+  - `geek_music_require_admin()` para rotas administrativas (revalida conta ativa no banco e exige perfil admin).
+  - `geek_music_require_authenticated()` / `geek_music_is_admin_user()` como helpers de apoio.
 - Logout deve continuar aceitando apenas POST com CSRF válido.
 - Manter o código legível para iniciante: funções pequenas, nomes claros, comentários curtos quando necessários.
 - Textos da interface em **português (pt-BR)**, coerentes com o produto.
@@ -73,7 +75,7 @@ O produto está descrito em PRODUCT.md. O plano de execução está em PLANO.md.
 - Nomes de tabelas/colunas em minúsculas e descritivos (ex.: `artistas`, `musica_id`, `usuario_id`).
 - Chaves primárias e estrangeiras definidas no schema.
 - Guardar alterações de estrutura no SQL, não apenas no phpMyAdmin.
-- Tabela de usuários prevê `comum`, `artista` e `admin`; **não existe cadastro público de admin** nem permissões administrativas implementadas.
+- Tabela de usuários prevê `comum`, `artista` e `admin`; **não existe cadastro público de admin**. O admin padrão local é criado de forma idempotente por `scripts/create_admin_user.php` (senha via variável de ambiente, apenas hash no banco, sem credencial hardcoded). O controle de acesso atual protege somente o painel admin.
 - Perfil de artista começa com `status_aprovacao = nao_solicitado` e não concede publicação automática.
 - Regras de aprovação: uma música com 10 mil visualizações **e** canal no YouTube com 5 mil inscritos, simultaneamente.
 - Músicas produzidas com IA não são aceitas.
@@ -85,6 +87,7 @@ O produto está descrito em PRODUCT.md. O plano de execução está em PLANO.md.
 - Não misturar refatoração grande com mudança funcional no mesmo commit.
 - Não apagar arquivos existentes sem confirmar (ex.: `PRODUCT.md`, `index.php`).
 - Não versionar `config/database.local.php` nem credenciais reais.
+- Não versionar senha de admin em script/docs; seguir `scripts/README-admin.md` para criação local.
 
 ## 3) Cuidados com segredos e dados sensíveis
 
@@ -116,7 +119,7 @@ Como não há suíte automatizada nesta fase, usar este checklist manual.
 - A página carrega sem erro fatal de PHP.
 - O menu navega para as páginas principais.
 - O console do navegador (F12) não mostra erro 404 de CSS/JS/imagens essenciais.
-- O header mostra “Entrar” para visitante e “Minha conta” para usuário autenticado.
+- O header mostra "Entrar" para visitante e "Minha conta" para usuário autenticado; admin autenticado também vê atalho para o painel admin (a proteção real é no servidor).
 
 ### 4.3 Testes por funcionalidade
 
@@ -127,9 +130,10 @@ Como não há suíte automatizada nesta fase, usar este checklist manual.
 - **Lançamentos (`pages/lancamentos.php`):** abas, busca/filtros, “Carregar mais”, estados vazios e links de detalhe coerentes com o catálogo.
 - **Eventos (`pages/eventos.php`):** busca, cidade, tipo, ordenação, estado vazio e links de exemplo identificados.
 - **Cadastro (`pages/cadastro.php`):** criar conta comum e de artista; mensagem orienta a entrar pelo login; login automático não acontece.
-- **Login (`pages/login.php`):** entrar com conta ativa; conta bloqueada/excluída não entra; usuário já autenticado é redirecionado para Minha Conta.
+- **Login (`pages/login.php`):** entrar com conta ativa; conta bloqueada/excluída não entra; usuário já autenticado é redirecionado para Minha Conta (comum/artista) ou para `pages/admin/index.php` (admin).
 - **Minha Conta (`pages/minha-conta.php`):** dados reais por tipo de conta; perfil/gêneros/links/solicitação/músicas do artista; ações desabilitadas; logout por POST.
-- **Logout (`pages/logout.php`):** GET não encerra sessão; POST sem CSRF é recusado; POST válido retorna a `login.php?logout=1`.
+- **Logout (pages/logout.php):** GET não encerra sessão; POST sem CSRF é recusado; POST válido retorna a login.php?logout=1.
+- **Admin (pages/admin/index.php):** visitante/sem sessão é redirecionado para login; comum/artista autenticado recebe 403 e é redirecionado para Minha Conta; admin ativo vê painel somente leitura com contagens reais.
 - **Links externos:** abrem em nova aba e usam `rel="noopener noreferrer"`.
 
 ### 4.4 Segurança básica (verificação rápida)
@@ -149,3 +153,4 @@ Como não há suíte automatizada nesta fase, usar este checklist manual.
 - Registrar qualquer limitação conhecida na PR/nota da tarefa.
 - Repassar os critérios de aceitação em PRODUCT.md quando a tarefa afetar o fluxo principal.
 - Não descrever como pronta uma ação que ainda está desabilitada ou apenas planejada.
+- Não expor credenciais do admin padrão em páginas públicas ou arquivos versionados.

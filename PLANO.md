@@ -2,7 +2,7 @@
 
 Plano simples para um iniciante, com tarefas pequenas e verificáveis.
 
-**Status (21/12/2026):** documentação sincronizada com o estado real do código. A base pública, a infraestrutura de banco, a autenticação real e o dashboard Minha Conta já estão implementados. As pendências atuais são ações desabilitadas, integração completa do catálogo público ao banco, fluxo administrativo e recursos futuros de produto.
+**Status (22/12/2026):** documentação sincronizada com o estado real do código. A base pública, a infraestrutura de banco, a autenticação real, o dashboard Minha Conta e o painel admin somente leitura já estão implementados. As pendências atuais são ações desabilitadas, integração completa do catálogo público ao banco, fluxo administrativo de gestão e recursos futuros de produto.
 
 ## 1) Estrutura de arquivos (estado atual)
 
@@ -104,17 +104,18 @@ geek-music/
 | Perfil/gêneros/links/solicitação/músicas próprias do artista | **Implementado** | Exibição em Minha Conta |
 | Integração do catálogo público ao banco | **Parcial** | Infraestrutura pronta; páginas públicas ainda usam dados fictícios |
 | Edição de perfil, adicionar/editar/excluir música, enviar solicitação | **Parcial** | Botões desabilitados na interface |
-| Aprovação de artista com fluxo administrativo | **Futuro** | Status consultável; sem painel de análise |
+| Aprovação de artista com fluxo administrativo de gestão | **Futuro** | Status consultável; painel admin atual é só visão geral/leitura |
 | Favoritos e configurações de conta | **Futuro** | Cards “Em breve” em Minha Conta |
 | Player interno e contagem de reproduções | **Futuro** | Reprodução atual por links externos |
 | Recuperação de senha e verificação de e-mail | **Futuro** | Não implementados |
-| Administração, moderação e denúncias | **Futuro** | Fora do escopo atual |
+| Administração (visão geral) | **Implementado (parcial)** | `pages/admin/index.php` protegido por perfil admin; contagens reais; sem ações de gestão |
+| Administração, moderação e denúncias (ações) | **Futuro** | Fora do escopo atual |
 
 ## 4) Backlog real (próximos trabalhos possíveis)
 
 - [ ] Integrar o catálogo público, artistas, lançamentos e eventos ao banco, mantendo os filtros e links atuais.
 - [ ] Habilitar o envio da solicitação de aprovação de artista e registrar a declaração sobre uso de IA.
-- [ ] Criar fluxo administrativo de avaliação de artistas, com motivo de rejeição e observações internas.
+- [ ] Criar fluxo administrativo de avaliação de artistas, com motivo de rejeição e observações internas (ações reais no painel).
 - [ ] Habilitar cadastro de músicas pelo artista aprovado, com gêneros, obra, capa, links e declaração de IA.
 - [ ] Habilitar edição de perfil e edição/exclusão de músicas no dashboard.
 - [ ] Implementar favoritos e configurações de conta.
@@ -139,7 +140,7 @@ Uma tarefa está pronta quando:
 
 ## 6) Fora do escopo imediato (não fazer agora)
 
-- Criar funcionalidades administrativas sem o fluxo de aprovação definido.
+- Criar funcionalidades administrativas de gestão sem o fluxo de aprovação definido. (O painel admin atual é somente leitura.)
 - Habilitar publicação de músicas antes do painel do artista e das validações de IA.
 - Favoritos, ranking automático, player próprio, upload/streaming de áudio.
 - Recuperação de senha real ou verificação de e-mail.
