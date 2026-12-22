@@ -2005,8 +2005,8 @@ input.search-input:focus-visible {
   top: 50%;
   right: 8px;
   transform: translateY(-50%);
-  min-height: 34px;
-  padding: 6px 10px;
+  min-height: 44px;
+  padding: 10px 12px;
   background: #1c1c1c;
   border: 1px solid #444;
   border-radius: var(--radius-sm);
@@ -2564,9 +2564,11 @@ input.search-input:focus-visible {
    MINHA CONTA - Dashboard (FlyonUI components + Geek Music)
    ========================================================== */
 .account-dashboard { padding: 24px 0 64px; }
-.gm-account-layout { display: grid; grid-template-columns: 1fr; gap: 20px; align-items: start; }
+.gm-account-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.gm-account-layout > * { min-width: 0; }
 .gm-account-sidebar.card,
-.gm-account-card.card { background: linear-gradient(180deg, rgba(24,24,24,.96), rgba(14,14,14,.98)); border: 1px solid var(--border); color: var(--text); box-shadow: var(--shadow-1); border-radius: var(--radius-lg); }
+.gm-account-card.card { min-width: 0; background: linear-gradient(180deg, rgba(24,24,24,.96), rgba(14,14,14,.98)); border: 1px solid var(--border); color: var(--text); box-shadow: var(--shadow-1); border-radius: var(--radius-lg); }
+.gm-tabs-nav.tabs { max-width: 100%; }
 .gm-sidebar-body { padding: 22px; }
 .gm-main-body { padding: 22px; }
 .gm-eyebrow { margin-bottom: 6px; }
@@ -2686,4 +2688,50 @@ input.search-input:focus-visible {
   .gm-tabs-nav .tab { padding: 10px 12px; font-size: .86rem; }
   .gm-meta-row { align-items: flex-start; flex-direction: column; }
   .gm-meta-row dd { text-align: left; }
+}
+
+/* ==========================================================
+   ADMIN - Painel administrativo (Etapa 2, somente leitura)
+   ========================================================== */
+.gm-shell { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.gm-shell > * { min-width: 0; }
+.gm-sidebar.card, .gm-content > .card, .gm-card.card { min-width: 0; background: linear-gradient(180deg, rgba(24,24,24,.96), rgba(14,14,14,.98)); border: 1px solid var(--border); color: var(--text); box-shadow: var(--shadow-1); border-radius: var(--radius-lg); }
+.gm-sidebar-label { margin: 0 0 10px; color: #b9b9b9; font-size: .76rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.gm-profile-mini { display: flex; align-items: center; gap: 12px; }
+.gm-avatar { border-radius: 999px; background: #1a1a1a; border: 1px solid #3a3a3a; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative; }
+.gm-avatar--sm { width: 48px; height: 48px; min-width: 48px; }
+.gm-avatar-initials { color: #f3c7cd; font-weight: 700; font-size: .88rem; letter-spacing: .03em; }
+.gm-profile-mini-meta { min-width: 0; }
+.gm-sidebar-divider { height: 1px; background: var(--border); margin: 16px 0; }
+.gm-menu { display: flex; flex-direction: column; gap: 6px; }
+.gm-menu-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 10px; color: #d7d7d7; text-decoration: none; border: 1px solid transparent; background: transparent; min-height: 44px; }
+.gm-menu-link:hover { background: rgba(255,255,255,.03); color: #fff; }
+.gm-menu-link.is-active { background: rgba(217,4,41,.10); border-color: rgba(217,4,41,.28); color: #fff; }
+.gm-menu-link[aria-disabled="true"] { opacity: .78; cursor: default; }
+.gm-menu-link[aria-disabled="true"]:hover { background: transparent; color: #d7d7d7; }
+.gm-sidebar-actions { display: flex; flex-direction: column; gap: 10px; }
+.gm-sidebar-actions .btn-geek { width: 100%; }
+.gm-sidebar-actions .account-logout-form { margin: 0; }
+.gm-content { min-width: 0; }
+.gm-pagehead { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.gm-page-title { margin: 0; color: #fff; font-size: 1.7rem; line-height: 1.2; }
+.gm-page-sub { margin: 8px 0 0; color: var(--text-muted); font-size: .95rem; line-height: 1.65; }
+.gm-pagehead-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.stats-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+.stat-card { background: rgba(255,255,255,.02); border: 1px solid #2e2e2e; border-radius: 14px; }
+.stat-card .card-body { padding: 18px; }
+.stat-label { margin: 0; color: #bdbdbd; font-size: .82rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.stat-value { margin: 10px 0 6px; color: #fff; font-size: 2rem; line-height: 1; font-weight: 800; }
+.stat-note { margin: 0; color: var(--text-muted); font-size: .86rem; line-height: 1.6; }
+.gm-card .card-body { padding: 22px; }
+.gm-card-head { margin-bottom: 10px; }
+@media (min-width: 700px) { .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 980px) {
+  .gm-shell { grid-template-columns: 320px minmax(0, 1fr); gap: 24px; }
+  .gm-sidebar .card-body { position: sticky; top: 88px; }
+  .stats-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 699px) {
+  .gm-page-title { font-size: 1.45rem; }
+  .stat-card .card-body { padding: 16px; }
 }
