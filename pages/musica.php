@@ -1,15 +1,15 @@
 <?php
 /**
- * Detalhe da música com dados fictícios, seguindo o padrão do catálogo.
- * Quando houver integração com MySQL (ETAPA 2), estes dados virão do banco.
+ * Detalhe da música: banco tem prioridade; fallback demonstrativo só sem conteúdo público elegível.
  */
 
 $paginaAtual = 'musicas';
 $baseUrl = '../';
 
-// Fontes únicas das músicas e dos artistas.
-require __DIR__ . '/dados-musicas.php';
-require __DIR__ . '/dados-artistas.php';
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/catalogo-musicas.php';
+require_once __DIR__ . '/../includes/catalogo-artistas.php';
+require_once __DIR__ . '/../includes/demo-conteudo.php';
 
 function formatar_data_musica(string $data): string
 {
@@ -24,14 +24,38 @@ function formatar_data_musica(string $data): string
 $idBruto = $_GET['id'] ?? '';
 $id = is_string($idBruto) && ctype_digit($idBruto) ? (int) $idBruto : 0;
 $musica = null;
+$erroBancoMusica = false;
+$origemDemo = geek_music_demo_e_origem_demo();
 
-foreach ($musicas as $item) {
-    if ((int) $item['id'] === $id) {
-        $musica = $item;
-        break;
+if ($id > 0) {
+    if ($origemDemo) {
+        // Origem demonstrativa explícita (?origem=demo): nunca consulta/mescla com banco.
+        $demo = geek_music_demo_musica_por_id($id);
+        if ($demo !== null) {
+            $musica = geek_music_demo_normalizar_musica($demo);
+        }
+    } else {
+        try {
+            $pdo = geek_music_pdo();
+            $musica = geek_music_catalogo_buscar_por_id($pdo, $id);
+
+            // Fallback demonstrativo apenas quando NÃO há músicas públicas elegíveis no banco.
+            // Se houver música pública no banco e o ID não for público/real, mantém "não encontrada".
+            // (IDs antigos de demo sem ?origem=demo continuam funcionando quando não há conteúdo real.)
+            if ($musica === null && geek_music_catalogo_contar($pdo, []) === 0) {
+                $demo = geek_music_demo_musica_por_id($id);
+                if ($demo !== null) {
+                    $musica = geek_music_demo_normalizar_musica($demo);
+                    $origemDemo = true;
+                }
+            }
+        } catch (Throwable $e) {
+            // Falha de conexão/SQL: não revela detalhes e não usa fallback demonstrativo.
+            $erroBancoMusica = true;
+            $musica = null;
+        }
     }
 }
-
 $tituloPagina = $musica !== null
     ? ($musica['titulo'] ?? 'Música') . ' — Geek Music'
     : 'Música não encontrada — Geek Music';
@@ -39,7 +63,15 @@ $tituloPagina = $musica !== null
 include __DIR__ . '/../includes/header.php';
 ?>
     <main class="site-main" id="conteudo-principal">
-        <?php if ($musica === null): ?>
+        <?php if ($erroBancoMusica): ?>
+            <div class="container gm-mb-8">
+                <div class="gm-alert gm-alert-error" role="alert">
+                    <span class="gm-alert-icon" aria-hidden="true">!</span>
+                    <p class="gm-alert-text">Não foi possível carregar esta música agora. Tente novamente em instantes.</p>
+                </div>
+            </div>
+        <?php endif; ?>
+        <?php if ($musica === null && !$erroBancoMusica): ?>
             <section class="catalog-layout" aria-labelledby="titulo-nao-encontrada">
                 <div class="container">
                     <div class="empty-state">
@@ -55,30 +87,28 @@ include __DIR__ . '/../includes/header.php';
                     </div>
                 </div>
             </section>
-        <?php else: ?>
+        <?php elseif ($musica !== null): ?>
             <?php
-            $titulo = $musica['titulo'] ?? '';
-            $nomeArtista = $musica['artista'] ?? '';
-            $infoArtista = null;
-            foreach ($artistas as $candidato) {
-                if (($candidato['nome'] ?? '') === $nomeArtista) {
-                    $infoArtista = $candidato;
-                    break;
-                }
+            $titulo = $musica['titulo'];
+            $nomeArtista = $musica['artista'];
+            $idArtista = $musica['artista_id'];
+            $descricaoArtista = $musica['artista_bio'];
+            $fotoArtista = $musica['artista_foto'];
+            $capa = $musica['capa'];
+            $ouvir = $musica['ouvir'];
+            $lancamento = $musica['lancamento'];
+            $descricao = $musica['descricao'];
+            $extra = $musica['extra'];
+            if ($extra === '' && $musica['tipo_lancamento'] !== '') {
+                $extra = ucfirst($musica['tipo_lancamento']);
             }
-            $idArtista = isset($infoArtista['id']) ? (int) $infoArtista['id'] : 0;
-            $descricaoArtista = $infoArtista['descricao'] ?? '';
-            $fotoArtista = $infoArtista['foto'] ?? '';
-            $capa = $musica['capa'] ?? '';
-            $ouvir = $musica['ouvir'] ?? '';
-            $lancamento = $musica['lancamento'] ?? '';
-            $descricao = $musica['descricao'] ?? '';
-            $extra = $musica['extra'] ?? '';
-            $obra = $musica['obra'] ?? '';
-            $anime = $musica['anime'] ?? '';
-            $jogo = $musica['jogo'] ?? '';
-            $genero = $musica['genero'] ?? '';
-            $urlArtista = $idArtista > 0 ? 'artista.php?id=' . urlencode((string) $idArtista) : 'artistas.php';
+            $obra = implode(' · ', $musica['obras']);
+            $animes = $musica['animes'];
+            $jogos = $musica['jogos'];
+            $generos = $musica['generos'];
+            $urlArtista = $idArtista > 0
+                ? ($origemDemo ? geek_music_demo_url_artista($idArtista) : 'artista.php?id=' . urlencode((string) $idArtista))
+                : 'artistas.php';
             ?>
 
             <section class="page-hero" aria-labelledby="titulo-musica">
@@ -116,16 +146,16 @@ include __DIR__ . '/../includes/header.php';
                             <p class="music-detail-byline">por <?php echo htmlspecialchars($nomeArtista, ENT_QUOTES, 'UTF-8'); ?></p>
 
                             <div class="card-badges" aria-label="Classificação da música">
-                                <?php if ($genero !== ''): ?>
+                                <?php foreach ($generos as $genero): ?>
                                     <span class="badge badge-style"><?php echo htmlspecialchars($genero, ENT_QUOTES, 'UTF-8'); ?></span>
-                                <?php endif; ?>
-                                <?php if ($anime !== ''): ?>
-                                    <span class="badge badge-anime">Anime: <?php echo htmlspecialchars($anime, ENT_QUOTES, 'UTF-8'); ?></span>
-                                <?php endif; ?>
-                                <?php if ($jogo !== ''): ?>
-                                    <span class="badge badge-game">Jogo: <?php echo htmlspecialchars($jogo, ENT_QUOTES, 'UTF-8'); ?></span>
-                                <?php endif; ?>
-                                <?php if ($anime === '' && $jogo === ''): ?>
+                                <?php endforeach; ?>
+                                <?php foreach ($animes as $nomeAnime): ?>
+                                    <span class="badge badge-anime">Anime: <?php echo htmlspecialchars($nomeAnime, ENT_QUOTES, 'UTF-8'); ?></span>
+                                <?php endforeach; ?>
+                                <?php foreach ($jogos as $nomeJogo): ?>
+                                    <span class="badge badge-game">Jogo: <?php echo htmlspecialchars($nomeJogo, ENT_QUOTES, 'UTF-8'); ?></span>
+                                <?php endforeach; ?>
+                                <?php if ($animes === [] && $jogos === []): ?>
                                     <span class="badge badge-muted">Original geek</span>
                                 <?php endif; ?>
                             </div>
@@ -139,10 +169,10 @@ include __DIR__ . '/../includes/header.php';
                                     <dt>Categoria relacionada</dt>
                                     <dd><?php echo htmlspecialchars($obra !== '' ? $obra : 'Música geek original', ENT_QUOTES, 'UTF-8'); ?></dd>
                                 </div>
-                                <?php if ($genero !== ''): ?>
+                                <?php if ($generos !== []): ?>
                                     <div class="music-fact">
                                         <dt>Gênero musical</dt>
-                                        <dd><?php echo htmlspecialchars($genero, ENT_QUOTES, 'UTF-8'); ?></dd>
+                                        <dd><?php echo htmlspecialchars(implode(', ', $generos), ENT_QUOTES, 'UTF-8'); ?></dd>
                                     </div>
                                 <?php endif; ?>
                                 <?php if ($lancamento !== ''): ?>
@@ -186,7 +216,9 @@ include __DIR__ . '/../includes/header.php';
                         </div>
                         <a class="artist-link music-artist-link" href="<?php echo htmlspecialchars($urlArtista, ENT_QUOTES, 'UTF-8'); ?>" aria-label="Ver perfil de <?php echo htmlspecialchars($nomeArtista, ENT_QUOTES, 'UTF-8'); ?>">
                             <span class="artist-avatar-wrap music-artist-avatar" data-image-frame>
-                                <img class="artist-photo" src="<?php echo htmlspecialchars($fotoArtista, ENT_QUOTES, 'UTF-8'); ?>" alt="Foto do artista <?php echo htmlspecialchars($nomeArtista, ENT_QUOTES, 'UTF-8'); ?>" width="500" height="500" data-image-fallback>
+                                <?php if ($fotoArtista !== ''): ?>
+                                    <img class="artist-photo" src="<?php echo htmlspecialchars($fotoArtista, ENT_QUOTES, 'UTF-8'); ?>" alt="Foto do artista <?php echo htmlspecialchars($nomeArtista, ENT_QUOTES, 'UTF-8'); ?>" width="500" height="500" data-image-fallback>
+                                <?php endif; ?>
                                 <span class="image-fallback" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" width="28" height="28" fill="none"><circle cx="12" cy="9" r="3.5" stroke="currentColor" stroke-width="1.6"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                                 </span>

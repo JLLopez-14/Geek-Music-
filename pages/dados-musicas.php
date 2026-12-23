@@ -1,7 +1,7 @@
 <?php
 /**
- * Dados fictícios compartilhados entre o catálogo (pages/musicas.php) e o detalhe (pages/musica.php).
- * Na ETAPA 2, esta fonte será substituída por consultas ao banco de dados.
+ * Dados demonstrativos canônicos compartilhados como fallback do catálogo e do detalhe da música.
+ * As páginas usam o banco primeiro quando há conteúdo público elegível.
  */
 
 $musicas = [

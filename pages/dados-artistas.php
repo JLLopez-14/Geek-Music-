@@ -1,8 +1,8 @@
 <?php
 /**
- * Dados fictícios compartilhados entre o diretório (pages/artistas.php),
- * o perfil (pages/artista.php) e o detalhe da música (pages/musica.php).
- * Na ETAPA 2, esta fonte será substituída por consultas ao banco de dados.
+ * Dados demonstrativos canônicos compartilhados como fallback do diretório,
+ * do perfil do artista e dos relacionamentos nos detalhes de músicas.
+ * As páginas usam o banco primeiro quando há conteúdo público elegível.
  */
 
 $artistas = [

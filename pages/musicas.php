@@ -3,19 +3,10 @@ $paginaAtual = 'musicas';
 $tituloPagina = 'Catálogo de Músicas — Geek Music';
 $baseUrl = '../';
 
-// Fonte única das músicas (usada também por pages/musica.php).
-require __DIR__ . '/dados-musicas.php';
-
-function normalizar_texto(string $texto): string
-{
-    $texto = mb_strtolower(trim($texto), 'UTF-8');
-    $ascii = @iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $texto);
-    if ($ascii !== false && $ascii !== '') {
-        $texto = $ascii;
-    }
-    $texto = preg_replace('/\s+/', ' ', $texto);
-    return $texto ?? '';
-}
+require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/catalogo-musicas.php';
+require_once __DIR__ . '/../includes/catalogo-artistas.php';
+require_once __DIR__ . '/../includes/demo-conteudo.php';
 
 $q = isset($_GET['q']) ? trim((string) $_GET['q']) : '';
 $estilo = isset($_GET['estilo']) ? trim((string) $_GET['estilo']) : '';
@@ -33,56 +24,83 @@ if ($mostrar > 50) {
     $mostrar = 50;
 }
 
+$erroCatalogo = null;
 $estilos = [];
 $animes = [];
 $jogos = [];
-foreach ($musicas as $musica) {
-    if ($musica['genero'] !== '') {
-        $estilos[$musica['genero']] = $musica['genero'];
-    }
-    if ($musica['anime'] !== '') {
-        $animes[$musica['anime']] = $musica['anime'];
-    }
-    if ($musica['jogo'] !== '') {
-        $jogos[$musica['jogo']] = $musica['jogo'];
-    }
-}
-natcasesort($estilos);
-natcasesort($animes);
-natcasesort($jogos);
+$musicasVisiveis = [];
+$totalResultados = 0;
 
-if ($estilo !== '' && !isset($estilos[$estilo])) {
-    $estilo = '';
-}
-if ($anime !== '' && !isset($animes[$anime])) {
-    $anime = '';
-}
-if ($jogo !== '' && !isset($jogos[$jogo])) {
-    $jogo = '';
-}
+$usarDemoMusicas = false;
+try {
+    $pdo = geek_music_pdo();
 
-$musicasFiltradas = array_values(array_filter($musicas, static function (array $musica) use ($q, $estilo, $anime, $jogo): bool {
-    if ($q !== '') {
-        $needle = normalizar_texto($q);
-        $haystack = normalizar_texto($musica['titulo'] . ' ' . $musica['artista'] . ' ' . $musica['obra']);
-        if ($needle === '' || strpos($haystack, $needle) === false) {
-            return false;
+    // Decisão por seção: catálogo usa banco quando há músicas públicas elegíveis.
+    // Busca/filtros sem resultado NÃO ativam fallback (checagem sem filtros).
+    $temMusicasPublicas = geek_music_catalogo_contar($pdo, []) > 0;
+
+    if ($temMusicasPublicas) {
+        $opcoes = geek_music_catalogo_opcoes_filtros($pdo);
+        $estilos = $opcoes['estilos'];
+        $animes = $opcoes['animes'];
+        $jogos = $opcoes['jogos'];
+
+        if ($estilo !== '' && !isset($estilos[$estilo])) {
+            $estilo = '';
         }
-    }
-    if ($estilo !== '' && $musica['genero'] !== $estilo) {
-        return false;
-    }
-    if ($anime !== '' && $musica['anime'] !== $anime) {
-        return false;
-    }
-    if ($jogo !== '' && $musica['jogo'] !== $jogo) {
-        return false;
-    }
-    return true;
-}));
+        if ($anime !== '' && !isset($animes[$anime])) {
+            $anime = '';
+        }
+        if ($jogo !== '' && !isset($jogos[$jogo])) {
+            $jogo = '';
+        }
 
-$totalResultados = count($musicasFiltradas);
-$musicasVisiveis = array_slice($musicasFiltradas, 0, $mostrar);
+        $filtros = [
+            'q' => $q,
+            'estilo' => $estilo,
+            'anime' => $anime,
+            'jogo' => $jogo,
+        ];
+
+        $totalResultados = geek_music_catalogo_contar($pdo, $filtros);
+        $musicasVisiveis = geek_music_catalogo_listar($pdo, $filtros, $mostrar);
+    } else {
+        // Fallback demonstrativo: só quando não há músicas públicas elegíveis no banco.
+        $usarDemoMusicas = true;
+        $opcoes = geek_music_demo_opcoes_filtros_catalogo();
+        $estilos = $opcoes['estilos'];
+        $animes = $opcoes['animes'];
+        $jogos = $opcoes['jogos'];
+
+        if ($estilo !== '' && !isset($estilos[$estilo])) {
+            $estilo = '';
+        }
+        if ($anime !== '' && !isset($animes[$anime])) {
+            $anime = '';
+        }
+        if ($jogo !== '' && !isset($jogos[$jogo])) {
+            $jogo = '';
+        }
+
+        $filtros = [
+            'q' => $q,
+            'estilo' => $estilo,
+            'anime' => $anime,
+            'jogo' => $jogo,
+        ];
+
+        $totalResultados = geek_music_demo_musicas_contar($filtros);
+        $musicasVisiveis = geek_music_demo_musicas_listar($filtros, $mostrar);
+    }
+} catch (Throwable $e) {
+    // Falha de conexão/SQL: não usa fallback demonstrativo; mantém erro genérico.
+    $erroCatalogo = 'Não foi possível carregar o catálogo agora. Tente novamente em instantes.';
+    $estilo = '';
+    $anime = '';
+    $jogo = '';
+    $totalResultados = 0;
+    $musicasVisiveis = [];
+}
 $temMais = $totalResultados > count($musicasVisiveis);
 $proximoMostrar = $mostrar + 8;
 
@@ -114,6 +132,13 @@ include __DIR__ . '/../includes/header.php';
 
         <section class="catalog-layout" aria-label="Busca e filtros do catálogo">
             <div class="container">
+                <?php if ($erroCatalogo !== null): ?>
+                    <div class="alert alert-soft alert-error gm-alert" role="alert">
+                        <span class="gm-alert-icon" aria-hidden="true">!</span>
+                        <p class="gm-alert-text"><?php echo htmlspecialchars($erroCatalogo, ENT_QUOTES, 'UTF-8'); ?></p>
+                    </div>
+                <?php endif; ?>
+
                 <div class="filters-panel">
                     <form class="filters-form" action="musicas.php" method="get" role="search" aria-label="Filtrar músicas">
                         <div class="filter-group">
@@ -195,25 +220,27 @@ include __DIR__ . '/../includes/header.php';
                     <div class="catalog-grid catalog-grid-4" aria-label="Lista de músicas">
                         <?php foreach ($musicasVisiveis as $musica): ?>
                             <article class="card-media catalog-card">
-                                <a class="card-cover-wrap" href="musica.php?id=<?php echo urlencode((string) $musica['id']); ?>" aria-label="Ver detalhes de <?php echo htmlspecialchars($musica['titulo'], ENT_QUOTES, 'UTF-8'); ?>">
+                                <a class="card-cover-wrap" href="<?php echo htmlspecialchars($usarDemoMusicas ? geek_music_demo_url_musica((int) $musica['id']) : 'musica.php?id=' . urlencode((string) $musica['id']), ENT_QUOTES, 'UTF-8'); ?>" aria-label="Ver detalhes de <?php echo htmlspecialchars($musica['titulo'], ENT_QUOTES, 'UTF-8'); ?>">
                                     <img class="card-cover" src="<?php echo htmlspecialchars($musica['capa'], ENT_QUOTES, 'UTF-8'); ?>" alt="Capa da música <?php echo htmlspecialchars($musica['titulo'], ENT_QUOTES, 'UTF-8'); ?>" loading="lazy" width="700" height="700">
                                 </a>
                                 <div class="card-body">
                                     <h2 class="card-title">
-                                        <a href="musica.php?id=<?php echo urlencode((string) $musica['id']); ?>"><?php echo htmlspecialchars($musica['titulo'], ENT_QUOTES, 'UTF-8'); ?></a>
+                                        <a href="<?php echo htmlspecialchars($usarDemoMusicas ? geek_music_demo_url_musica((int) $musica['id']) : 'musica.php?id=' . urlencode((string) $musica['id']), ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($musica['titulo'], ENT_QUOTES, 'UTF-8'); ?></a>
                                     </h2>
                                     <p class="card-meta"><?php echo htmlspecialchars($musica['artista'], ENT_QUOTES, 'UTF-8'); ?></p>
-                                    <p class="card-meta-sub"><?php echo htmlspecialchars($musica['obra'] !== '' ? $musica['obra'] : 'Música geek original', ENT_QUOTES, 'UTF-8'); ?></p>
+                                    <p class="card-meta-sub"><?php echo htmlspecialchars($musica['obras'] !== [] ? implode(' · ', $musica['obras']) : 'Música geek original', ENT_QUOTES, 'UTF-8'); ?></p>
 
                                     <div class="card-badges" aria-label="Informações da música">
-                                        <span class="badge badge-style"><?php echo htmlspecialchars($musica['genero'], ENT_QUOTES, 'UTF-8'); ?></span>
-                                        <?php if ($musica['anime'] !== ''): ?>
-                                            <span class="badge badge-anime">Anime: <?php echo htmlspecialchars($musica['anime'], ENT_QUOTES, 'UTF-8'); ?></span>
-                                        <?php endif; ?>
-                                        <?php if ($musica['jogo'] !== ''): ?>
-                                            <span class="badge badge-game">Jogo: <?php echo htmlspecialchars($musica['jogo'], ENT_QUOTES, 'UTF-8'); ?></span>
-                                        <?php endif; ?>
-                                        <?php if ($musica['anime'] === '' && $musica['jogo'] === ''): ?>
+                                        <?php foreach ($musica['generos'] as $genero): ?>
+                                            <span class="badge badge-style"><?php echo htmlspecialchars($genero, ENT_QUOTES, 'UTF-8'); ?></span>
+                                        <?php endforeach; ?>
+                                        <?php foreach ($musica['animes'] as $nomeAnime): ?>
+                                            <span class="badge badge-anime">Anime: <?php echo htmlspecialchars($nomeAnime, ENT_QUOTES, 'UTF-8'); ?></span>
+                                        <?php endforeach; ?>
+                                        <?php foreach ($musica['jogos'] as $nomeJogo): ?>
+                                            <span class="badge badge-game">Jogo: <?php echo htmlspecialchars($nomeJogo, ENT_QUOTES, 'UTF-8'); ?></span>
+                                        <?php endforeach; ?>
+                                        <?php if ($musica['animes'] === [] && $musica['jogos'] === []): ?>
                                             <span class="badge badge-muted">Original geek</span>
                                         <?php endif; ?>
                                     </div>
@@ -224,7 +251,7 @@ include __DIR__ . '/../includes/header.php';
                                             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                             <span class="sr-only">(abre em nova aba)</span>
                                         </a>
-                                        <a class="section-link" href="musica.php?id=<?php echo urlencode((string) $musica['id']); ?>" style="padding:4px 0; font-size:0.84rem;">Detalhes</a>
+                                        <a class="section-link" href="<?php echo htmlspecialchars($usarDemoMusicas ? geek_music_demo_url_musica((int) $musica['id']) : 'musica.php?id=' . urlencode((string) $musica['id']), ENT_QUOTES, 'UTF-8'); ?>" style="padding:4px 0; font-size:0.84rem;">Detalhes</a>
                                     </div>
                                 </div>
                             </article>
