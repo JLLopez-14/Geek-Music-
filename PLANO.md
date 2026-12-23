@@ -2,7 +2,7 @@
 
 Plano simples para um iniciante, com tarefas pequenas e verificáveis.
 
-**Status (22/12/2026):** documentação sincronizada com o estado real do código. A base pública, a infraestrutura de banco, a autenticação real, o dashboard Minha Conta e o painel admin somente leitura já estão implementados. As pendências atuais são ações desabilitadas, integração completa do catálogo público ao banco, fluxo administrativo de gestão e recursos futuros de produto.
+**Status (23/12/2026):** a base pública consulta o banco em modo somente leitura para músicas, artistas e lançamentos, com fallback demonstrativo independente por seção. Eventos continuam demonstrativos porque o schema não possui tabela de eventos. Autenticação real, Minha Conta e painel admin somente leitura também estão implementados. Permanecem pendentes ações desabilitadas, fluxo administrativo de gestão e recursos futuros de produto.
 
 ## 1) Estrutura de arquivos (estado atual)
 
@@ -13,13 +13,13 @@ geek-music/
 ├── index.php                       # Home (implementada)
 ├── pages/
 │   ├── musicas.php                 # Catálogo: busca, filtros, estado vazio e carregar mais
-│   ├── musica.php                  # Detalhe da música por id (implementado; dados fictícios)
+│   ├── musica.php                  # Detalhe real ou demonstrativo, preservando a origem
 │   ├── artistas.php                # Diretório de artistas
-│   ├── artista.php                 # Perfil do artista por id (implementado; dados fictícios)
+│   ├── artista.php                 # Perfil real ou demonstrativo, com músicas relacionadas
 │   ├── lancamentos.php             # Lançamentos e novos artistas (abas)
 │   ├── eventos.php                 # Shows e eventos
-│   ├── dados-musicas.php           # Fonte compartilhada de músicas fictícias
-│   ├── dados-artistas.php          # Fonte compartilhada de artistas fictícios
+│   ├── dados-musicas.php           # Fonte canônica de fallback das músicas demonstrativas
+│   ├── dados-artistas.php          # Fonte canônica de fallback dos artistas demonstrativos
 │   ├── login.php                   # Login real (PDO + password_verify)
 │   ├── cadastro.php                # Cadastro real (comum/artista)
 │   ├── logout.php                  # Logout por POST com CSRF
@@ -28,7 +28,10 @@ geek-music/
 │   ├── header.php                  # Cabeçalho, menu e ação Entrar/Minha conta
 │   ├── footer.php                  # Rodapé
 │   ├── auth.php                    # Sessão, autenticação e CSRF
-│   └── db.php                      # Conexão PDO (credenciais fora do Git)
+│   ├── db.php                      # Conexão PDO (credenciais fora do Git)
+│   ├── catalogo-musicas.php        # Consultas públicas de músicas e lançamentos
+│   ├── catalogo-artistas.php       # Consultas públicas de artistas
+│   └── demo-conteudo.php           # Adaptadores e fallback dos dados demonstrativos
 ├── config/
 │   ├── database.example.php        # Modelo versionável, sem senha real
 │   └── database.local.php          # Configuração local, ignorada pelo Git
@@ -50,7 +53,9 @@ geek-music/
 
 - Não há `sql/seed.sql` neste momento.
 - `config/database.local.php` existe localmente, mas é ignorado pelo Git.
-- `pages/lancamentos.php` usa `pages/dados-musicas.php` como fonte compartilhada para manter os IDs coerentes com catálogo e detalhe.
+- `pages/dados-musicas.php` e `pages/dados-artistas.php` são fontes canônicas do fallback demonstrativo; links de conteúdo demo usam `origem=demo` e resolvem IDs por esses arquivos.
+- As consultas públicas estão em modo somente leitura. Busca sem resultados não ativa fallback; falha de conexão/SQL também não é tratada como banco vazio.
+- `pages/eventos.php` e o bloco de eventos da Home continuam demonstrativos, pois não há tabela de eventos no schema.
 - O tema visual usa FlyonUI por CDN e CSS próprio; não há framework front-end instalado.
 
 ## 2) Etapas concluídas
@@ -64,6 +69,7 @@ geek-music/
 - [x] Perfil do artista (`pages/artista.php`) com tratamento de id inválido e músicas relacionadas.
 - [x] Lançamentos e novos artistas (`pages/lancamentos.php`) com abas, filtros e estados vazios.
 - [x] Eventos (`pages/eventos.php`) com busca, cidade, tipo, ordenação e links placeholder.
+- [x] Integração pública somente leitura de músicas, artistas e lançamentos, com fallback demonstrativo independente por tipo/seção e preservação dos relacionamentos/IDs canônicos.
 - [x] Componentes globais (`includes/header.php`, `includes/footer.php`).
 - [x] Estilo base/responsivo e JavaScript simples (`assets/css/style.css`, `assets/js/main.js`).
 
@@ -98,11 +104,11 @@ geek-music/
 
 | Item | Estado | Observação |
 |---|---|---|
-| Home, catálogo, detalhe, artistas, perfil, lançamentos e eventos | **Implementado** | Conteúdo público ainda em arrays PHP |
+| Home, catálogo, detalhe, artistas, perfil, lançamentos e novos artistas | **Implementado** | Banco somente leitura quando há conteúdo público elegível; fallback demo independente por seção |
+| Eventos | **Implementado** | Conteúdo demonstrativo; sem tabela de eventos no schema |
 | Cadastro comum/artista, login, hash, sessão, CSRF, logout, bloqueio de contas | **Implementado** | Base real com PDO |
 | Minha Conta e separação comum/artista | **Implementado** | Dashboard de consulta com dados reais |
 | Perfil/gêneros/links/solicitação/músicas próprias do artista | **Implementado** | Exibição em Minha Conta |
-| Integração do catálogo público ao banco | **Parcial** | Infraestrutura pronta; páginas públicas ainda usam dados fictícios |
 | Edição de perfil, adicionar/editar/excluir música, enviar solicitação | **Parcial** | Botões desabilitados na interface |
 | Aprovação de artista com fluxo administrativo de gestão | **Futuro** | Status consultável; painel admin atual é só visão geral/leitura |
 | Favoritos e configurações de conta | **Futuro** | Cards “Em breve” em Minha Conta |
@@ -113,7 +119,7 @@ geek-music/
 
 ## 4) Backlog real (próximos trabalhos possíveis)
 
-- [ ] Integrar o catálogo público, artistas, lançamentos e eventos ao banco, mantendo os filtros e links atuais.
+- [ ] Avaliar futura integração de eventos ao banco, após definição de tabela e regras próprias.
 - [ ] Habilitar o envio da solicitação de aprovação de artista e registrar a declaração sobre uso de IA.
 - [ ] Criar fluxo administrativo de avaliação de artistas, com motivo de rejeição e observações internas (ações reais no painel).
 - [ ] Habilitar cadastro de músicas pelo artista aprovado, com gêneros, obra, capa, links e declaração de IA.

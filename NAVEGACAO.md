@@ -5,10 +5,10 @@ Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 
 **Escopo deste documento:** rotas públicas, rotas de conta, campos, botões, mensagens e estados de interface. Favoritos, ranking automático, player integrado, fluxo administrativo de gestão, envio de solicitação de aprovação e publicação de músicas pelo artista **não** estão implementados. Existe apenas um **painel admin de visão geral (somente leitura)** protegido por perfil.
 
-**Status (21/12/2026):**
+**Status (23/12/2026):**
 
 - **Implementadas:** Home, catálogo, detalhe da música, diretório de artistas, perfil do artista, lançamentos/novos artistas, eventos, cadastro, login, logout, Minha Conta e painel administrativo (visão geral somente leitura).
-- **Dados públicos:** arrays fictícios em PHP; catálogo público ainda sem integração completa ao banco.
+- **Dados públicos:** páginas de músicas, artistas e lançamentos consultam o banco em modo somente leitura e usam fallback demonstrativo independente por seção; eventos continuam demonstrativos porque não há tabela no schema.
 - **Dados de conta:** MySQL/PDO em cadastro, login, autenticação e Minha Conta.
 - **Parcial:** ações de edição de perfil, publicação, edição/exclusão de músicas e envio de solicitação estão desabilitadas; o painel admin existe, mas **sem ações administrativas** (aprovação/moderação/publicação/edição).
 
@@ -136,8 +136,9 @@ Logout é feito por formulário POST com token CSRF próprio.
 
 ### Observações
 
-- Conteúdo fictício em arrays locais; não há GET, filtros, paginação, carregamento assíncrono nem estado global de erro.
-- Alguns links fixos da Home usam IDs que divergem das fontes compartilhadas (`dados-musicas.php` / `dados-artistas.php`); validar o destino ao navegar pelos cards.
+- Recomendações/populares consultam músicas públicas; artistas em destaque consultam artistas públicos; carrossel e lançamentos recentes consultam músicas públicas com data. Cada bloco usa sua seleção demonstrativa original quando não há registros elegíveis daquele tipo.
+- Eventos continuam demonstrativos. Falha de banco mostra aviso genérico e não converte erro em fallback nas seções integradas.
+- Links demonstrativos da Home resolvem o ID canônico pelo título/nome nas fontes compartilhadas e usam `origem=demo`.
 
 ---
 
@@ -158,8 +159,8 @@ Logout é feito por formulário POST com token CSRF próprio.
 - Busca normaliza acentos e maiúsculas.
 - Chips de filtros ativos e contagem com `aria-live="polite"`.
 - “Carregar mais músicas” incrementa `mostrar` mantendo os filtros. **Não há paginação numerada.**
-- Fonte: `pages/dados-musicas.php` (14 músicas fictícias).
-- Links de capa/título/detalhes apontam para `musica.php?id=...`; “Ouvir” usa link externo.
+- Fonte: banco quando existem músicas públicas elegíveis; caso contrário, `pages/dados-musicas.php` (14 músicas demonstrativas).
+- Busca sem resultados permanece na fonte escolhida. Links demo usam `origem=demo`; links reais mantêm a rota sem esse parâmetro. “Ouvir” usa link externo.
 
 ### Estado vazio
 
@@ -173,10 +174,11 @@ Logout é feito por formulário POST com token CSRF próprio.
 ### Comportamento real
 
 - `id` é validado com `ctype_digit`; valores inválidos viram `0`.
-- Dados vêm de `dados-musicas.php` e `dados-artistas.php`.
+- Dados reais vêm do banco e respeitam visibilidade de publicação/aprovação/conta ativa. `origem=demo` seleciona os dados demonstrativos canônicos mesmo se houver colisão de ID.
 - Exibe capa, título, artista (com link para o perfil), gêneros, obra, descrição, data e um link externo “Ouvir música”.
 - Quando não há link de ouvir, o botão não aparece; não há mensagem específica para esse caso.
 - ID ausente/inválido/inexistente mostra “Música não encontrada” com **Voltar ao catálogo** e **Ir para o início**. Não há redirect nem status HTTP 404.
+- Falha de conexão/SQL mostra aviso genérico sem fallback demonstrativo.
 
 ---
 
@@ -193,8 +195,8 @@ Logout é feito por formulário POST com token CSRF próprio.
 
 - Filtros combinados, chips de filtros ativos, contagem e carregamento progressivo.
 - Cards com foto, nome, estilo, descrição curta, badge **Independente** quando aplicável e botão **Ver perfil**.
-- Fonte: `pages/dados-artistas.php` (10 artistas fictícios).
-- Links de perfil apontam para `artista.php?id=...`.
+- Fonte: artistas aprovados e com conta ativa no banco; sem artistas públicos, usa `pages/dados-artistas.php` (10 artistas demonstrativos).
+- Busca vazia não troca a fonte. Links demo levam `origem=demo`; links reais preservam a rota real.
 
 ### Estado vazio
 
@@ -207,9 +209,9 @@ Logout é feito por formulário POST com token CSRF próprio.
 ### Comportamento real
 
 - `id` validado com `ctype_digit`; inválido vira `0`.
-- Dados de `dados-artistas.php`; músicas relacionadas de `dados-musicas.php`.
+- Perfil real consulta artista e músicas públicas relacionadas no banco. Perfil demo é selecionado por `origem=demo` e relaciona músicas com os IDs canônicos de `dados-artistas.php` e `dados-musicas.php`.
 - Exibe nome, foto, descrição, gêneros/estilos, links oficiais externos e contagem dinâmica de músicas.
-- Links das músicas apontam para `musica.php?id=...`.
+- Links das músicas demonstrativas preservam `origem=demo`; links reais não recebem o parâmetro.
 - Não há seção “Outros artistas”.
 - Artista inexistente: “Artista não encontrado”. Artista sem músicas: estado específico com link ao catálogo. Sem redirect e sem status HTTP 404.
 
@@ -229,9 +231,9 @@ Logout é feito por formulário POST com token CSRF próprio.
 ### Comportamento real
 
 - Abas com `role="tablist"`/`tab` e estado refletido na URL.
-- Lançamentos vêm de `pages/dados-musicas.php`, com os mesmos IDs do catálogo; ordenação por data decrescente.
-- Novos artistas usam lista local própria, com independentes primeiro.
-- Links para `musica.php?id=...` e `artista.php?id=...`.
+- Lançamentos usam músicas públicas com `data_lancamento`; sem lançamentos públicos, usam `pages/dados-musicas.php`.
+- Novos artistas usam artistas públicos aprovados/ativos; sem artistas públicos, usam `pages/dados-artistas.php`, com independentes primeiro.
+- Links demonstrativos carregam `origem=demo`; os reais mantêm as rotas reais. A busca sem resultado não ativa fallback.
 - “Carregar mais” por aba e estados vazios específicos.
 
 ---
@@ -282,4 +284,4 @@ Logout é feito por formulário POST com token CSRF próprio.
 - Recuperação de senha e verificação de e-mail.
 - Cadastro público/permissões administrativas avançadas (o admin padrão é técnico/local via script).
 - Compra de ingressos.
-- Integração completa do catálogo público ao banco.
+- Integração futura de eventos ao banco, após definição de tabela e regras próprias.

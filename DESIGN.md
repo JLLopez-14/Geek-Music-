@@ -5,7 +5,7 @@ Base: `index.php`, `includes/header.php`, `includes/footer.php`, `pages/musicas.
 
 **Escopo:** identidade visual, componentes e padrões de interação das telas existentes. Funcionalidades futuras são descritas apenas como regra/intenção, nunca como implementado. **Legenda:** Implementado (existe e funciona), Parcial (consulta/exibição existem, ações pendentes), Futuro (regra documentada, sem implementação).
 
-**Última atualização:** 21/12/2026 - documentação sincronizada com o estado real após as correções prioritárias.
+**Última atualização:** 23/12/2026 - documentação sincronizada com a integração pública somente leitura e o fallback demonstrativo por seção.
 
 ---
 
@@ -13,7 +13,7 @@ Base: `index.php`, `includes/header.php`, `includes/footer.php`, `pages/musicas.
 
 1. **Música em primeiro lugar** - capa/título/artista/evento são o foco; CTAs apoiam descoberta e acesso a links externos (oficiais ou placeholders identificados).
 2. **Identidade preto/vermelho/branco** - preto/cinza escuro como base, vermelho como ação/destaque, branco para leitura/contraste.
-3. **Curadoria visível** - destaques e seções apresentados como seleção editorial; catálogo público ainda usa dados fictícios em PHP.
+3. **Curadoria visível** - blocos da Home usam dados públicos do banco por tipo quando disponíveis e preservam a curadoria demonstrativa como fallback independente por seção.
 4. **Clareza antes de efeito** - animações discretas; transições curtas; sem autoplay.
 5. **Mobile-first / responsivo** - layout funciona de 360px até desktop largo.
 6. **Consistência** - páginas reutilizam header/footer e os mesmos tokens/componentes.
@@ -133,7 +133,8 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - Carrossel de destaques (`data-carousel`) com prev/next, indicadores, swipe/scroll e status acessível; sem autoplay.
 - Seções em ordem fixa: Recomendações (rail de cards), Artistas em destaque (rail circular), Músicas populares (lista numerada), Lançamentos recentes (grid), Shows e eventos (grid).
 - CTAs para páginas internas e links externos com aviso de nova aba.
-- Conteúdo fictício em arrays locais; sem filtros, carregamento assíncrono ou estado global de erro.
+- Recomendações/populares usam músicas públicas do banco; artistas em destaque usam artistas públicos; carrossel e lançamentos recentes usam músicas públicas com data. Cada bloco usa seus dados demonstrativos canônicos quando não há conteúdo elegível daquele tipo.
+- Eventos continuam demonstrativos porque não há tabela correspondente no schema. Falhas de conexão exibem aviso genérico e não ativam o fallback das seções integradas.
 
 ### 5.2 Catálogo de Músicas (`pages/musicas.php`) — Implementada
 
@@ -141,7 +142,7 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - Busca normaliza acentos/maiúsculas; filtros são combinados e preservados na URL.
 - Grid de cards com capa, título, artista, badges de gênero/obra, “Ouvir” (externo) e “Detalhes”.
 - “Carregar mais músicas” quando há mais resultados; estado vazio com limpar filtros/voltar.
-- Fonte: `pages/dados-musicas.php` (14 músicas fictícias).
+- Fonte: consultas somente leitura ao banco quando há músicas públicas elegíveis; caso contrário, fallback de `pages/dados-musicas.php` (14 músicas demonstrativas). Busca vazia não troca a fonte.
 
 ### 5.3 Detalhe da Música (`pages/musica.php?id=...`) — Implementada
 
@@ -150,13 +151,14 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - Ação “Ouvir música” é um único link externo; quando não há link de ouvir, o botão não aparece.
 - Cartão `.music-artist-card` com avatar, nome e bio, levando ao perfil do artista.
 - ID ausente/inválido/inexistente mostra estado amigável na própria página, sem redirect e sem status HTTP 404.
+- `origem=demo` validado no servidor seleciona os dados demonstrativos mesmo em caso de colisão de ID; links reais não recebem esse parâmetro.
 
 ### 5.4 Diretório de Artistas (`pages/artistas.php`) — Implementada
 
 - Filtros GET: `q` (nome/estilo/descrição), `estilo`, `mostrar`.
 - Bloco textual de apoio ao destaque de artistas independentes.
 - Grid de artistas com badge “Independente” quando aplicável e CTA “Ver perfil”.
-- “Carregar mais artistas” e estado vazio. Fonte: `pages/dados-artistas.php` (10 artistas fictícios).
+- “Carregar mais artistas” e estado vazio. Usa artistas aprovados e contas ativas do banco; sem artistas públicos, usa `pages/dados-artistas.php` (10 artistas demonstrativos).
 
 ### 5.5 Perfil do Artista (`pages/artista.php?id=...`) — Implementada
 
@@ -164,14 +166,15 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - Nome, estilo, badge “Artista independente”, biografia, gêneros, obras e links oficiais externos.
 - Seção `.artist-profile-music` com as músicas vinculadas por nome e contagem dinâmica.
 - Estado para artista sem músicas; ID inválido/inexistente mostra “Artista não encontrado” na própria página.
+- Perfis e músicas relacionadas respeitam a origem real/demonstrativa; IDs demo vêm das fontes canônicas e os links demo usam `origem=demo`.
 - Não há seção “Outros artistas”.
 
 ### 5.6 Lançamentos e Novos Artistas (`pages/lancamentos.php`) — Implementada
 
 - Abas por GET `tipo=lancamentos|novos`, com papéis `tablist`/`tab` e estado refletido na URL.
 - Filtros GET: `q`, `genero`, `obra`, `mostrar`.
-- Aba Lançamentos: cards com capa, tipo, data BR, obra, gênero, ouvir e detalhes; IDs coerentes com o catálogo por `pages/dados-musicas.php`.
-- Aba Novos artistas: cards de artistas com independentes primeiro.
+- Aba Lançamentos: banco quando há músicas públicas com data; caso contrário, fallback de `pages/dados-musicas.php`. Cards preservam IDs canônicos.
+- Aba Novos artistas: banco quando há artistas aprovados e contas ativas; caso contrário, fallback de `pages/dados-artistas.php`, com independentes primeiro.
 - “Carregar mais” por aba e estados vazios específicos.
 
 ### 5.7 Eventos (`pages/eventos.php`) — Implementada
@@ -256,7 +259,7 @@ Não desenhar como implementado:
 - Publicação, edição e exclusão de músicas pelo artista.
 - Recuperação de senha, verificação de e-mail e cadastro público/permissões administrativas avançadas (admin padrão é criado por script local).
 - Compra de ingressos; links de eventos são placeholders.
-- Integração completa do catálogo público ao banco (catálogo atual usa arrays fictícios).
+- Integração de eventos ao banco (não há tabela de eventos no schema; eventos permanecem demonstrativos).
 - Bloco reutilizável de 404/500 e status HTTP 404 para IDs inválidos (hoje há estados inline com status 200).
 
 Os wireframes A1–A7 em `wireframes.html` seguem a mesma distinção: A1/A2 implementados, A3/A4 parciais e A5/A6/A7 futuros.

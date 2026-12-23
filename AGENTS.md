@@ -8,7 +8,7 @@ O produto está descrito em PRODUCT.md. O plano de execução está em PLANO.md.
 ### Permitidas (estado atual)
 
 - **PHP** (lado do servidor, sem framework).
-- **MySQL / MariaDB** (banco de dados) — já integrado em cadastro, login, autenticação e Minha Conta.
+- **MySQL / MariaDB** (banco de dados) — integrado em cadastro, login, autenticação, Minha Conta e consultas públicas de conteúdo (somente leitura).
 - **PDO** com prepared statements para acesso ao banco.
 - **HTML5** (estrutura).
 - **CSS3** (estilos próprios, responsivos).
@@ -38,14 +38,15 @@ O produto está descrito em PRODUCT.md. O plano de execução está em PLANO.md.
 
 ### Estado atual (importante)
 
-- **Implementadas com dados fictícios em PHP:** `index.php`, `pages/musicas.php`, `pages/musica.php`, `pages/artistas.php`, `pages/artista.php`, `pages/lancamentos.php`, `pages/eventos.php`.
-- `pages/lancamentos.php` usa `pages/dados-musicas.php` para manter IDs coerentes com catálogo e detalhe.
+- **Páginas públicas integradas ao banco (somente leitura):** Home, catálogo/detalhe de músicas, diretório/perfil de artistas e lançamentos/novos artistas. Cada seção escolhe banco ou fallback demonstrativo independentemente, somente por ausência de conteúdo público elegível.
+- `pages/dados-musicas.php` e `pages/dados-artistas.php` são as fontes canônicas do fallback; links demonstrativos usam `origem=demo` para preservar a origem e os relacionamentos/IDs.
+- `pages/eventos.php` e eventos da Home continuam demonstrativos; não existe tabela de eventos no schema.
 - **Implementadas com banco de dados:** `pages/cadastro.php`, `pages/login.php`, `pages/logout.php`, `pages/minha-conta.php`, `pages/admin/index.php` (painel admin somente leitura, protegido por perfil).
 - `pages/minha-conta.php` é um dashboard de consulta com dados reais: separa usuário comum/artista e exibe perfil, gêneros, links, solicitação de aprovação e músicas próprias do artista.
 - Ações de **edição de perfil, publicação de músicas, edição/exclusão de músicas e envio de solicitação** estão desabilitadas na interface.
 - Painel admin (`pages/admin/index.php`) existe como visão geral **somente leitura** (contagens reais de usuários/artistas/músicas; eventos indisponíveis por falta de tabela). **Não há ações administrativas** (aprovação, moderação, publicação, edição/exclusão) implementadas.
 - Favoritos e configurações aparecem como “Em breve”; não há player interno, nem contagem de reproduções/ranking automático.
-- Catálogo público **ainda não tem integração completa ao banco**; a infraestrutura PDO/schema já existe.
+- A integração pública é somente leitura: músicas exigem publicação, artista aprovado e conta ativa; artistas exigem aprovação e conta ativa. Falha de conexão/SQL não deve acionar fallback.
 - Não há `sql/seed.sql` neste momento.
 - O tema visual é preto/vermelho/branco, com CSS próprio responsivo e FlyonUI por CDN.
 
@@ -124,6 +125,7 @@ Como não há suíte automatizada nesta fase, usar este checklist manual.
 ### 4.3 Testes por funcionalidade
 
 - **Catálogo (`pages/musicas.php`):** busca, filtros combinados, limpar filtros, estado vazio e “Carregar mais” mantendo parâmetros.
+- **Fallback público:** banco vazio por tipo mostra somente o fallback correspondente; busca sem resultados e falha de banco não trocam para dados demonstrativos.
 - **Detalhe da música (`pages/musica.php`):** id válido abre a música; id ausente/inválido mostra estado amigável.
 - **Artistas (`pages/artistas.php`):** lista abre; busca/filtro por estilo; badge de independente; links para `artista.php?id=...`.
 - **Perfil do artista (`pages/artista.php`):** id válido mostra dados e músicas; id inválido mostra estado amigável.

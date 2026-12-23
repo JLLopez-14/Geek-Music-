@@ -6,20 +6,21 @@
 
 A plataforma é apresentada como um site PHP e pode evoluir conforme o projeto crescer.
 
-### Estado atual resumido (21/12/2026)
+### Estado atual resumido (23/12/2026)
 
 Legenda usada neste documento: **Implementado** (existe e funciona no estado atual), **Parcial** (existe apenas para consulta ou em parte, com ações pendentes) e **Futuro** (regra/ideia documentada, ainda sem implementação).
 
 | Área | Estado atual |
 |---|---|
-| Home, catálogo, detalhe da música, diretório de artistas, perfil do artista, lançamentos/novos artistas e eventos | **Implementado** com dados fictícios em arrays PHP; catálogo público ainda sem integração completa ao banco |
+| Home, catálogo, detalhe da música, diretório de artistas, perfil do artista e lançamentos/novos artistas | **Implementado** com leitura do banco e fallback demonstrativo independente por seção |
+| Eventos | **Implementado** com conteúdo demonstrativo; não há tabela de eventos no schema |
 | Cadastro real de usuário comum e artista, login com PDO, hash de senha, sessões reais, CSRF, logout via POST, validação de conta ativa e bloqueio de contas bloqueadas/excluídas | **Implementado** |
 | Minha Conta com dados reais do banco, separação usuário comum/artista e exibição de perfil, gêneros, links, solicitação e músicas próprias para artistas | **Implementado** como dashboard de consulta |
 | Painel admin em `/pages/admin/index.php` protegido por `tipo_conta = admin`, com contagens reais (usuários/artistas/músicas) e eventos indisponíveis por falta de tabela | **Implementado** como visão geral somente leitura (sem ações administrativas) |
 | Edição de perfil, publicação de músicas, edição/exclusão de músicas e envio de solicitação de aprovação | **Parcial**: ações desabilitadas na interface |
 | Aprovação de artistas com fluxo administrativo de gestão, favoritos, ranking automático, player interno e ações administrativas (CRUD/moderação/publicação) | **Futuro** |
 
-> O banco MySQL já existe (`sql/schema.sql`) e é usado por cadastro, login, autenticação e Minha Conta. As páginas públicas de conteúdo continuam usando dados fictícios.
+> O banco MySQL (`sql/schema.sql`) também é consultado em modo somente leitura pelas páginas públicas de músicas, artistas e lançamentos. Quando uma seção não tem conteúdo público elegível, ela usa seus dados demonstrativos originais. Eventos continuam demonstrativos por falta de tabela no schema.
 
 ## 2. Problema que o produto resolve
 
@@ -42,11 +43,11 @@ Seu diferencial é manter o foco nesse segmento, em vez de funcionar como uma pl
 
 ## 5. Escopo e funcionalidades
 
-### 5.1 Catálogo de músicas — **Implementado (parcial quanto ao banco)**
+### 5.1 Catálogo de músicas — **Implementado**
 
-O sistema apresenta músicas com título, artista, gênero e obra ou tema relacionado, quando aplicável. A listagem, a busca, os filtros e o carregamento progressivo funcionam com dados fictícios em PHP.
+O sistema apresenta músicas com título, artista, gênero e obra ou tema relacionado, quando aplicável. Catálogo, busca, filtros e carregamento progressivo usam músicas públicas elegíveis do banco; se não houver músicas públicas, a seção usa os dados demonstrativos originais. Busca sem resultados permanece na fonte escolhida.
 
-**Parcial:** as páginas públicas ainda não consultam o banco para montar o catálogo.
+Os links demonstrativos identificam sua origem com `origem=demo` e reutilizam os IDs canônicos de `pages/dados-musicas.php` e `pages/dados-artistas.php`. As consultas públicas são somente leitura.
 
 ### 5.2 Pesquisa e filtros — **Implementado**
 
@@ -59,9 +60,9 @@ O usuário pode localizar conteúdos por meio de pesquisa e filtros, como:
 
 Os parâmetros são enviados por GET, combinados e preservados na URL nas páginas que implementam filtros.
 
-### 5.3 Perfis de artistas — **Implementado com dados fictícios; parcial no painel**
+### 5.3 Perfis de artistas — **Implementado; parcial no painel**
 
-Cada artista tem uma página pública de perfil com informações básicas e suas músicas cadastradas, facilitando o conhecimento e a divulgação de artistas, especialmente os independentes.
+O diretório usa artistas aprovados e com conta ativa no banco, ou os dados demonstrativos originais quando ainda não há artistas públicos. O perfil respeita a origem do link e lista músicas públicas reais ou músicas demonstrativas relacionadas ao artista demonstrativo.
 
 Na conta do artista, o dashboard **Minha Conta** exibe dados reais do banco: perfil, biografia, gêneros, links externos, solicitação de aprovação e músicas próprias. A edição desse perfil ainda está desabilitada.
 
@@ -81,9 +82,9 @@ Usuários com conta poderão salvar músicas e artistas em uma lista de favorito
 
 ### 5.7 Destaques e ranking — **Destaques implementados; ranking futuro**
 
-A página inicial apresenta músicas e artistas em destaque. A seleção dos destaques do carrossel permanece sob responsabilidade da administração, inclusive com o cadastro de artistas já disponível. Essa seleção ainda não tem ferramenta administrativa implementada; hoje os destaques são conteúdo fictício definido no código.
+A página inicial apresenta músicas e artistas em destaque. A seleção editorial demonstrativa do carrossel permanece definida no código quando não há lançamentos públicos elegíveis; com conteúdo público, os blocos correspondentes usam registros do banco. A seleção administrativa de destaques ainda não tem ferramenta implementada.
 
-Um ranking automático de músicas mais ouvidas depende de contagem de reproduções e será desenvolvido em etapa futura.
+Os blocos da Home escolhem sua fonte independentemente: músicas, artistas e lançamentos públicos usam o banco quando disponíveis; sem conteúdo elegível para aquele bloco, é usado o conteúdo demonstrativo original. Eventos permanecem demonstrativos. Um ranking automático de músicas mais ouvidas depende de contagem de reproduções e será desenvolvido em etapa futura.
 
 ### 5.8 Reprodução e acesso às músicas — **Links externos implementados; player futuro**
 
@@ -221,7 +222,7 @@ O MVP demonstra a proposta central do produto sem tentar implementar todos os re
 - Diretório de artistas e perfil individual do artista;
 - Área de lançamentos e novos artistas;
 - Divulgação de shows e eventos;
-- Destaques selecionados manualmente (conteúdo fictício);
+- Destaques e seções da Home com fonte independente por bloco (banco ou conteúdo demonstrativo original);
 - Links para ouvir músicas em plataformas externas;
 - Cadastro real de usuário comum e artista;
 - Login real, sessões, CSRF e logout protegido;
@@ -231,7 +232,7 @@ O MVP demonstra a proposta central do produto sem tentar implementar todos os re
 
 - Exibição de perfil artístico, gêneros, links, solicitação e músicas próprias em Minha Conta;
 - Fluxo de aprovação de artista: status consultável, mas sem envio de solicitação nem análise administrativa;
-- Integração do catálogo público com o banco: infraestrutura pronta, mas conteúdo público ainda fictício.
+- Consultas públicas do catálogo, artistas e lançamentos ao banco, em modo somente leitura, com fallback demonstrativo independente por seção; eventos continuam demonstrativos por falta de tabela.
 
 ### Planejado para etapas futuras
 
@@ -263,7 +264,7 @@ A primeira versão pode ser considerada funcional quando:
 
 ## 9. Conteúdo e administração
 
-Para manter a qualidade e a organização do catálogo, a primeira versão utiliza conteúdo fictício selecionado manualmente. Antes de divulgar uma música, artista, lançamento ou evento, devem ser conferidas as informações essenciais e a origem dos links.
+Para manter a qualidade e a organização do catálogo, a primeira versão conserva conteúdo demonstrativo selecionado manualmente como fallback das seções públicas sem conteúdo elegível no banco. Eventos também usam conteúdo demonstrativo. Antes de divulgar uma música, artista, lançamento ou evento, devem ser conferidas as informações essenciais e a origem dos links.
 
 As publicações de shows devem informar claramente data, local e fonte oficial sempre que esses dados estiverem disponíveis. Informações desatualizadas devem ser corrigidas ou removidas.
 
@@ -309,4 +310,4 @@ Para avaliar o desenvolvimento e a utilidade do Geek Music, poderão ser acompan
 
 O Geek Music é uma plataforma de descoberta e divulgação musical voltada ao universo geek. Seu foco é reunir músicas e artistas, facilitar a busca por gênero e obra relacionada e manter o público atualizado sobre lançamentos, novos artistas e shows.
 
-O MVP público está implementado com dados fictícios. A base de contas também está implementada: cadastro comum e de artista, login com PDO e hash de senha, sessões reais, CSRF, logout por POST e Minha Conta com dados reais. Ainda são parciais as ações de edição, publicação, exclusão e envio de solicitação, além da integração completa do catálogo público ao banco. Favoritos, player interno, ranking automático e administração permanecem como etapas futuras, preservando as regras de aprovação de artistas, os critérios de alcance e a proibição de músicas produzidas com IA.
+As páginas públicas de músicas, artistas e lançamentos consultam o banco em modo somente leitura e usam fallback demonstrativo independente quando não há conteúdo público elegível daquele tipo; eventos continuam demonstrativos. A base de contas também está implementada: cadastro comum e de artista, login com PDO e hash de senha, sessões reais, CSRF, logout por POST e Minha Conta com dados reais. Permanecem parciais as ações de edição, publicação, exclusão e envio de solicitação. Favoritos, player interno, ranking automático e ações administrativas permanecem futuras, preservando as regras de aprovação de artistas, os critérios de alcance e a proibição de músicas produzidas com IA.
