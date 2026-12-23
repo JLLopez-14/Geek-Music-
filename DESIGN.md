@@ -135,6 +135,7 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - CTAs para páginas internas e links externos com aviso de nova aba.
 - Recomendações/populares usam músicas públicas do banco; artistas em destaque usam artistas públicos; carrossel e lançamentos recentes usam músicas públicas com data. Cada bloco usa seus dados demonstrativos canônicos quando não há conteúdo elegível daquele tipo.
 - Eventos continuam demonstrativos porque não há tabela correspondente no schema. Falhas de conexão exibem aviso genérico e não ativam o fallback das seções integradas.
+- Direção aprovada: conteúdo demonstrativo não deve aparecer no ambiente público. O código atual ainda não separa ambientes; a regra depende da etapa descrita em `ROADMAP.md`.
 
 ### 5.2 Catálogo de Músicas (`pages/musicas.php`) — Implementada
 
@@ -254,10 +255,15 @@ Não desenhar como implementado:
 
 - Ranking automático, contagem de reproduções e recomendações personalizadas.
 - Player de áudio interno; reprodução ocorre por links externos.
-- Favoritos/salvos e configurações funcionais (hoje aparecem como “Em breve”).
-- Envio/reenvio de solicitação de aprovação e fluxo administrativo de gestão.
-- Publicação, edição e exclusão de músicas pelo artista.
-- Recuperação de senha, verificação de e-mail e cadastro público/permissões administrativas avançadas (admin padrão é criado por script local).
+- Edição estética de perfil (P2), favoritos e configurações não essenciais.
+- Correção/retificação e exclusão de dados pessoais e atendimento aos direitos dos titulares (P0 antes do cadastro público; procedimentos e revisão jurídica pendentes).
+- Envio de solicitação, aprovação de artistas, publicação direta por aprovados e moderação administrativa (P0 planejado).
+- A direção aprovada permitirá publicação direta por artistas aprovados, sem aprovação individual da música, com moderação administrativa; permanece planejada e não deve ser desenhada como ativa.
+- Beta fechado com artistas convidados; cadastro público somente após validar requisitos de segurança e privacidade.
+- Eventos serão administrados manualmente com fontes verificadas; a interface atual ainda contém dados e links demonstrativos.
+- Recuperação de senha, verificação de e-mail e proteção contra abuso (P0 antes da abertura do cadastro público).
+- Cadastro público permanece condicionado à validação de segurança e privacidade; beta inicial fechado com artistas convidados.
+- Permissões administrativas avançadas (admin padrão é criado por script local).
 - Compra de ingressos; links de eventos são placeholders.
 - Integração de eventos ao banco (não há tabela de eventos no schema; eventos permanecem demonstrativos).
 - Bloco reutilizável de 404/500 e status HTTP 404 para IDs inválidos (hoje há estados inline com status 200).

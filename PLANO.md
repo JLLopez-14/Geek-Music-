@@ -2,7 +2,7 @@
 
 Plano simples para um iniciante, com tarefas pequenas e verificáveis.
 
-**Status (23/12/2026):** a base pública consulta o banco em modo somente leitura para músicas, artistas e lançamentos, com fallback demonstrativo independente por seção. Eventos continuam demonstrativos porque o schema não possui tabela de eventos. Autenticação real, Minha Conta e painel admin somente leitura também estão implementados. Permanecem pendentes ações desabilitadas, fluxo administrativo de gestão e recursos futuros de produto.
+**Estado acadêmico:** páginas públicas de música, artista e lançamento consultam o banco em modo somente leitura; eventos e os fallbacks ainda são demonstrativos. Cadastro/login e dashboard existem; aprovação, publicação e gestão administrativa não estão implementadas. A direção aprovada para pré-lançamento e as etapas planejadas estão em `ROADMAP.md`.
 
 ## 1) Estrutura de arquivos (estado atual)
 
@@ -46,6 +46,7 @@ geek-music/
 ├── DESIGN.md
 ├── NAVEGACAO.md
 ├── PRODUCT.md
+├── ROADMAP.md                     # Plano aprovado de pré-lançamento
 └── wireframes.html
 ```
 
@@ -56,6 +57,7 @@ geek-music/
 - `pages/dados-musicas.php` e `pages/dados-artistas.php` são fontes canônicas do fallback demonstrativo; links de conteúdo demo usam `origem=demo` e resolvem IDs por esses arquivos.
 - As consultas públicas estão em modo somente leitura. Busca sem resultados não ativa fallback; falha de conexão/SQL também não é tratada como banco vazio.
 - `pages/eventos.php` e o bloco de eventos da Home continuam demonstrativos, pois não há tabela de eventos no schema.
+- No código atual o fallback demonstrativo não distingue ambiente. A decisão aprovada é mantê-lo somente no desenvolvimento; a separação ainda precisa ser implementada.
 - O tema visual usa FlyonUI por CDN e CSS próprio; não há framework front-end instalado.
 
 ## 2) Etapas concluídas
@@ -109,27 +111,20 @@ geek-music/
 | Cadastro comum/artista, login, hash, sessão, CSRF, logout, bloqueio de contas | **Implementado** | Base real com PDO |
 | Minha Conta e separação comum/artista | **Implementado** | Dashboard de consulta com dados reais |
 | Perfil/gêneros/links/solicitação/músicas próprias do artista | **Implementado** | Exibição em Minha Conta |
-| Edição de perfil, adicionar/editar/excluir música, enviar solicitação | **Parcial** | Botões desabilitados na interface |
-| Aprovação de artista com fluxo administrativo de gestão | **Futuro** | Status consultável; painel admin atual é só visão geral/leitura |
-| Favoritos e configurações de conta | **Futuro** | Cards “Em breve” em Minha Conta |
+| Correção/retificação e exclusão de dados pessoais; atendimento aos direitos dos titulares | **P0 planejado antes do cadastro público** | Procedimentos e revisão jurídica ainda pendentes |
+| Edição estética de perfil | **P2 planejado** | Ação desabilitada no código atual |
+| Aprovação de artista, publicação direta por aprovados e moderação administrativa | **P0 aprovado, não implementado** | Critérios e regra sem aprovação individual da publicação preservados |
+| Favoritos e configurações não essenciais | **P2 planejado** | Cards “Em breve” em Minha Conta |
 | Player interno e contagem de reproduções | **Futuro** | Reprodução atual por links externos |
-| Recuperação de senha e verificação de e-mail | **Futuro** | Não implementados |
+| Recuperação de senha e verificação de e-mail | **P0 para abertura do cadastro público** | Não implementados |
 | Administração (visão geral) | **Implementado (parcial)** | `pages/admin/index.php` protegido por perfil admin; contagens reais; sem ações de gestão |
 | Administração, moderação e denúncias (ações) | **Futuro** | Fora do escopo atual |
 
-## 4) Backlog real (próximos trabalhos possíveis)
+## 4) Próximas etapas
 
-- [ ] Avaliar futura integração de eventos ao banco, após definição de tabela e regras próprias.
-- [ ] Habilitar o envio da solicitação de aprovação de artista e registrar a declaração sobre uso de IA.
-- [ ] Criar fluxo administrativo de avaliação de artistas, com motivo de rejeição e observações internas (ações reais no painel).
-- [ ] Habilitar cadastro de músicas pelo artista aprovado, com gêneros, obra, capa, links e declaração de IA.
-- [ ] Habilitar edição de perfil e edição/exclusão de músicas no dashboard.
-- [ ] Implementar favoritos e configurações de conta.
-- [ ] Avaliar player interno somente com autorização e viabilidade técnica.
-- [ ] Implementar ranking automático após existir contagem de reproduções confiável.
-- [ ] Revisar textos e encoding visual em navegador (pt-BR, sem BOM).
-- [ ] Testar responsividade e acessibilidade das telas existentes, incluindo Minha Conta.
-- [ ] Validar links externos (nova aba e `rel="noopener noreferrer"`) e manter placeholders identificados.
+O plano oficial, com prioridades, dependências e critérios de conclusão, fica em `ROADMAP.md`. Segurança e privacidade acompanham todas as etapas. O cadastro público só será aberto após a implementação e validação dos requisitos essenciais de segurança e privacidade.
+
+- [ ] Executar as etapas aprovadas de pré-lançamento descritas em `ROADMAP.md`; não tratar itens planejados como implementados.
 
 ## 5) Definição de “pronto”
 
@@ -142,12 +137,16 @@ Uma tarefa está pronta quando:
 - atende ao escopo do `PRODUCT.md`;
 - usa prepared statements para qualquer consulta com entrada do usuário;
 - preserva credenciais locais fora do Git;
+- em ambientes públicos, não exibe conteúdo demonstrativo;
 - não descreve como implementado algo que ainda está desabilitado ou apenas planejado.
 
-## 6) Fora do escopo imediato (não fazer agora)
+## 6) Limites e direção aprovada
 
-- Criar funcionalidades administrativas de gestão sem o fluxo de aprovação definido. (O painel admin atual é somente leitura.)
-- Habilitar publicação de músicas antes do painel do artista e das validações de IA.
-- Favoritos, ranking automático, player próprio, upload/streaming de áudio.
-- Recuperação de senha real ou verificação de e-mail.
+- Não alterar as regras de aprovação aprovadas: pelo menos 10.000 visualizações em uma música e 5.000 inscritos no YouTube, ambos obrigatórios; músicas produzidas com IA não são aceitas.
+- Após aprovado, o artista poderá publicar sem aprovação administrativa individual da música; a administração será responsável pela moderação.
+- O beta inicial é fechado, com artistas convidados. Convites e transições detalhadas do fluxo permanecem decisões pendentes descritas em `ROADMAP.md`.
+- Conteúdo demonstrativo permanece disponível somente no ambiente de desenvolvimento, após a etapa de separação de ambientes.
+- Cadastro público de usuários somente após requisitos de segurança e privacidade implementados e validados.
+- Eventos serão publicados manualmente pela administração com fontes verificadas; a operação concreta permanece a definir no Roadmap.
+- Não contratar hospedagem nem iniciar despesas antes da conclusão dos requisitos essenciais.
 - Substituir o tema preto/vermelho/branco ou adicionar frameworks sem necessidade real.

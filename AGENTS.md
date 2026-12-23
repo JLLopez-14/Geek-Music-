@@ -1,7 +1,7 @@
 # AGENTS.md — Geek Music
 
 Guia rápido para trabalhar neste projeto com segurança e consistência.
-O produto está descrito em PRODUCT.md. O plano de execução está em PLANO.md.
+O produto está descrito em PRODUCT.md; o plano técnico está em PLANO.md e a evolução de pré-lançamento em ROADMAP.md.
 
 ## 1) Tecnologias permitidas
 
@@ -41,12 +41,17 @@ O produto está descrito em PRODUCT.md. O plano de execução está em PLANO.md.
 - **Páginas públicas integradas ao banco (somente leitura):** Home, catálogo/detalhe de músicas, diretório/perfil de artistas e lançamentos/novos artistas. Cada seção escolhe banco ou fallback demonstrativo independentemente, somente por ausência de conteúdo público elegível.
 - `pages/dados-musicas.php` e `pages/dados-artistas.php` são as fontes canônicas do fallback; links demonstrativos usam `origem=demo` para preservar a origem e os relacionamentos/IDs.
 - `pages/eventos.php` e eventos da Home continuam demonstrativos; não existe tabela de eventos no schema.
+- **Direção aprovada, ainda não implementada:** beta fechado com artistas convidados; dados demonstrativos somente no desenvolvimento; artistas aprovados publicam diretamente e a administração modera; eventos são publicados manualmente com fontes verificadas.
+- O código atual ainda pode exibir fallback demonstrativo em qualquer ambiente. A separação desenvolvimento/produção é requisito planejado, não presumir que já existe.
+- Cadastro público permanece presente no código acadêmico, mas sua disponibilização pública está aprovada somente depois dos requisitos essenciais de segurança e privacidade.
 - **Implementadas com banco de dados:** `pages/cadastro.php`, `pages/login.php`, `pages/logout.php`, `pages/minha-conta.php`, `pages/admin/index.php` (painel admin somente leitura, protegido por perfil).
 - `pages/minha-conta.php` é um dashboard de consulta com dados reais: separa usuário comum/artista e exibe perfil, gêneros, links, solicitação de aprovação e músicas próprias do artista.
-- Ações de **edição de perfil, publicação de músicas, edição/exclusão de músicas e envio de solicitação** estão desabilitadas na interface.
+- Edição estética de perfil está desabilitada (P2); publicação/gerenciamento de músicas e fluxo de aprovação/moderação aprovados ainda não estão implementados (P0 para o beta).
+- Correção/retificação e exclusão de dados pessoais e atendimento aos direitos dos titulares são P0 antes da abertura do cadastro público; procedimentos dependem de aprovação e revisão jurídica.
 - Painel admin (`pages/admin/index.php`) existe como visão geral **somente leitura** (contagens reais de usuários/artistas/músicas; eventos indisponíveis por falta de tabela). **Não há ações administrativas** (aprovação, moderação, publicação, edição/exclusão) implementadas.
-- Favoritos e configurações aparecem como “Em breve”; não há player interno, nem contagem de reproduções/ranking automático.
+- Favoritos e configurações não essenciais aparecem como “Em breve” (P2); não há player interno, nem contagem de reproduções/ranking automático.
 - A integração pública é somente leitura: músicas exigem publicação, artista aprovado e conta ativa; artistas exigem aprovação e conta ativa. Falha de conexão/SQL não deve acionar fallback.
+- Os critérios aprovados de artista permanecem cumulativos: uma música com pelo menos 10.000 visualizações e canal do YouTube com pelo menos 5.000 inscritos; músicas produzidas com IA não são aceitas. Não acrescentar critérios sem aprovação.
 - Não há `sql/seed.sql` neste momento.
 - O tema visual é preto/vermelho/branco, com CSS próprio responsivo e FlyonUI por CDN.
 
@@ -126,6 +131,7 @@ Como não há suíte automatizada nesta fase, usar este checklist manual.
 
 - **Catálogo (`pages/musicas.php`):** busca, filtros combinados, limpar filtros, estado vazio e “Carregar mais” mantendo parâmetros.
 - **Fallback público:** banco vazio por tipo mostra somente o fallback correspondente; busca sem resultados e falha de banco não trocam para dados demonstrativos.
+- **Ambientes (quando implementado):** confirmar que o fallback só é visível em desenvolvimento e que produção não expõe registros demonstrativos.
 - **Detalhe da música (`pages/musica.php`):** id válido abre a música; id ausente/inválido mostra estado amigável.
 - **Artistas (`pages/artistas.php`):** lista abre; busca/filtro por estilo; badge de independente; links para `artista.php?id=...`.
 - **Perfil do artista (`pages/artista.php`):** id válido mostra dados e músicas; id inválido mostra estado amigável.
@@ -146,6 +152,7 @@ Como não há suíte automatizada nesta fase, usar este checklist manual.
 - Confirmar que `config/database.local.php` não aparece em `git status`.
 - Testar CSRF inválido e reutilização de token em login/cadastro/logout.
 - Confirmar que nenhuma senha aparece em HTML, sessão, logs ou mensagens.
+- Para trabalho de pré-lançamento, consultar `ROADMAP.md`; manter segurança e privacidade em todas as etapas e não iniciar serviços pagos antes do marco aprovado.
 
 ### 4.5 Antes de considerar uma tarefa pronta
 

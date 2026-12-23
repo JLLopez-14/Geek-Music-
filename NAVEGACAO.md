@@ -5,12 +5,14 @@ Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 
 **Escopo deste documento:** rotas públicas, rotas de conta, campos, botões, mensagens e estados de interface. Favoritos, ranking automático, player integrado, fluxo administrativo de gestão, envio de solicitação de aprovação e publicação de músicas pelo artista **não** estão implementados. Existe apenas um **painel admin de visão geral (somente leitura)** protegido por perfil.
 
-**Status (23/12/2026):**
+**Estado acadêmico e direção aprovada de pré-lançamento:**
 
 - **Implementadas:** Home, catálogo, detalhe da música, diretório de artistas, perfil do artista, lançamentos/novos artistas, eventos, cadastro, login, logout, Minha Conta e painel administrativo (visão geral somente leitura).
 - **Dados públicos:** páginas de músicas, artistas e lançamentos consultam o banco em modo somente leitura e usam fallback demonstrativo independente por seção; eventos continuam demonstrativos porque não há tabela no schema.
 - **Dados de conta:** MySQL/PDO em cadastro, login, autenticação e Minha Conta.
 - **Parcial:** ações de edição de perfil, publicação, edição/exclusão de músicas e envio de solicitação estão desabilitadas; o painel admin existe, mas **sem ações administrativas** (aprovação/moderação/publicação/edição).
+- **Direção aprovada, ainda não implementada:** beta fechado com artistas convidados; dados demonstrativos somente no desenvolvimento; artistas aprovados publicam diretamente e a administração modera; eventos são inseridos manualmente com fontes verificadas. Cadastro público aguarda segurança e privacidade.
+- A implementação atual ainda não separa ambientes e pode exibir fallback demonstrativo quando não há dados públicos. O estado desejado para produção está descrito em `ROADMAP.md`.
 
 ---
 
@@ -25,7 +27,7 @@ Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 | 5 | Perfil do artista | `pages/artista.php?id=...` | Implementada | Cards da Home, Artistas e Lançamentos | Mostrar perfil e músicas relacionadas |
 | 6 | Lançamentos / Novos Artistas | `pages/lancamentos.php` | Implementada | Menu: **Lançamentos** | Mostrar lançamentos e novos artistas em abas |
 | 7 | Shows e Eventos | `pages/eventos.php` | Implementada | Menu: **Eventos** | Divulgar eventos com filtros e links de informação/ingresso (placeholders) |
-| 8 | Cadastro | `pages/cadastro.php` | Implementada | Link “Criar conta” no login e no header | Criar conta comum ou de artista no banco |
+| 8 | Cadastro | `pages/cadastro.php` | Implementada no código acadêmico; disponibilidade pública futura condicionada | Link “Criar conta” no login e no header | Criar conta comum ou de artista no banco |
 | 9 | Login | `pages/login.php` | Implementada | Header (“Entrar”) / redirect após cadastro | Autenticar usuário ativo e abrir sessão; redirecionar por perfil (admin -> painel, comum/artista -> Minha Conta) |
 | 10 | Logout | `pages/logout.php` | Implementada | Formulário em Minha Conta (POST) | Encerrar sessão com token CSRF válido |
 | 11 | Minha Conta | `pages/minha-conta.php` | Implementada (ações parciais) | Header (“Minha conta”) / redirect do login | Exibir dados reais e separar usuário comum/artista |
@@ -85,13 +87,15 @@ Validações no servidor:
 
 Conta criada com `status_conta = ativo`. Para artistas, é criado perfil com `status_aprovacao = nao_solicitado`, sem solicitação enviada e sem permissão de publicação.
 
+A página de cadastro está disponível no código acadêmico; a abertura do cadastro público aguarda a implementação e validação dos requisitos essenciais de segurança e privacidade.
+
 ### 3.2 Login
 
 - Contas `bloqueado` recebem mensagem específica.
 - Contas `excluido` recebem mensagem neutra (“E-mail ou senha inválidos.”) para não expor detalhes.
 - Outros status diferentes de `ativo` não entram.
 - Falhas genéricas não expõem detalhes técnicos.
-- “Recuperação de senha em breve” é texto estático; não há fluxo de recuperação.
+- “Recuperação de senha em breve” é texto estático; o fluxo está planejado como requisito P0 antes da abertura do cadastro público.
 
 ### 3.3 Minha Conta
 
@@ -99,7 +103,8 @@ Conta criada com `status_conta = ativo`. Para artistas, é criado perfil com `st
 
 - Abas: **Visão geral** e **Dados da conta**.
 - Exibe nome, e-mail, tipo de conta, status da conta e data de nascimento.
-- Cards “Em breve”: Favoritos e Configurações.
+- Cards “Em breve”: Favoritos e Configurações (P2).
+- Correção/retificação e exclusão de dados pessoais, além do atendimento aos direitos dos titulares, são requisitos P0 pré-cadastro público; procedimentos e revisão jurídica ainda precisam ser definidos.
 
 **Artista**
 
@@ -107,8 +112,9 @@ Conta criada com `status_conta = ativo`. Para artistas, é criado perfil com `st
 - Perfil: foto ou iniciais, nome artístico, biografia, gêneros, links externos e status de aprovação.
 - Músicas: título, status de publicação, gêneros, obra e data; ações Editar/Excluir desabilitadas.
 - Aprovação: badge de status (`nao_solicitado`, `pendente`, `aprovado`, `rejeitado`), critérios de 10 mil visualizações e 5 mil inscritos, links e resposta administrativa quando registrados. Botão “Enviar solicitação (em breve)” desabilitado.
-- “Editar perfil (em breve)” e “Adicionar música (em breve)” também estão desabilitados.
+- “Editar perfil (em breve)” (P2 estético) e “Adicionar música (em breve)” (fluxo de publicação P0) estão desabilitados.
 - Mesmo artista aprovado não publica músicas nesta etapa.
+- Na direção aprovada, artista aprovado poderá publicar sem aprovação administrativa individual da música; a administração será responsável pela moderação. Esse fluxo ainda não está implementado.
 
 Logout é feito por formulário POST com token CSRF próprio.
 
@@ -118,6 +124,7 @@ Logout é feito por formulário POST com token CSRF próprio.
 - Mostra identificação do admin, atalho para Minha Conta e logout por POST+CSRF.
 - Cards de totais reais: usuários (`usuarios`), artistas (`perfis_artistas`) e músicas (`musicas`).
 - Eventos: exibidos como **Indisponível** porque não há tabela de eventos no schema atual; a página pública de eventos usa dados fictícios.
+- A direção aprovada prevê publicação manual pela administração com fontes verificadas; esse fluxo está planejado, não implementado.
 - Não há botões/ações de CRUD, aprovação, moderação, publicação ou gerenciamento.
 
 ---
@@ -255,6 +262,7 @@ Logout é feito por formulário POST com token CSRF próprio.
 - Cards com imagem, data, hora, tipo, status, local/cidade/UF, descrição e ação externa.
 - Eventos passados recebem selo e ficam ao final na ordem padrão; não são ocultos.
 - Links de informação/ingresso são `example.com`, identificados como exemplo/placeholder.
+- Na direção aprovada, eventos serão publicados manualmente pela administração com informações e fontes verificadas; hoje permanecem demonstrativos.
 - **Não implementado:** filtro de período “Próximos/Todos/Passados” e “carregar mais”.
 
 ### Estado vazio
@@ -276,12 +284,12 @@ Logout é feito por formulário POST com token CSRF próprio.
 
 ## 12. Fora do escopo implementado
 
-- Favoritos/salvos e configurações de conta (“Em breve” em Minha Conta).
+- Personalização estética do perfil, favoritos e configurações não essenciais (P2).
+- Correção/retificação e exclusão de dados pessoais e atendimento aos direitos dos titulares (P0 antes do cadastro público, sujeitos a procedimentos definidos e revisão jurídica).
 - Ranking automático e contagem de reproduções.
 - Player de áudio próprio.
-- Envio de solicitação de aprovação e fluxo administrativo de gestão (aprovar/rejeitar/publicar/moderar).
-- Publicação, edição e exclusão de músicas pelo artista.
-- Recuperação de senha e verificação de e-mail.
+- Envio de solicitação, fluxo de aprovação e publicação direta por artista aprovado, além da moderação administrativa (P0; ainda não implementados).
+- Recuperação de senha e verificação de e-mail (P0 antes do cadastro público).
 - Cadastro público/permissões administrativas avançadas (o admin padrão é técnico/local via script).
 - Compra de ingressos.
 - Integração futura de eventos ao banco, após definição de tabela e regras próprias.
