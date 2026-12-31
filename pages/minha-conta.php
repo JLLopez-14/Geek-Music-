@@ -2,6 +2,7 @@
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/db.php';
 require_once __DIR__ . '/../includes/email-verification.php';
+require_once __DIR__ . '/../includes/artist-invitations.php';
 
 geek_music_session_start();
 
@@ -20,6 +21,8 @@ $logoutCsrf = '';
 $emailVerificationCsrf = '';
 $emailVerificationFeedback = null;
 $emailVerificationFeedbackType = 'info';
+$conviteArtistaRetomar = false;
+$elegibilidadeAprovacao = ['elegivel' => false, 'status' => 'nao_artista'];
 
 function gm_formatar_data_br(?string $data): string
 {
@@ -119,6 +122,15 @@ try {
     $usuario = geek_music_require_active_account($pdo, 'login.php');
     $logoutCsrf = geek_music_csrf_token('logout');
     $emailVerificationCsrf = geek_music_csrf_token('email_verification_resend');
+    $convitesDisponiveis = geek_music_convite_artista_schema_disponivel($pdo);
+    $conviteArtistaRetomar = $convitesDisponiveis
+        && ($usuario['tipo_conta'] ?? '') !== 'admin'
+        && geek_music_convite_artista_contexto_disponivel($pdo);
+    if (($usuario['tipo_conta'] ?? '') === 'artista' && $convitesDisponiveis) {
+        $elegibilidadeAprovacao = geek_music_artista_elegibilidade_aprovacao($pdo, (int) $usuario['id']);
+    } elseif (!$convitesDisponiveis) {
+        $elegibilidadeAprovacao = ['elegivel' => false, 'status' => 'schema_indisponivel'];
+    }
 
     if (
         ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
@@ -320,6 +332,34 @@ include __DIR__ . '/../includes/header.php';
                             </form>
                         <?php endif; ?>
                     </section>
+                    <?php if ($conviteArtistaRetomar): ?>
+                        <section class="gm-field-block" aria-labelledby="titulo-retomar-convite">
+                            <h2 class="gm-subtitle" id="titulo-retomar-convite">Convite para artista</h2>
+                            <p class="gm-inline-note">Há um convite temporário aguardando nesta sessão. Entre com o e-mail correspondente, confirme-o e retome o resgate.</p>
+                            <a class="btn-geek btn-secondary-geek btn-sm-geek" href="convite-artista.php">Retomar convite</a>
+                        </section>
+                    <?php endif; ?>
+                    <?php if ($ehArtista): ?>
+                        <section class="gm-field-block" aria-labelledby="titulo-elegibilidade-convite">
+                            <h2 class="gm-subtitle" id="titulo-elegibilidade-convite">Elegibilidade para aprovação</h2>
+                            <?php if ($elegibilidadeAprovacao['status'] === 'email_pendente'): ?>
+                                <p class="gm-inline-note">E-mail não verificado. Confirme o endereço desta conta antes de utilizar um convite.</p>
+                            <?php elseif ($elegibilidadeAprovacao['status'] === 'sem_convite'): ?>
+                                <p class="gm-inline-note">Este perfil ainda não utilizou um convite individual do beta e não está elegível para solicitar aprovação.</p>
+                            <?php elseif ($elegibilidadeAprovacao['elegivel']): ?>
+                                <p class="gm-inline-note" role="status">Convite utilizado e e-mail confirmado. Este perfil está elegível para solicitar aprovação quando o formulário for disponibilizado.</p>
+                            <?php elseif ($elegibilidadeAprovacao['status'] === 'status_existente'): ?>
+                                <p class="gm-inline-note">O perfil já possui um estado de aprovação registrado. O envio ou reenvio de solicitação não está disponível nesta etapa.</p>
+                            <?php elseif ($elegibilidadeAprovacao['status'] === 'perfil_ausente'): ?>
+                                <p class="gm-inline-note">O perfil artístico desta conta não está disponível; a elegibilidade não pode ser verificada.</p>
+                            <?php elseif ($elegibilidadeAprovacao['status'] === 'schema_indisponivel'): ?>
+                                <p class="gm-inline-note">O gerenciamento de convites ainda não está configurado neste banco local.</p>
+                            <?php else: ?>
+                                <p class="gm-inline-note">A elegibilidade para solicitar aprovação não está disponível para esta conta.</p>
+                            <?php endif; ?>
+                            <p class="gm-inline-note">Utilizar um convite não aprova o perfil nem libera publicação de músicas.</p>
+                        </section>
+                    <?php endif; ?>
                     <div class="gm-account-layout">
                         <aside class="card gm-account-sidebar" aria-labelledby="titulo-resumo-conta">
                             <div class="card-body gm-sidebar-body">

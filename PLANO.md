@@ -2,7 +2,7 @@
 
 Plano simples para um iniciante, com tarefas pequenas e verificáveis.
 
-**Estado acadêmico:** páginas públicas de música, artista e lançamento consultam o banco em modo somente leitura; eventos e os fallbacks ainda são demonstrativos. Cadastro/login, verificação de e-mail em desenvolvimento e dashboard existem; recuperação de senha, aprovação, publicação e gestão administrativa ainda não estão implementadas. A direção aprovada para pré-lançamento e as etapas planejadas estão em `ROADMAP.md`.
+**Estado acadêmico:** páginas públicas de música, artista e lançamento consultam o banco em modo somente leitura; eventos e os fallbacks ainda são demonstrativos. Cadastro/login, verificação de e-mail e convites individuais de artista (transporte simulado em desenvolvimento) e dashboard existem; recuperação de senha, solicitação/análise de aprovação e publicação ainda não estão implementadas. A migration de convites foi aplicada ao `geek_music` local após backup/restauração validados.
 
 ## 1) Estrutura de arquivos (estado atual)
 
@@ -19,12 +19,16 @@ geek-music/
 │   ├── lancamentos.php             # Lançamentos e novos artistas (abas)
 │   ├── eventos.php                 # Shows e eventos
 │   ├── verificar-email.php         # Confirmação por POST/CSRF
+│   ├── convite-artista.php         # Preparação e resgate de convite por POST/CSRF
 │   ├── dados-musicas.php           # Fonte canônica de fallback das músicas demonstrativas
 │   ├── dados-artistas.php          # Fonte canônica de fallback dos artistas demonstrativos
 │   ├── login.php                   # Login real (PDO + password_verify)
 │   ├── cadastro.php                # Cadastro real (comum/artista)
 │   ├── logout.php                  # Logout por POST com CSRF
-│   └── minha-conta.php             # Dashboard com dados reais do banco
+│   ├── minha-conta.php             # Dashboard com dados reais do banco
+│   └── admin/
+│       ├── index.php               # Visão geral administrativa
+│       └── convites-artista.php    # Gerenciamento administrativo de convites
 ├── includes/
 │   ├── header.php                  # Cabeçalho, menu e ação Entrar/Minha conta
 │   ├── footer.php                  # Rodapé
@@ -34,21 +38,27 @@ geek-music/
 │   ├── catalogo-artistas.php       # Consultas públicas de artistas
 │   ├── demo-conteudo.php           # Adaptadores e fallback dos dados demonstrativos
 │   ├── email-verification.php      # Tokens, consumo e rate limit
-│   └── email-transport.php         # Transporte simulado exclusivo de desenvolvimento
+│   ├── email-transport.php         # Transporte simulado exclusivo de desenvolvimento
+│   └── artist-invitations.php      # Emissão, resgate, conversão e elegibilidade
 ├── config/
 │   ├── database.example.php        # Modelo versionável, sem senha real
 │   └── database.local.php          # Configuração local, ignorada pelo Git
 ├── assets/
 │   ├── css/style.css               # Tema escuro preto/vermelho/branco e responsividade
-│   ├── js/main.js                  # JavaScript simples
+│   ├── js/
+│   │   ├── main.js                 # JavaScript simples
+│   │   ├── email-verification.js   # Confirmação segura sem script externo
+│   │   └── artist-invitation.js    # Resgate seguro e cópia local de link admin
 │   └── images/logo-geek-music.webp # Logo oficial
 ├── sql/
 │   ├── schema.sql                  # Estrutura MySQL/MariaDB para novas instalações
 │   └── migrations/                 # Migrações versionadas para bancos existentes
-│       └── 20261230_001_email_verification.sql
+│       ├── 20261230_001_email_verification.sql
+│       └── 20261230_002_artist_invitations.sql
 ├── scripts/
 │   ├── README-admin.md
 │   ├── README-email-verification.md
+│   ├── README-artist-invitations.md
 │   └── create_admin_user.php
 ├── .gitignore                      # Protege configuração local e arquivos temporários
 ├── AGENTS.md
@@ -91,6 +101,7 @@ geek-music/
 - [x] Criar `config/database.local.php` localmente e protegê-lo via `.gitignore`.
 - [x] Implementar conexão PDO centralizada em `includes/db.php`, com prepared statements e `EMULATE_PREPARES = false`.
 - [x] Criar e aplicar migration aditiva de verificação de e-mail ao banco local `geek_music`; backup e restauração pré-migration validados.
+- [x] Criar e aplicar migration aditiva para convites individuais ao `geek_music` local; backup atual e restauração foram validados antes da aplicação.
 
 ### Contas e autenticação
 
@@ -104,6 +115,7 @@ geek-music/
 - [x] Revalidação da conta ativa no banco ao acessar Minha Conta.
 - [x] Header alternando entre “Entrar” e “Minha conta”.
 - [x] Verificação de e-mail com token hashado de uso único, validade de 24 horas, CSRF, reenvio e simulador local; login permanece permitido sem confirmação.
+- [x] Convites individuais de artista: administração protegida, resgate POST/CSRF, conversão transacional e controle de elegibilidade.
 
 ### Minha Conta
 
@@ -121,6 +133,7 @@ geek-music/
 | Eventos | **Implementado** | Conteúdo demonstrativo; sem tabela de eventos no schema |
 | Cadastro comum/artista, login, hash, sessão, CSRF, logout, bloqueio de contas | **Implementado** | Base real com PDO |
 | Verificação de e-mail | **Implementada para desenvolvimento** | Token hashado, CSRF e simulador local; sem transporte real e sem bloqueio de login |
+| Convites individuais de artista | **Implementados** | Migração aplicada localmente em MariaDB 10.4.32; banco principal tem 12 tabelas e nenhum convite fictício |
 | Minha Conta e separação comum/artista | **Implementado** | Dashboard de consulta com dados reais |
 | Perfil/gêneros/links/solicitação/músicas próprias do artista | **Implementado** | Exibição em Minha Conta |
 | Correção/retificação e exclusão de dados pessoais; atendimento aos direitos dos titulares | **P0 planejado antes do cadastro público** | Procedimentos e revisão jurídica ainda pendentes |
@@ -156,7 +169,8 @@ Uma tarefa está pronta quando:
 
 - Não alterar as regras de aprovação aprovadas: pelo menos 10.000 visualizações em uma música e 5.000 inscritos no YouTube, ambos obrigatórios; músicas produzidas com IA não são aceitas.
 - Após aprovado, o artista poderá publicar sem aprovação administrativa individual da música; a administração será responsável pela moderação.
-- O beta inicial é fechado, com artistas convidados. Convites e transições detalhadas do fluxo permanecem decisões pendentes descritas em `ROADMAP.md`.
+- O beta inicial é fechado, com artistas convidados. As regras de convites individuais estão aprovadas e implementadas; transições detalhadas de aprovação/rejeição permanecem futuras.
+- Convites individuais agora seguem as decisões aprovadas em `PRODUCT.md`; elegibilidade não substitui aprovação manual futura.
 - Conteúdo demonstrativo permanece disponível somente no ambiente de desenvolvimento, após a etapa de separação de ambientes.
 - Cadastro público de usuários somente após requisitos de segurança e privacidade implementados e validados.
 - Eventos serão publicados manualmente pela administração com fontes verificadas; a operação concreta permanece a definir no Roadmap.

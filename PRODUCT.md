@@ -16,8 +16,10 @@ Legenda usada neste documento: **Implementado** (existe e funciona no estado atu
 | Eventos | **Demonstrativo**; não há tabela no schema. Publicação manual verificada está aprovada, mas não implementada |
 | Cadastro, login, sessão, CSRF, logout e validação de contas | **Implementado no código acadêmico**; cadastro público aguarda os requisitos essenciais de segurança e privacidade |
 | Verificação de e-mail | **Implementada para desenvolvimento**, com token de 24 horas e simulador local; login continua permitido e entrega real não está configurada |
+| Convites individuais para artistas | **Implementados**; migration aditiva aplicada ao banco local `geek_music` após validação de backup/restauração |
+| Painel admin de convites | **Implementado** para criar, copiar, consultar e revogar convites; o restante do painel permanece somente leitura |
 | Minha Conta com dados reais do banco, separação usuário comum/artista e exibição de perfil, gêneros, links, solicitação e músicas próprias para artistas | **Implementado** como dashboard de consulta |
-| Painel admin em `/pages/admin/index.php` protegido por `tipo_conta = admin`, com contagens reais (usuários/artistas/músicas) e eventos indisponíveis por falta de tabela | **Implementado** como visão geral somente leitura (sem ações administrativas) |
+| Painel admin em `/pages/admin/index.php` protegido por `tipo_conta = admin`, com contagens reais e área de convites | **Implementado parcialmente**: convites são gerenciáveis; aprovação, publicação e moderação não estão disponíveis |
 | Correção/retificação e exclusão de dados pessoais; atendimento aos direitos dos titulares | **P0 antes da abertura do cadastro público**; procedimentos e revisão jurídica pendentes |
 | Edição estética de perfil | **P2 planejado**; botão desabilitado no código atual |
 | Aprovação de artistas, publicação direta por artistas aprovados e moderação administrativa | **P0 aprovado; fluxo ainda não implementado** |
@@ -29,6 +31,11 @@ Legenda usada neste documento: **Implementado** (existe e funciona no estado atu
 ### Direção aprovada para pré-lançamento
 
 - O primeiro lançamento será um beta fechado com artistas convidados.
+- Os convites são individuais e associados ao e-mail do destinatário; expiram em sete dias, são de uso único e há no máximo um convite ativo por e-mail. Admins podem revogar convites não utilizados e emitir novos após expiração ou revogação.
+- Convites podem ser resgatados por contas existentes; uma conta comum pode ser convertida em artista. O resgate exige login, conta ativa, e-mail verificado correspondente e confirmação explícita por POST/CSRF. A conversão renova o ID da sessão e atualiza o tipo autenticado; conta admin nunca é convertida.
+- Cadastro como artista sem convite continua permitido, mas a conta não fica elegível para solicitar aprovação até utilizar um convite.
+- Utilizar convite cria/reutiliza o perfil como `nao_solicitado`; não aprova o artista nem permite publicar músicas.
+- O admin pode copiar o link de uso único e pedir o registro no simulador local em desenvolvimento. Não há envio real; o token puro só aparece na resposta da geração e, quando escolhido, no arquivo privado da mensagem simulada.
 - Conteúdo demonstrativo é permitido no desenvolvimento; a implementação atual ainda não separa ambientes e pode exibir fallback demo. A etapa de ambiente deverá impedir sua exibição pública.
 - Artistas aprovados poderão publicar músicas diretamente, sem aprovação individual da publicação; a administração será responsável pela moderação.
 - Cadastro público de usuários só será disponibilizado após os requisitos essenciais de segurança e privacidade serem implementados e validados.
@@ -119,7 +126,12 @@ A área de usuários usa MySQL, PDO e prepared statements:
 - **CSRF:** tokens por formulário em cadastro, login e logout.
 - **Logout:** aceito apenas por POST com token CSRF válido.
 - **Verificação de e-mail:** token hashado de uso único, validade de 24 horas, reenvio com invalidação do anterior e proteção contra abuso; confirmação é POST com CSRF. O transporte é simulado somente em desenvolvimento. Contas não verificadas continuam podendo fazer login.
+- **Convites de artista:** gerenciamento administrativo em `pages/admin/convites-artista.php`; destinatário, hash do token, admin responsável, validade, revogação e uso ficam registrados no banco. O token de 256 bits aparece uma única vez no link de resposta; o banco guarda somente SHA-256.
+- **Resgate:** `pages/convite-artista.php` não consome por GET. O fragmento é removido por JavaScript local; somente seu hash fica temporariamente na sessão do servidor. O resgate é POST/CSRF após autenticação e confirmação do e-mail correspondente.
+- **Conversão:** conta comum passa a artista e ganha/reutiliza perfil em uma transação. O perfil novo inicia `nao_solicitado`; convites não concedem aprovação nem publicação. O cadastro de artista sem convite segue aceito, mas não libera elegibilidade para solicitar aprovação.
+- **Abuso e estados:** índice único sobre e-mail ativo protege concorrência; convites expirados liberam a reserva ao reemitir, sem tarefa agendada. A criação administrativa tem limite técnico de 20 por admin/hora.
 - **Minha Conta:** dashboard protegido, com revalidação da conta ativa no banco e dados reais do usuário.
+- **Elegibilidade para aprovação:** artistas veem se o e-mail está pendente, se falta convite utilizado ou se já estão elegíveis. O formulário e a análise continuam futuros.
 - **Painel admin:** `pages/admin/index.php` protegido por `geek_music_require_admin()` (sessão + conta ativa no banco + perfil `admin`), somente leitura, com contagens reais de usuários/artistas/músicas; eventos indisponíveis por ausência de tabela no schema atual.
 - **Redirecionamento por perfil:** login/usuário já autenticado admin vai para o painel admin; comum/artista vai para Minha Conta.
 - **Header:** alterna entre “Entrar” (visitante) e “Minha conta” (autenticado); admin autenticado também vê atalho para o painel admin.
@@ -133,15 +145,18 @@ Tipos de conta:
 - **Usuário comum:** conta padrão para explorar a plataforma e acompanhar seus dados.
 - **Artista:** conta voltada ao perfil artístico e ao futuro fluxo de solicitação/publicação, sujeita às regras de aprovação da seção 5.10.
 
-Não há cadastro público de administrador. O admin padrão local é criado de forma idempotente pelo script `scripts/create_admin_user.php` (senha via variável de ambiente local; apenas hash no banco; sem credencial hardcoded). O controle de acesso administrativo implementado é centralizado em `includes/auth.php` (`geek_music_require_admin()`), protegendo apenas o painel admin somente leitura. Recuperação de senha permanece futura; verificação de e-mail está implementada com simulador local, mas entrega real é P0 antes da abertura do cadastro.
+Não há cadastro público de administrador. O admin padrão local é criado de forma idempotente pelo script `scripts/create_admin_user.php` (senha via variável de ambiente local; apenas hash no banco; sem credencial hardcoded). O controle de acesso administrativo implementado é centralizado em `includes/auth.php` (`geek_music_require_admin()`), protegendo o painel e a gestão de convites. Recuperação de senha permanece futura; verificação de e-mail está implementada com simulador local, mas entrega real é P0 antes da abertura do cadastro.
 
 ### 5.10 Cadastro, avaliação e aprovação de artistas — **Parcial (regras definidas; fluxo aprovado, ainda não implementado)**
 
-As regras abaixo permanecem válidas. O código atual cria a conta e o perfil inicial com status `nao_solicitado`; o envio da solicitação e a análise administrativa ainda não estão disponíveis. A direção aprovada é realizar beta fechado com artistas convidados e implementar o fluxo de aprovação antes da publicação por artistas.
+As regras abaixo permanecem válidas. O sistema de convites do beta está implementado; ele não substitui nem executa o fluxo de aprovação. O cadastro como artista continua disponível sem convite, mas somente artistas com convite utilizado, conta ativa e e-mail verificado correspondente ficam elegíveis para a futura solicitação. O envio da solicitação e a análise administrativa ainda não estão disponíveis.
 
 #### 5.10.1 Conta do artista
 
 - O artista pode criar uma conta e fazer login na plataforma.
+- O artista pode usar um convite individual associado ao seu e-mail, inclusive em conta existente. Conta comum é convertida em artista preservando ID, credenciais e dados pessoais.
+- O cadastro como artista continua permitido sem convite; nesse caso, Minha Conta informa que o artista não está elegível para solicitar aprovação durante o beta.
+- Convite exige confirmação explícita após login e verificação do e-mail correspondente; tem validade de sete dias e uso único. Reutilização de perfil existente preserva seus dados e aprovação.
 - A conta permite acompanhar os dados do perfil e o status da solicitação quando houver registro no banco.
 - O cadastro não concede permissão de publicação automática.
 
@@ -184,7 +199,7 @@ O artista deverá fornecer links que permitam à administração verificar esses
 - A administração poderá registrar observações internas e solicitar correção/reenvio, quando essa opção for habilitada.
 - A avaliação administrativa acontece **apenas no cadastro do artista**. Não há aprovação individual por música.
 
-**Estado atual:** não há fluxo administrativo de gestão/análise. Existe apenas painel admin de visão geral somente leitura (contagens), sem ações de aprovação/rejeição. A implementação do fluxo faz parte do Roadmap aprovado.
+**Estado atual:** aprovação/rejeição ainda não têm fluxo administrativo. O painel oferece visão geral somente leitura e gerenciamento de convites do beta; a implementação da análise faz parte do Roadmap aprovado.
 
 #### 5.10.6 Painel do artista aprovado
 
@@ -211,7 +226,7 @@ Após o envio, a música deverá ficar **disponível publicamente** no catálogo
   - selecionar os destaques do carrossel da página inicial;
   - revisar denúncias, corrigir informações e remover conteúdos que violem as regras (ex.: uso de IA, direitos autorais, links inválidos ou conteúdo fora do foco geek).
 
-**Estado atual:** as ações descritas acima ainda dependem do painel do artista e das ferramentas administrativas, que não estão implementados.
+**Estado atual:** as ações descritas acima ainda dependem do painel do artista e das ferramentas de aprovação/moderação, que não estão implementados. O gerenciamento de convites do beta já está disponível.
 
 ## 6. Regras do produto
 
@@ -222,7 +237,7 @@ Após o envio, a música deverá ficar **disponível publicamente** no catálogo
 5. A divulgação de shows deve utilizar informações verificáveis e links oficiais quando disponíveis.
 6. O cadastro de conteúdo deve manter informações organizadas para facilitar a pesquisa e a navegação.
 7. A plataforma não deve disponibilizar conteúdo protegido por direitos autorais sem a devida autorização.
-8. Quando houver ferramentas administrativas de gestão, a administração poderá cadastrar e revisar músicas, artistas, lançamentos e eventos; hoje existe apenas painel admin de visão geral (somente leitura), sem ações de gestão.
+8. Quando houver ferramentas administrativas de gestão, a administração poderá cadastrar e revisar músicas, artistas, lançamentos e eventos; hoje o painel de visão geral é somente leitura e a única ação de gestão disponível é administrar convites do beta.
 9. Artistas não aprovados não podem publicar conteúdo no Geek Music.
 10. Após a aprovação do artista, suas músicas podem ser publicadas diretamente pelo painel, sem aprovação administrativa individual por música.
 11. A seleção dos destaques do carrossel da página inicial é responsabilidade da administração.
@@ -230,6 +245,11 @@ Após o envio, a música deverá ficar **disponível publicamente** no catálogo
 13. A aprovação de artista exige os dois critérios obrigatórios: pelo menos uma música com 10 mil visualizações e canal no YouTube com pelo menos 5 mil inscritos, comprováveis por links.
 14. Em caso de rejeição do cadastro de artista, o artista deve receber o motivo da decisão.
 15. A administração pode remover ou ocultar conteúdos publicados que violem as regras (uso de IA, direitos autorais, links inválidos ou fora do foco geek).
+16. Convites do beta são individuais, associados ao e-mail e válidos por sete dias; apenas um fica ativo por e-mail e cada convite pode ser utilizado uma vez.
+17. A administração pode revogar convite não utilizado e emitir outro após expiração ou revogação; não se cria convite duplicado enquanto houver um ativo.
+18. O resgate exige conta ativa, login, e-mail verificado correspondente e POST explícito com CSRF. GET não consome convite.
+19. Utilizar convite converte conta comum ou reutiliza conta/perfil artista, mantendo aprovação atual; conta admin não pode ser convertida.
+20. Convite utilizado habilita somente elegibilidade futura para solicitação de aprovação; não aprova artista nem habilita publicação.
 
 ## 7. Primeira versão (MVP)
 
@@ -246,13 +266,14 @@ O MVP demonstra a proposta central do produto sem tentar implementar todos os re
 - Destaques e seções da Home com fonte independente por bloco (banco ou conteúdo demonstrativo original);
 - Links para ouvir músicas em plataformas externas;
 - Cadastro real de usuário comum e artista;
+- Convites individuais para o beta de artistas, com resgate e elegibilidade controlados no servidor;
 - Login real, sessões, CSRF e logout protegido;
 - Minha Conta com dados reais e separação entre usuário comum e artista.
 
 ### Implementado parcialmente
 
-- Exibição de perfil artístico, gêneros, links, solicitação e músicas próprias em Minha Conta;
-- Fluxo de aprovação: status consultável, mas sem envio de solicitação nem análise administrativa;
+- Exibição de perfil artístico, gêneros, links, elegibilidade para solicitação e músicas próprias em Minha Conta;
+- Fluxo de aprovação: convite pode habilitar elegibilidade, mas ainda não há envio de solicitação nem análise administrativa;
 - Separação de ambiente: o fallback está no código, mas ainda pode aparecer fora do desenvolvimento.
 
 ### Planejado para etapas futuras

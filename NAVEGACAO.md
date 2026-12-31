@@ -3,16 +3,17 @@
 Documento de navegação e telas do Geek Music.
 Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 
-**Escopo deste documento:** rotas públicas, rotas de conta, campos, botões, mensagens e estados de interface. Favoritos, ranking automático, player integrado, fluxo administrativo de gestão, envio de solicitação de aprovação e publicação de músicas pelo artista **não** estão implementados. Existe apenas um **painel admin de visão geral (somente leitura)** protegido por perfil.
+**Escopo deste documento:** rotas públicas, rotas de conta, campos, botões, mensagens e estados de interface. Favoritos, ranking automático, player integrado, solicitação de aprovação e publicação de músicas pelo artista **não** estão implementados. O painel admin inclui gerenciamento de convites, mas ainda não administra solicitações de aprovação/moderação.
 
 **Estado acadêmico e direção aprovada de pré-lançamento:**
 
-- **Implementadas:** Home, catálogo, detalhe da música, diretório de artistas, perfil do artista, lançamentos/novos artistas, eventos, cadastro, login, logout, Minha Conta e painel administrativo (visão geral somente leitura).
+- **Implementadas:** Home, catálogo, detalhe da música, diretório de artistas, perfil do artista, lançamentos/novos artistas, eventos, cadastro, login, logout, Minha Conta, visão geral administrativa e gerenciamento de convites do beta.
 - **Dados públicos:** páginas de músicas, artistas e lançamentos consultam o banco em modo somente leitura e usam fallback demonstrativo independente por seção; eventos continuam demonstrativos porque não há tabela no schema.
 - **Dados de conta:** MySQL/PDO em cadastro, login, autenticação e Minha Conta.
 - **Verificação de e-mail:** token único de 24 horas, confirmação POST/CSRF e simulador de desenvolvimento. Não bloqueia login e não há entrega real configurada.
-- **Parcial:** ações de edição de perfil, publicação, edição/exclusão de músicas e envio de solicitação estão desabilitadas; o painel admin existe, mas **sem ações administrativas** (aprovação/moderação/publicação/edição).
-- **Direção aprovada, ainda não implementada:** beta fechado com artistas convidados; dados demonstrativos somente no desenvolvimento; artistas aprovados publicam diretamente e a administração modera; eventos são inseridos manualmente com fontes verificadas. Cadastro público aguarda segurança e privacidade.
+- **Convites de artista:** individuais e vinculados ao e-mail, sete dias, uso único; o resgate exige login, e-mail verificado correspondente e confirmação POST/CSRF. O convite habilita elegibilidade, não aprovação ou publicação. Migration aplicada ao banco local após backup/restauração.
+- **Parcial:** ações de edição de perfil, publicação, edição/exclusão de músicas e envio de solicitação estão desabilitadas; aprovação/moderação continuam futuras. O painel inclui apenas a gestão de convites como operação administrativa.
+- **Direção aprovada:** beta fechado com artistas convidados; convites individuais estão implementados. Dados demonstrativos somente no desenvolvimento, publicação direta por artistas aprovados/moderação e eventos manuais ainda exigem outras etapas. Cadastro público aguarda segurança e privacidade.
 - A implementação atual ainda não separa ambientes e pode exibir fallback demonstrativo quando não há dados públicos. O estado desejado para produção está descrito em `ROADMAP.md`.
 
 ---
@@ -34,6 +35,8 @@ Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 | 11 | Minha Conta | `pages/minha-conta.php` | Implementada (ações parciais) | Header (“Minha conta”) / redirect do login | Exibir dados reais e separar usuário comum/artista |
 | 12 | Painel admin (visão geral) | `pages/admin/index.php` | Implementada (somente leitura) | Header (ícone admin) / redirect do login admin | Exibir resumo administrativo real sem ações de gestão |
 | 13 | Confirmar e-mail | `pages/verificar-email.php#token=...` | Implementada | Link enviado pelo simulador local | Confirmar o endereço com POST/CSRF; o fragmento não é enviado na requisição GET |
+| 14 | Gerenciar convites | `pages/admin/convites-artista.php` | Implementada | Menu do painel admin | Criar, copiar, simular envio, consultar e revogar convites |
+| 15 | Resgatar convite | `pages/convite-artista.php#token=...` | Implementada | Link individual de convite | Preparar sem consumir por GET; após login e verificação, confirmar utilização por POST/CSRF |
 
 ---
 
@@ -87,7 +90,7 @@ Validações no servidor:
 - e-mail duplicado é recusado;
 - CSRF inválido é recusado.
 
-Conta criada com `status_conta = ativo`. Para artistas, é criado perfil com `status_aprovacao = nao_solicitado`, sem solicitação enviada e sem permissão de publicação.
+Conta criada com `status_conta = ativo`. Para artistas, é criado perfil com `status_aprovacao = nao_solicitado`, sem solicitação enviada e sem permissão de publicação. Cadastro como artista sem convite continua permitido, mas não libera elegibilidade para solicitar aprovação no beta.
 
 A página de cadastro está disponível no código acadêmico; a abertura do cadastro público aguarda a implementação e validação dos requisitos essenciais de segurança e privacidade.
 
@@ -111,6 +114,7 @@ Após cadastro, a mensagem é gravada no simulador local quando o ambiente está
 - Cards “Em breve”: Favoritos e Configurações (P2).
 - Correção/retificação e exclusão de dados pessoais, além do atendimento aos direitos dos titulares, são requisitos P0 pré-cadastro público; procedimentos e revisão jurídica ainda precisam ser definidos.
 - O status de verificação é mostrado em Minha Conta; contas pendentes podem pedir reenvio protegido por CSRF e rate limit.
+- Artistas sem convite utilizado veem que ainda não podem solicitar aprovação; artistas com convite utilizado, conta ativa e e-mail correspondente verificado veem a elegibilidade. O formulário de solicitação segue futuro.
 
 ### 3.4 Verificação de e-mail
 
@@ -131,14 +135,24 @@ Após cadastro, a mensagem é gravada no simulador local quando o ambiente está
 
 Logout é feito por formulário POST com token CSRF próprio.
 
-### 3.5 Painel administrativo (somente leitura)
+### 3.5 Convites individuais para artistas
+
+- Admin cria convite para e-mail validado. Há um convite ativo por e-mail; validade de sete dias, uso único e limite técnico de 20 criações por admin/hora.
+- Admin pode copiar o link recém-gerado e, somente em desenvolvimento, registrar a mensagem no simulador. O token puro aparece uma vez na resposta e no arquivo privado simulado, nunca no banco.
+- Revogação é POST/CSRF e somente para convite não utilizado. Após expiração ou revogação, o admin pode emitir outro; a expiração é liberada sob demanda, sem tarefa agendada.
+- O fragmento não é enviado no GET. A página usa JavaScript local, CSP sem scripts de terceiros, `no-referrer` e `no-store`.
+- Preparação do resgate exige POST/CSRF e guarda somente o hash temporariamente na sessão do servidor. Login e verificação podem ocorrer antes da confirmação explícita.
+- E-mail da conta precisa corresponder ao destinatário e estar verificado. A conversão comum→artista, criação/reuso do perfil e consumo ocorrem numa transação. Admin nunca é convertido.
+- Perfil novo inicia `nao_solicitado`; perfil existente não é sobrescrito. Convite utilizado não aprova nem concede publicação.
+
+### 3.6 Painel administrativo
 
 - Acesso exclusivo para `tipo_conta = admin` autenticado e ativo (revalidação no banco).
 - Mostra identificação do admin, atalho para Minha Conta e logout por POST+CSRF.
 - Cards de totais reais: usuários (`usuarios`), artistas (`perfis_artistas`) e músicas (`musicas`).
 - Eventos: exibidos como **Indisponível** porque não há tabela de eventos no schema atual; a página pública de eventos usa dados fictícios.
 - A direção aprovada prevê publicação manual pela administração com fontes verificadas; esse fluxo está planejado, não implementado.
-- Não há botões/ações de CRUD, aprovação, moderação, publicação ou gerenciamento.
+- O painel principal continua somente leitura. Gerenciamento de convites está em `pages/admin/convites-artista.php`; aprovação, moderação, publicação e gerenciamento de usuários continuam indisponíveis.
 
 ---
 

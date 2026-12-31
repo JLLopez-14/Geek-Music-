@@ -41,16 +41,18 @@ O produto está descrito em PRODUCT.md; o plano técnico está em PLANO.md e a e
 - **Páginas públicas integradas ao banco (somente leitura):** Home, catálogo/detalhe de músicas, diretório/perfil de artistas e lançamentos/novos artistas. Cada seção escolhe banco ou fallback demonstrativo independentemente, somente por ausência de conteúdo público elegível.
 - `pages/dados-musicas.php` e `pages/dados-artistas.php` são as fontes canônicas do fallback; links demonstrativos usam `origem=demo` para preservar a origem e os relacionamentos/IDs.
 - `pages/eventos.php` e eventos da Home continuam demonstrativos; não existe tabela de eventos no schema.
-- **Direção aprovada, ainda não implementada:** beta fechado com artistas convidados; dados demonstrativos somente no desenvolvimento; artistas aprovados publicam diretamente e a administração modera; eventos são publicados manualmente com fontes verificadas.
+- **Direção aprovada:** beta fechado com artistas convidados; convites individuais estão implementados. Dados demonstrativos somente no desenvolvimento, publicação por artistas aprovados/moderação administrativa e eventos manuais ainda exigem outras etapas.
 - O código atual ainda pode exibir fallback demonstrativo em qualquer ambiente. A separação desenvolvimento/produção é requisito planejado, não presumir que já existe.
 - Cadastro público permanece presente no código acadêmico, mas sua disponibilização pública está aprovada somente depois dos requisitos essenciais de segurança e privacidade.
-- **Implementadas com banco de dados:** `pages/cadastro.php`, `pages/login.php`, `pages/logout.php`, `pages/minha-conta.php`, `pages/admin/index.php` (painel admin somente leitura, protegido por perfil).
+- **Implementadas com banco de dados:** `pages/cadastro.php`, `pages/login.php`, `pages/logout.php`, `pages/minha-conta.php`, `pages/admin/index.php` e `pages/admin/convites-artista.php` (gestão de convites protegida por perfil).
+- Convites individuais para artistas estão implementados: e-mail vinculado, validade de sete dias, uso único, resgate explícito por POST/CSRF e conversão transacional. Convite não concede aprovação ou publicação.
 - Verificação de e-mail implementada para cadastro e Minha Conta: token hashado de uso único, validade de 24 horas e reenvio com rotação. **Login continua permitido antes da confirmação**, conforme escopo da Missão 03.4.1.
 - O transporte de e-mail disponível nesta missão é simulado e só grava mensagens fora da raiz pública quando `GEEK_MUSIC_ENV=development`; não existe envio real configurado.
+- Convites individuais para artistas estão implementados. `sql/migrations/20261230_002_artist_invitations.sql` foi aplicada ao `geek_music` local após backup/restauração validados; outros ambientes exigem seu próprio procedimento autorizado de backup/migração.
 - `pages/minha-conta.php` é um dashboard de consulta com dados reais: separa usuário comum/artista e exibe perfil, gêneros, links, solicitação de aprovação e músicas próprias do artista.
 - Edição estética de perfil está desabilitada (P2); publicação/gerenciamento de músicas e fluxo de aprovação/moderação aprovados ainda não estão implementados (P0 para o beta).
 - Correção/retificação e exclusão de dados pessoais e atendimento aos direitos dos titulares são P0 antes da abertura do cadastro público; procedimentos dependem de aprovação e revisão jurídica.
-- Painel admin (`pages/admin/index.php`) existe como visão geral **somente leitura** (contagens reais de usuários/artistas/músicas; eventos indisponíveis por falta de tabela). **Não há ações administrativas** (aprovação, moderação, publicação, edição/exclusão) implementadas.
+- Painel admin (`pages/admin/index.php`) é visão geral **somente leitura**; `pages/admin/convites-artista.php` gerencia convites. Aprovação, moderação, publicação e edição/exclusão de usuários ainda não estão implementadas.
 - Favoritos e configurações não essenciais aparecem como “Em breve” (P2); não há player interno, nem contagem de reproduções/ranking automático.
 - A integração pública é somente leitura: músicas exigem publicação, artista aprovado e conta ativa; artistas exigem aprovação e conta ativa. Falha de conexão/SQL não deve acionar fallback.
 - Os critérios aprovados de artista permanecem cumulativos: uma música com pelo menos 10.000 visualizações e canal do YouTube com pelo menos 5.000 inscritos; músicas produzidas com IA não são aceitas. Não acrescentar critérios sem aprovação.
@@ -83,7 +85,7 @@ O produto está descrito em PRODUCT.md; o plano técnico está em PLANO.md e a e
 - Nomes de tabelas/colunas em minúsculas e descritivos (ex.: `artistas`, `musica_id`, `usuario_id`).
 - Chaves primárias e estrangeiras definidas no schema.
 - Guardar alterações de estrutura no SQL, não apenas no phpMyAdmin.
-- Tabela de usuários prevê `comum`, `artista` e `admin`; **não existe cadastro público de admin**. O admin padrão local é criado de forma idempotente por `scripts/create_admin_user.php` (senha via variável de ambiente, apenas hash no banco, sem credencial hardcoded). O controle de acesso atual protege somente o painel admin.
+- Tabela de usuários prevê `comum`, `artista` e `admin`; **não existe cadastro público de admin**. O admin padrão local é criado de forma idempotente por `scripts/create_admin_user.php` (senha via variável de ambiente, apenas hash no banco, sem credencial hardcoded). O controle de acesso protege o painel e a área de convites.
 - Perfil de artista começa com `status_aprovacao = nao_solicitado` e não concede publicação automática.
 - Regras de aprovação: uma música com 10 mil visualizações **e** canal no YouTube com 5 mil inscritos, simultaneamente.
 - Músicas produzidas com IA não são aceitas.
@@ -143,9 +145,11 @@ Como não há suíte automatizada nesta fase, usar este checklist manual.
 - **Login (`pages/login.php`):** entrar com conta ativa; conta bloqueada/excluída não entra; usuário já autenticado é redirecionado para Minha Conta (comum/artista) ou para `pages/admin/index.php` (admin).
 - **Verificação de e-mail:** cadastro gera mensagem simulada em desenvolvimento; abrir o link, confirmar por POST/CSRF, rejeitar token expirado/reutilizado e testar reenvio. Conta não verificada ainda consegue fazer login.
 - Confirmar no navegador que `pages/verificar-email.php` não carrega JavaScript de terceiros, remove o fragmento e não persiste o token no armazenamento do navegador.
+- **Convites de artista:** testar em banco isolado admin/CSRF, unicidade de convite ativo, expiração/revogação/reemissão, resgate após login e e-mail correspondente verificado, conversão/perfil e rollback. Fazer backup/restauração e obter autorização antes de migrar qualquer outro ambiente.
 - **Minha Conta (`pages/minha-conta.php`):** dados reais por tipo de conta; perfil/gêneros/links/solicitação/músicas do artista; ações desabilitadas; logout por POST.
 - **Logout (pages/logout.php):** GET não encerra sessão; POST sem CSRF é recusado; POST válido retorna a login.php?logout=1.
 - **Admin (pages/admin/index.php):** visitante/sem sessão é redirecionado para login; comum/artista autenticado recebe 403 e é redirecionado para Minha Conta; admin ativo vê painel somente leitura com contagens reais.
+- **Convites (`pages/admin/convites-artista.php`, `pages/convite-artista.php`):** testar criação/revogação/reemissão, concorrência por e-mail, token apenas em hash, resgate após login e e-mail verificado, perfil reutilizado e rollback.
 - **Links externos:** abrem em nova aba e usam `rel="noopener noreferrer"`.
 
 ### 4.4 Segurança básica (verificação rápida)

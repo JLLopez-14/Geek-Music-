@@ -55,7 +55,7 @@ include __DIR__ . '/../../includes/header.php';
                 </nav>
                 <p class="eyebrow">Área administrativa</p>
                 <h1 class="page-title" id="titulo-admin">Painel administrativo</h1>
-                <p class="page-description">Visão geral da plataforma. Ações de gerenciamento serão liberadas em etapas futuras.</p>
+                <p class="page-description">Visão geral da plataforma e ferramentas administrativas disponíveis no beta.</p>
             </div>
         </section>
 
@@ -104,6 +104,11 @@ include __DIR__ . '/../../includes/header.php';
                                             <span>Artistas</span>
                                             <span class="badge gm-badge gm-badge--neutral">Em breve</span>
                                         </span>
+                                    </li>
+                                    <li>
+                                        <a class="gm-menu-link" href="convites-artista.php">
+                                            <span>Convites para artistas</span>
+                                        </a>
                                     </li>
                                     <li>
                                         <span class="gm-menu-link" aria-disabled="true" title="Disponível em breve">
@@ -190,12 +195,12 @@ include __DIR__ . '/../../includes/header.php';
                                     <div>
                                         <p class="eyebrow">Próximas etapas</p>
                                         <h3 class="gm-card-title">Módulos administrativos</h3>
-                                        <p class="gm-card-description">Os itens abaixo estão planejados, mas ainda não foram implementados nesta etapa.</p>
+                                        <p class="gm-card-description">Os módulos de gestão de perfis, aprovação e publicação permanecem planejados.</p>
                                     </div>
                                 </div>
                                 <div class="gm-empty-state">
-                                    <p class="gm-empty-title">Nenhuma ação administrativa disponível ainda</p>
-                                    <p class="gm-empty-text">Gerenciamento de usuários, aprovação de artistas, publicação de músicas, moderação e gerenciamento de eventos serão tratados em etapas futuras.</p>
+                                    <p class="gm-empty-title">Convites individuais disponíveis</p>
+                                    <p class="gm-empty-text">Gerencie convites para o beta fechado. Solicitações, avaliação administrativa, publicação e moderação continuam indisponíveis.</p>
                                 </div>
                             </div>
                         </div>

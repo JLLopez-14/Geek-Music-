@@ -296,7 +296,7 @@ include __DIR__ . '/../includes/header.php';
                 </nav>
                 <p class="eyebrow">Conta</p>
                 <h1 class="page-title" id="titulo-cadastro">Criar conta no Geek Music</h1>
-                <p class="page-description">Crie sua conta para acompanhar novidades da plataforma. Se você demonstrar interesse em ser artista, sua solicitação ficará sujeita à aprovação administrativa em uma etapa futura.</p>
+                <p class="page-description">Crie sua conta para acompanhar novidades da plataforma. O cadastro como artista continua disponível; durante o beta, um convite utilizado será necessário para solicitar aprovação.</p>
             </div>
         </section>
 
@@ -338,7 +338,7 @@ include __DIR__ . '/../includes/header.php';
 
                         <fieldset class="auth-field auth-choice"<?php echo gm_campo_invalido($erros, 'artista'); ?>>
                             <legend class="auth-label">Você é artista? <span class="auth-required" aria-hidden="true">*</span><span class="sr-only"> (obrigatório)</span></legend>
-                            <p class="auth-hint">Selecionar "Sim" registra apenas seu interesse. A aprovação de artista é manual e depende dos critérios da plataforma.</p>
+                            <p class="auth-hint">Selecionar "Sim" cria um perfil inicial. Sem convite utilizado, você não poderá solicitar aprovação durante o beta.</p>
                             <div class="auth-choice-options">
                                 <label class="auth-choice-option">
                                     <input type="radio" name="artista" value="sim" data-auth-choice required<?php echo $valores['artista'] === 'sim' ? ' checked' : ''; ?>>

@@ -9,6 +9,7 @@ Plano oficial de pré-lançamento baseado na versão acadêmica `v0.1.0-academic
 - Artistas aprovados publicam músicas diretamente, sem aprovação administrativa individual da música. A administração é responsável pela moderação.
 - Cadastro público de usuários somente após implementar e validar os requisitos essenciais de segurança e privacidade.
 - A verificação de e-mail da Missão 03.4.1 está implementada com transporte simulado de desenvolvimento; não bloqueia o login nesta etapa e ainda não há entrega real de e-mail.
+- Convites individuais para artistas da Missão 03.4.2 estão implementados e utilizáveis no beta fechado; a migration foi aplicada ao banco local após backup/restauração validados.
 - Critérios de aprovação mantidos: pelo menos uma música com **10.000 visualizações** e canal no YouTube com **5.000 inscritos**, ambos obrigatórios. Músicas produzidas com IA não são aceitas.
 - Eventos publicados manualmente pela administração, com informações e fontes verificadas.
 - Contratação de hospedagem e outros investimentos somente após a conclusão dos requisitos essenciais.
@@ -33,8 +34,16 @@ Segurança e privacidade são transversais: cada etapa revisa dados, permissões
 ### 2. Sistema de aprovação de artistas — P0
 
 - **Objetivo:** implementar solicitação e análise para artistas convidados, preservando os critérios aprovados e a regra sobre IA.
-- **Dependências:** decisões pendentes sobre convites, transições de status e tratamento de rejeições; requisitos P0 de segurança e privacidade antes do beta.
+- **Dependências:** convites individuais implementados; definir apenas transições ainda não aprovadas e tratamento/comunicação de rejeições; requisitos P0 de segurança e privacidade antes do beta.
 - **Conclusão:** atores autorizados registram/analisam solicitações; o sistema verifica os dois critérios cumulativos aprovados; nenhuma conta publica antes de estar aprovada.
+
+#### Convites individuais — Missão 03.4.2 — concluída
+
+- **Estado:** implementados e testados em MariaDB 10.4.32. Migration `20261230_002_artist_invitations.sql` aplicada ao banco local `geek_music` após validação do backup/restauração.
+- Convites são associados a e-mail, expiram em sete dias, têm uso único e no máximo um fica ativo por e-mail. Admin pode revogar e reemitir após expiração/revogação.
+- Resgate exige login, conta ativa, e-mail verificado correspondente e confirmação POST/CSRF. Conta comum é convertida em artista na mesma transação; perfil novo fica `nao_solicitado`.
+- Uso do convite habilita somente elegibilidade futura; não aprova perfil nem permite publicar. Cadastro de artista sem convite continua aceito, sem elegibilidade para solicitar aprovação.
+- Token puro não é persistido no banco; simulador de e-mail continua apenas em desenvolvimento.
 
 ### 3. Publicação e gerenciamento de músicas — P0
 
@@ -83,7 +92,7 @@ Segurança e privacidade são transversais: cada etapa revisa dados, permissões
 ### 10. Beta fechado — P0
 
 - **Objetivo:** validar a plataforma com artistas convidados antes da abertura pública.
-- **Dependências:** etapas P0 necessárias, conteúdo autorizado e decisões aprovadas para convites.
+- **Dependências:** etapas P0 necessárias, conteúdo autorizado e convites individuais implementados.
 - **Conclusão:** convidados completam os fluxos liberados; demo não aparece; problemas de segurança, privacidade, publicação e moderação são tratados conforme critérios aprovados.
 
 ### 11. Abertura ao público — P0
@@ -100,7 +109,6 @@ Segurança e privacidade são transversais: cada etapa revisa dados, permissões
 
 ## Decisões ainda pendentes
 
-- Como artistas serão convidados, quem poderá convidar e como convites serão revogados.
 - Transições do fluxo de aprovação e tratamento/comunicação de rejeições, reenvios e revisões.
 - Procedimentos de moderação após publicação, incluindo responsáveis, registro, denúncias e comunicação.
 - Como registrar e verificar a declaração sobre IA e a comprovação dos critérios já aprovados.

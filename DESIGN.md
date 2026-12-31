@@ -194,7 +194,7 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - Inputs com `.auth-input`, labels `.auth-label`, dicas `.auth-hint`, erros por campo `.auth-field-error` e mensagem geral `.auth-message--info|--erro`.
 - Botão de alternar visibilidade da senha (`.auth-password-toggle`) é progressivamente exibido pelo JS quando disponível.
 - O formulário é real: CSRF, validação no servidor, `password_hash()` e banco. Não faz login automático; a mensagem orienta a entrar pelo login.
-- A opção de artista registra interesse com `status_aprovacao = nao_solicitado`; não há campos de comprovação nem declaração de IA neste formulário.
+- A opção de artista cria perfil com `status_aprovacao = nao_solicitado`. Cadastro sem convite continua permitido, mas sem convite utilizado não há elegibilidade para solicitar aprovação no beta.
 
 ### 5.9 Login (`pages/login.php`) — Implementada
 
@@ -238,6 +238,23 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - Eventos: card/status “Indisponível” + nota explicando ausência de tabela de eventos no schema atual (eventos públicos são fictícios).
 - Sem botões/ações de CRUD, aprovação, publicação, moderação ou edição. Visual dark red/black/white alinhado ao `DESIGN.md` e FlyonUI 2.4.1.
 - Responsivo: grid 4/2/1 colunas; ações e hero empilham em 360px.
+
+### 5.14 Administração de convites (`pages/admin/convites-artista.php`)
+
+- Área adicional ao painel somente leitura, protegida por `geek_music_require_admin()` e POST/CSRF em criação e revogação.
+- Formulário associa convite a um e-mail; listagem paginada mostra destinatário, responsável, datas e estados Ativo/Utilizado/Expirado/Revogado.
+- Link recém-gerado aparece uma única vez na resposta, com botão de cópia local. Nenhum token puro é salvo para reconsulta.
+- Simulador opcional só registra mensagem em desenvolvimento; fora desse ambiente, o admin ainda pode copiar e entregar o link manualmente.
+- A área usa CSP com scripts locais somente e `Cache-Control: no-store`; não carrega JavaScript FlyonUI externo enquanto o link secreto está visível.
+
+### 5.15 Resgate de convite (`pages/convite-artista.php`)
+
+- Link usa fragmento `#token=...`; GET não altera o convite. Script local remove fragmento/query e transfere o token apenas por POST/CSRF para preparar contexto.
+- A sessão guarda somente o hash do token por até 30 minutos, permitindo login e verificação de e-mail antes da confirmação explícita.
+- Resgate exige conta ativa, e-mail verificado correspondente e confirmação POST/CSRF; token é consumido uma única vez.
+- Conversão de conta comum, criação/reuso do perfil e consumo ocorrem na mesma transação. Perfil novo fica `nao_solicitado`; estado existente nunca é sobrescrito.
+- Após conversão, o ID da sessão é regenerado e o tipo autenticado é atualizado; o contexto armazena somente o hash por até 30 minutos.
+- CSP permite scripts somente da origem local; `Referrer-Policy: no-referrer` e `Cache-Control: no-store, private` protegem a página.
 
 ### Pendência técnica observada — FlyonUI na Home
 

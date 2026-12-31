@@ -26,7 +26,9 @@ function gm_aria_current(string $pagina, string $paginaAtual): string
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.css">
     <link rel="stylesheet" href="<?php echo htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8'); ?>assets/css/style.css">
     <?php if ($paginaAtual === 'verificar-email'): ?>
-        <script src="../assets/js/email-verification.js" defer></script>
+        <script src="<?php echo htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8'); ?>assets/js/email-verification.js" defer></script>
+    <?php elseif (in_array($paginaAtual, ['convite-artista', 'admin-convites-artista'], true)): ?>
+        <script src="<?php echo htmlspecialchars($baseUrl, ENT_QUOTES, 'UTF-8'); ?>assets/js/artist-invitation.js" defer></script>
     <?php endif; ?>
 </head>
 <body>
