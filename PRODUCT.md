@@ -15,6 +15,7 @@ Legenda usada neste documento: **Implementado** (existe e funciona no estado atu
 | Home, catálogo, detalhe da música, diretório de artistas, perfil do artista e lançamentos/novos artistas | **Implementado** com consultas somente leitura; fallback demo ainda não está restrito por ambiente |
 | Eventos | **Demonstrativo**; não há tabela no schema. Publicação manual verificada está aprovada, mas não implementada |
 | Cadastro, login, sessão, CSRF, logout e validação de contas | **Implementado no código acadêmico**; cadastro público aguarda os requisitos essenciais de segurança e privacidade |
+| Verificação de e-mail | **Implementada para desenvolvimento**, com token de 24 horas e simulador local; login continua permitido e entrega real não está configurada |
 | Minha Conta com dados reais do banco, separação usuário comum/artista e exibição de perfil, gêneros, links, solicitação e músicas próprias para artistas | **Implementado** como dashboard de consulta |
 | Painel admin em `/pages/admin/index.php` protegido por `tipo_conta = admin`, com contagens reais (usuários/artistas/músicas) e eventos indisponíveis por falta de tabela | **Implementado** como visão geral somente leitura (sem ações administrativas) |
 | Correção/retificação e exclusão de dados pessoais; atendimento aos direitos dos titulares | **P0 antes da abertura do cadastro público**; procedimentos e revisão jurídica pendentes |
@@ -117,12 +118,13 @@ A área de usuários usa MySQL, PDO e prepared statements:
 - **Sessão:** usada para autenticação e proteção CSRF, com regeneração de ID no login.
 - **CSRF:** tokens por formulário em cadastro, login e logout.
 - **Logout:** aceito apenas por POST com token CSRF válido.
+- **Verificação de e-mail:** token hashado de uso único, validade de 24 horas, reenvio com invalidação do anterior e proteção contra abuso; confirmação é POST com CSRF. O transporte é simulado somente em desenvolvimento. Contas não verificadas continuam podendo fazer login.
 - **Minha Conta:** dashboard protegido, com revalidação da conta ativa no banco e dados reais do usuário.
 - **Painel admin:** `pages/admin/index.php` protegido por `geek_music_require_admin()` (sessão + conta ativa no banco + perfil `admin`), somente leitura, com contagens reais de usuários/artistas/músicas; eventos indisponíveis por ausência de tabela no schema atual.
 - **Redirecionamento por perfil:** login/usuário já autenticado admin vai para o painel admin; comum/artista vai para Minha Conta.
 - **Header:** alterna entre “Entrar” (visitante) e “Minha conta” (autenticado); admin autenticado também vê atalho para o painel admin.
 
-O cadastro existe no código atual, mas sua disponibilização pública está aprovada somente após implementar e validar os requisitos essenciais de segurança e privacidade. O beta inicial será fechado com artistas convidados.
+O cadastro existe no código atual, mas sua disponibilização pública está aprovada somente após implementar e validar os requisitos essenciais de segurança e privacidade. O beta inicial será fechado com artistas convidados. A confirmação de e-mail está implementada para desenvolvimento, sem envio real e sem bloquear login nesta etapa.
 
 Como parte desses requisitos P0, correção/retificação de dados pessoais, exclusão de conta e atendimento aos direitos dos titulares devem estar disponíveis antes da abertura do cadastro público. Procedimentos e aplicação dependem de aprovação e revisão jurídica adequada, inclusive quanto a dados de menores.
 
@@ -131,7 +133,7 @@ Tipos de conta:
 - **Usuário comum:** conta padrão para explorar a plataforma e acompanhar seus dados.
 - **Artista:** conta voltada ao perfil artístico e ao futuro fluxo de solicitação/publicação, sujeita às regras de aprovação da seção 5.10.
 
-Não há cadastro público de administrador. O admin padrão local é criado de forma idempotente pelo script `scripts/create_admin_user.php` (senha via variável de ambiente local; apenas hash no banco; sem credencial hardcoded). O controle de acesso administrativo implementado é centralizado em `includes/auth.php` (`geek_music_require_admin()`), protegendo apenas o painel admin somente leitura. Recuperação de senha e verificação de e-mail são funcionalidades futuras.
+Não há cadastro público de administrador. O admin padrão local é criado de forma idempotente pelo script `scripts/create_admin_user.php` (senha via variável de ambiente local; apenas hash no banco; sem credencial hardcoded). O controle de acesso administrativo implementado é centralizado em `includes/auth.php` (`geek_music_require_admin()`), protegendo apenas o painel admin somente leitura. Recuperação de senha permanece futura; verificação de e-mail está implementada com simulador local, mas entrega real é P0 antes da abertura do cadastro.
 
 ### 5.10 Cadastro, avaliação e aprovação de artistas — **Parcial (regras definidas; fluxo aprovado, ainda não implementado)**
 
@@ -256,7 +258,7 @@ O MVP demonstra a proposta central do produto sem tentar implementar todos os re
 ### Planejado para etapas futuras
 
 - P0: aprovação de artistas, publicação direta por artistas aprovados, moderação administrativa e separação de ambientes;
-- P0 antes da abertura do cadastro público: verificação de e-mail, recuperação de senha, proteção contra abuso, correção/retificação e exclusão de dados pessoais e atendimento aos direitos dos titulares; procedimentos sujeitos à revisão jurídica;
+- P0 antes da abertura do cadastro público: entrega real de verificação de e-mail, recuperação de senha, proteção contra abuso, correção/retificação e exclusão de dados pessoais e atendimento aos direitos dos titulares; procedimentos sujeitos à revisão jurídica;
 - P1: publicação manual de eventos verificados pela administração;
 - P2: edição estética de perfil, favoritos e configurações não essenciais;
 - P3: ranking automático, recomendações personalizadas e outras expansões não aprovadas;

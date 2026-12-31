@@ -1,5 +1,5 @@
--- Geek Music - Schema MySQL/MariaDB (ETAPA 2 - estrutura inicial)
--- Objetivo: criar a estrutura base do banco sem integrar as páginas existentes.
+-- Geek Music - Schema MySQL/MariaDB para novas instalações.
+-- Alterações de bancos existentes são versionadas em sql/migrations/.
 -- Banco recomendado: geek_music
 -- Charset: utf8mb4 / InnoDB
 --
@@ -33,11 +33,27 @@ CREATE TABLE IF NOT EXISTS `usuarios` (
   `tipo_conta` ENUM('comum', 'artista', 'admin') NOT NULL DEFAULT 'comum',
   `status_conta` ENUM('ativo', 'bloqueado', 'excluido') NOT NULL DEFAULT 'ativo',
   `email_verificado_em` DATETIME DEFAULT NULL,
+  `email_verificacao_token_hash` CHAR(64) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL,
+  `email_verificacao_token_expira_em` DATETIME DEFAULT NULL,
+  `email_verificacao_ultimo_envio_em` DATETIME DEFAULT NULL,
+  `email_verificacao_janela_em` DATETIME DEFAULT NULL,
+  `email_verificacao_envios_janela` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
   `criado_em` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   `atualizado_em` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_usuarios_email` (`email`),
+  UNIQUE KEY `uq_usuarios_email_verificacao_token` (`email_verificacao_token_hash`),
   KEY `ix_usuarios_tipo_status` (`tipo_conta`, `status_conta`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Controle de envios de verificação por IP (guarda somente HMAC, com retenção curta).
+CREATE TABLE IF NOT EXISTS `email_verificacao_rate_limits` (
+  `ip_hash` CHAR(64) CHARACTER SET ascii COLLATE ascii_bin NOT NULL,
+  `janela_inicio` DATETIME NOT NULL,
+  `envios` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+  `atualizado_em` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`ip_hash`),
+  KEY `ix_email_verificacao_rate_atualizado` (`atualizado_em`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------

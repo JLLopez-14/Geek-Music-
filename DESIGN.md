@@ -219,9 +219,18 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - Favoritos e Configurações aparecem como “Em breve”.
 - Mesmo perfil aprovado não publica músicas nesta etapa; botões “Editar perfil (em breve)” e “Adicionar música (em breve)” permanecem desabilitados.
 
+### 5.12 Verificação de e-mail (`pages/verificar-email.php`) — Implementada para desenvolvimento
+
+- Usa formulário de confirmação por POST/CSRF; o acesso GET ao link não consome o token.
+- Token hashado, de uso único e validade de 24 horas; reenvio invalida o anterior.
+- Minha Conta apresenta o estado e um controle de reenvio.
+- O transporte grava mensagens em arquivo fora da raiz pública somente no ambiente `development`; não há envio real. A verificação não bloqueia login nesta missão.
+- A página não carrega o JavaScript FlyonUI externo. CSP permite scripts somente da própria origem; um script local no `<head>` remove fragmento e query antes de preencher o campo POST em memória.
+- `Referrer-Policy: no-referrer` e `Cache-Control: no-store, private` são definidos na resposta. O token não é gravado em `localStorage` ou `sessionStorage`.
+
 ---
 
-### 5.12 Painel admin (`pages/admin/index.php`) — Implementada (somente leitura)
+### 5.13 Painel admin (`pages/admin/index.php`) — Implementada (somente leitura)
 
 - Página protegida por `geek_music_require_admin()` (sessão + conta ativa no banco + perfil admin).
 - Layout `.admin-shell` com hero (`.admin-hero`), barra de ações (Minha Conta + logout POST/CSRF), grid de cards de resumo (`.admin-summary-grid`) e bloco de observações.
@@ -229,6 +238,12 @@ Tokens de apoio também usados: `--shadow-1`, `--shadow-2`, `--glow-primary`, `-
 - Eventos: card/status “Indisponível” + nota explicando ausência de tabela de eventos no schema atual (eventos públicos são fictícios).
 - Sem botões/ações de CRUD, aprovação, publicação, moderação ou edição. Visual dark red/black/white alinhado ao `DESIGN.md` e FlyonUI 2.4.1.
 - Responsivo: grid 4/2/1 colunas; ações e hero empilham em 360px.
+
+### Pendência técnica observada — FlyonUI na Home
+
+- No navegador, `flyonui.js` 2.4.1 reportou três `TypeError` na linha 89 (`parentElement` e `classList` nulos).
+- O erro já era reproduzido antes do isolamento da página de confirmação e vem do script CDN; a Home continua carregando FlyonUI.
+- O carrossel local da Home avançou normalmente no teste. Investigar o impacto nos componentes FlyonUI separadamente; nenhuma correção foi feita nesta missão.
 
 ## 6. Responsividade (implementado)
 
@@ -261,7 +276,7 @@ Não desenhar como implementado:
 - A direção aprovada permitirá publicação direta por artistas aprovados, sem aprovação individual da música, com moderação administrativa; permanece planejada e não deve ser desenhada como ativa.
 - Beta fechado com artistas convidados; cadastro público somente após validar requisitos de segurança e privacidade.
 - Eventos serão administrados manualmente com fontes verificadas; a interface atual ainda contém dados e links demonstrativos.
-- Recuperação de senha, verificação de e-mail e proteção contra abuso (P0 antes da abertura do cadastro público).
+- Recuperação de senha e proteção contra abuso (P0 antes da abertura do cadastro público); entrega de e-mail real ainda não configurada.
 - Cadastro público permanece condicionado à validação de segurança e privacidade; beta inicial fechado com artistas convidados.
 - Permissões administrativas avançadas (admin padrão é criado por script local).
 - Compra de ingressos; links de eventos são placeholders.

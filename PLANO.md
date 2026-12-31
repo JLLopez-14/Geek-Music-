@@ -2,7 +2,7 @@
 
 Plano simples para um iniciante, com tarefas pequenas e verificáveis.
 
-**Estado acadêmico:** páginas públicas de música, artista e lançamento consultam o banco em modo somente leitura; eventos e os fallbacks ainda são demonstrativos. Cadastro/login e dashboard existem; aprovação, publicação e gestão administrativa não estão implementadas. A direção aprovada para pré-lançamento e as etapas planejadas estão em `ROADMAP.md`.
+**Estado acadêmico:** páginas públicas de música, artista e lançamento consultam o banco em modo somente leitura; eventos e os fallbacks ainda são demonstrativos. Cadastro/login, verificação de e-mail em desenvolvimento e dashboard existem; recuperação de senha, aprovação, publicação e gestão administrativa ainda não estão implementadas. A direção aprovada para pré-lançamento e as etapas planejadas estão em `ROADMAP.md`.
 
 ## 1) Estrutura de arquivos (estado atual)
 
@@ -18,6 +18,7 @@ geek-music/
 │   ├── artista.php                 # Perfil real ou demonstrativo, com músicas relacionadas
 │   ├── lancamentos.php             # Lançamentos e novos artistas (abas)
 │   ├── eventos.php                 # Shows e eventos
+│   ├── verificar-email.php         # Confirmação por POST/CSRF
 │   ├── dados-musicas.php           # Fonte canônica de fallback das músicas demonstrativas
 │   ├── dados-artistas.php          # Fonte canônica de fallback dos artistas demonstrativos
 │   ├── login.php                   # Login real (PDO + password_verify)
@@ -31,7 +32,9 @@ geek-music/
 │   ├── db.php                      # Conexão PDO (credenciais fora do Git)
 │   ├── catalogo-musicas.php        # Consultas públicas de músicas e lançamentos
 │   ├── catalogo-artistas.php       # Consultas públicas de artistas
-│   └── demo-conteudo.php           # Adaptadores e fallback dos dados demonstrativos
+│   ├── demo-conteudo.php           # Adaptadores e fallback dos dados demonstrativos
+│   ├── email-verification.php      # Tokens, consumo e rate limit
+│   └── email-transport.php         # Transporte simulado exclusivo de desenvolvimento
 ├── config/
 │   ├── database.example.php        # Modelo versionável, sem senha real
 │   └── database.local.php          # Configuração local, ignorada pelo Git
@@ -40,7 +43,13 @@ geek-music/
 │   ├── js/main.js                  # JavaScript simples
 │   └── images/logo-geek-music.webp # Logo oficial
 ├── sql/
-│   └── schema.sql                  # Estrutura MySQL/MariaDB (usuários, artistas, músicas etc.)
+│   ├── schema.sql                  # Estrutura MySQL/MariaDB para novas instalações
+│   └── migrations/                 # Migrações versionadas para bancos existentes
+│       └── 20261230_001_email_verification.sql
+├── scripts/
+│   ├── README-admin.md
+│   ├── README-email-verification.md
+│   └── create_admin_user.php
 ├── .gitignore                      # Protege configuração local e arquivos temporários
 ├── AGENTS.md
 ├── DESIGN.md
@@ -81,6 +90,7 @@ geek-music/
 - [x] Criar `config/database.example.php` com placeholders e sem senha real.
 - [x] Criar `config/database.local.php` localmente e protegê-lo via `.gitignore`.
 - [x] Implementar conexão PDO centralizada em `includes/db.php`, com prepared statements e `EMULATE_PREPARES = false`.
+- [x] Criar e aplicar migration aditiva de verificação de e-mail ao banco local `geek_music`; backup e restauração pré-migration validados.
 
 ### Contas e autenticação
 
@@ -93,6 +103,7 @@ geek-music/
 - [x] Bloqueio de contas `bloqueado` e `excluido` no login.
 - [x] Revalidação da conta ativa no banco ao acessar Minha Conta.
 - [x] Header alternando entre “Entrar” e “Minha conta”.
+- [x] Verificação de e-mail com token hashado de uso único, validade de 24 horas, CSRF, reenvio e simulador local; login permanece permitido sem confirmação.
 
 ### Minha Conta
 
@@ -109,6 +120,7 @@ geek-music/
 | Home, catálogo, detalhe, artistas, perfil, lançamentos e novos artistas | **Implementado** | Banco somente leitura quando há conteúdo público elegível; fallback demo independente por seção |
 | Eventos | **Implementado** | Conteúdo demonstrativo; sem tabela de eventos no schema |
 | Cadastro comum/artista, login, hash, sessão, CSRF, logout, bloqueio de contas | **Implementado** | Base real com PDO |
+| Verificação de e-mail | **Implementada para desenvolvimento** | Token hashado, CSRF e simulador local; sem transporte real e sem bloqueio de login |
 | Minha Conta e separação comum/artista | **Implementado** | Dashboard de consulta com dados reais |
 | Perfil/gêneros/links/solicitação/músicas próprias do artista | **Implementado** | Exibição em Minha Conta |
 | Correção/retificação e exclusão de dados pessoais; atendimento aos direitos dos titulares | **P0 planejado antes do cadastro público** | Procedimentos e revisão jurídica ainda pendentes |
@@ -116,7 +128,7 @@ geek-music/
 | Aprovação de artista, publicação direta por aprovados e moderação administrativa | **P0 aprovado, não implementado** | Critérios e regra sem aprovação individual da publicação preservados |
 | Favoritos e configurações não essenciais | **P2 planejado** | Cards “Em breve” em Minha Conta |
 | Player interno e contagem de reproduções | **Futuro** | Reprodução atual por links externos |
-| Recuperação de senha e verificação de e-mail | **P0 para abertura do cadastro público** | Não implementados |
+| Recuperação de senha e entrega real de e-mail | **P0 para abertura do cadastro público** | Não implementados/configurados |
 | Administração (visão geral) | **Implementado (parcial)** | `pages/admin/index.php` protegido por perfil admin; contagens reais; sem ações de gestão |
 | Administração, moderação e denúncias (ações) | **Futuro** | Fora do escopo atual |
 

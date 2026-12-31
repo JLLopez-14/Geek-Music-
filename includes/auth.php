@@ -162,7 +162,7 @@ function geek_music_fetch_authenticated_user(PDO $pdo): ?array
         return null;
     }
 
-    $stmt = $pdo->prepare('SELECT id, nome, data_nascimento, email, tipo_conta, status_conta FROM usuarios WHERE id = :id LIMIT 1');
+    $stmt = $pdo->prepare('SELECT id, nome, data_nascimento, email, tipo_conta, status_conta, email_verificado_em FROM usuarios WHERE id = :id LIMIT 1');
     $stmt->execute([':id' => (int) $auth['id']]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
 

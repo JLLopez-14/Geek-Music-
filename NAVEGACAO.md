@@ -10,6 +10,7 @@ Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 - **Implementadas:** Home, catálogo, detalhe da música, diretório de artistas, perfil do artista, lançamentos/novos artistas, eventos, cadastro, login, logout, Minha Conta e painel administrativo (visão geral somente leitura).
 - **Dados públicos:** páginas de músicas, artistas e lançamentos consultam o banco em modo somente leitura e usam fallback demonstrativo independente por seção; eventos continuam demonstrativos porque não há tabela no schema.
 - **Dados de conta:** MySQL/PDO em cadastro, login, autenticação e Minha Conta.
+- **Verificação de e-mail:** token único de 24 horas, confirmação POST/CSRF e simulador de desenvolvimento. Não bloqueia login e não há entrega real configurada.
 - **Parcial:** ações de edição de perfil, publicação, edição/exclusão de músicas e envio de solicitação estão desabilitadas; o painel admin existe, mas **sem ações administrativas** (aprovação/moderação/publicação/edição).
 - **Direção aprovada, ainda não implementada:** beta fechado com artistas convidados; dados demonstrativos somente no desenvolvimento; artistas aprovados publicam diretamente e a administração modera; eventos são inseridos manualmente com fontes verificadas. Cadastro público aguarda segurança e privacidade.
 - A implementação atual ainda não separa ambientes e pode exibir fallback demonstrativo quando não há dados públicos. O estado desejado para produção está descrito em `ROADMAP.md`.
@@ -32,6 +33,7 @@ Base: PRODUCT.md, PLANO.md, DESIGN.md, wireframes.html e implementação atual.
 | 10 | Logout | `pages/logout.php` | Implementada | Formulário em Minha Conta (POST) | Encerrar sessão com token CSRF válido |
 | 11 | Minha Conta | `pages/minha-conta.php` | Implementada (ações parciais) | Header (“Minha conta”) / redirect do login | Exibir dados reais e separar usuário comum/artista |
 | 12 | Painel admin (visão geral) | `pages/admin/index.php` | Implementada (somente leitura) | Header (ícone admin) / redirect do login admin | Exibir resumo administrativo real sem ações de gestão |
+| 13 | Confirmar e-mail | `pages/verificar-email.php#token=...` | Implementada | Link enviado pelo simulador local | Confirmar o endereço com POST/CSRF; o fragmento não é enviado na requisição GET |
 
 ---
 
@@ -89,6 +91,8 @@ Conta criada com `status_conta = ativo`. Para artistas, é criado perfil com `st
 
 A página de cadastro está disponível no código acadêmico; a abertura do cadastro público aguarda a implementação e validação dos requisitos essenciais de segurança e privacidade.
 
+Após cadastro, a mensagem é gravada no simulador local quando o ambiente está explicitamente configurado como desenvolvimento. A confirmação não faz login automático nem é exigida para login.
+
 ### 3.2 Login
 
 - Contas `bloqueado` recebem mensagem específica.
@@ -96,6 +100,7 @@ A página de cadastro está disponível no código acadêmico; a abertura do cad
 - Outros status diferentes de `ativo` não entram.
 - Falhas genéricas não expõem detalhes técnicos.
 - “Recuperação de senha em breve” é texto estático; o fluxo está planejado como requisito P0 antes da abertura do cadastro público.
+- A autenticação continua permitida para contas não verificadas, conforme o escopo desta missão.
 
 ### 3.3 Minha Conta
 
@@ -105,6 +110,14 @@ A página de cadastro está disponível no código acadêmico; a abertura do cad
 - Exibe nome, e-mail, tipo de conta, status da conta e data de nascimento.
 - Cards “Em breve”: Favoritos e Configurações (P2).
 - Correção/retificação e exclusão de dados pessoais, além do atendimento aos direitos dos titulares, são requisitos P0 pré-cadastro público; procedimentos e revisão jurídica ainda precisam ser definidos.
+- O status de verificação é mostrado em Minha Conta; contas pendentes podem pedir reenvio protegido por CSRF e rate limit.
+
+### 3.4 Verificação de e-mail
+
+- `pages/verificar-email.php#token=...` apresenta confirmação; o fragmento não é enviado no GET e somente POST válido com CSRF consome o token.
+- Na confirmação, CSP limita scripts à própria origem, o JavaScript externo do FlyonUI é omitido e um script local remove fragmento/query antes de transferir o token apenas ao campo POST em memória.
+- O token é guardado como hash, dura 24 horas e é de uso único. Reenvio invalida o token anterior.
+- O transporte grava mensagens fora da raiz pública apenas com `GEEK_MUSIC_ENV=development`; mensagens reais não são enviadas.
 
 **Artista**
 
@@ -118,7 +131,7 @@ A página de cadastro está disponível no código acadêmico; a abertura do cad
 
 Logout é feito por formulário POST com token CSRF próprio.
 
-### 3.4 Painel administrativo (somente leitura)
+### 3.5 Painel administrativo (somente leitura)
 
 - Acesso exclusivo para `tipo_conta = admin` autenticado e ativo (revalidação no banco).
 - Mostra identificação do admin, atalho para Minha Conta e logout por POST+CSRF.
@@ -289,7 +302,7 @@ Logout é feito por formulário POST com token CSRF próprio.
 - Ranking automático e contagem de reproduções.
 - Player de áudio próprio.
 - Envio de solicitação, fluxo de aprovação e publicação direta por artista aprovado, além da moderação administrativa (P0; ainda não implementados).
-- Recuperação de senha e verificação de e-mail (P0 antes do cadastro público).
+- Recuperação de senha e entrega real de verificação por e-mail (P0 antes do cadastro público); o fluxo de token atual usa somente o simulador de desenvolvimento.
 - Cadastro público/permissões administrativas avançadas (o admin padrão é técnico/local via script).
 - Compra de ingressos.
 - Integração futura de eventos ao banco, após definição de tabela e regras próprias.

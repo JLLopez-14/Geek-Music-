@@ -32,7 +32,9 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js" defer></script>
+    <?php if (($paginaAtual ?? '') !== 'verificar-email'): ?>
+        <script src="https://cdn.jsdelivr.net/npm/flyonui@2.4.1/flyonui.js" defer></script>
+    <?php endif; ?>
     <script src="<?php echo htmlspecialchars($baseUrl ?? '', ENT_QUOTES, 'UTF-8'); ?>assets/js/main.js" defer></script>
 </body>
 </html>

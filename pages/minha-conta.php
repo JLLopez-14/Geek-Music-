@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/../includes/auth.php';
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/email-verification.php';
 
 geek_music_session_start();
 
@@ -16,6 +17,9 @@ $links = [];
 $musicasArtista = [];
 $solicitacaoAprovacao = null;
 $logoutCsrf = '';
+$emailVerificationCsrf = '';
+$emailVerificationFeedback = null;
+$emailVerificationFeedbackType = 'info';
 
 function gm_formatar_data_br(?string $data): string
 {
@@ -114,6 +118,48 @@ try {
     $pdo = geek_music_pdo();
     $usuario = geek_music_require_active_account($pdo, 'login.php');
     $logoutCsrf = geek_music_csrf_token('logout');
+    $emailVerificationCsrf = geek_music_csrf_token('email_verification_resend');
+
+    if (
+        ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+        && isset($_POST['acao'])
+        && is_string($_POST['acao'])
+        && $_POST['acao'] === 'reenviar_verificacao_email'
+    ) {
+        $csrfVerificacao = isset($_POST['csrf_token']) && is_string($_POST['csrf_token'])
+            ? $_POST['csrf_token']
+            : '';
+
+        if (!geek_music_csrf_validate('email_verification_resend', $csrfVerificacao)) {
+            http_response_code(403);
+            $emailVerificationFeedback = 'Não foi possível validar o envio. Atualize a página e tente novamente.';
+            $emailVerificationFeedbackType = 'erro';
+        } else {
+            $resultadoVerificacao = geek_music_email_verificacao_emitir(
+                $pdo,
+                (int) $usuario['id'],
+                (string) ($_SERVER['REMOTE_ADDR'] ?? '')
+            );
+            $statusEnvio = (string) ($resultadoVerificacao['status'] ?? 'indisponivel');
+
+            if ($statusEnvio === 'enviado') {
+                $emailVerificationFeedback = 'A mensagem de confirmação foi registrada no simulador local de e-mail.';
+                $emailVerificationFeedbackType = 'sucesso';
+            } elseif ($statusEnvio === 'ja_verificado') {
+                $emailVerificationFeedback = 'O e-mail desta conta já está confirmado.';
+                $emailVerificationFeedbackType = 'info';
+            } elseif ($statusEnvio === 'limite') {
+                $emailVerificationFeedback = 'Aguarde antes de solicitar outra mensagem de confirmação.';
+                $emailVerificationFeedbackType = 'erro';
+            } else {
+                $emailVerificationFeedback = 'Não foi possível preparar a mensagem agora. Tente novamente mais tarde.';
+                $emailVerificationFeedbackType = 'erro';
+            }
+        }
+
+        geek_music_csrf_rotate('email_verification_resend');
+        $emailVerificationCsrf = geek_music_csrf_token('email_verification_resend');
+    }
 
     $usuarioId = (int) $usuario['id'];
     $tipoConta = (string) ($usuario['tipo_conta'] ?? '');
@@ -252,6 +298,28 @@ include __DIR__ . '/../includes/header.php';
                 <?php endif; ?>
 
                 <?php if ($usuario !== null): ?>
+                    <?php
+                    $emailVerificado = !empty($usuario['email_verificado_em']);
+                    ?>
+                    <section class="gm-field-block" aria-labelledby="titulo-verificacao-email">
+                        <h2 class="gm-subtitle" id="titulo-verificacao-email">Verificação de e-mail</h2>
+                        <?php if ($emailVerificationFeedback !== null): ?>
+                            <div class="alert alert-soft <?php echo $emailVerificationFeedbackType === 'erro' ? 'alert-error' : ($emailVerificationFeedbackType === 'sucesso' ? 'alert-success' : 'alert-info'); ?> gm-alert" role="<?php echo $emailVerificationFeedbackType === 'erro' ? 'alert' : 'status'; ?>">
+                                <span class="gm-alert-icon" aria-hidden="true"><?php echo $emailVerificationFeedbackType === 'erro' ? '!' : ($emailVerificationFeedbackType === 'sucesso' ? '✓' : 'i'); ?></span>
+                                <p class="gm-alert-text"><?php echo htmlspecialchars($emailVerificationFeedback, ENT_QUOTES, 'UTF-8'); ?></p>
+                            </div>
+                        <?php endif; ?>
+                        <?php if ($emailVerificado): ?>
+                            <p class="gm-inline-note" role="status">Seu e-mail está confirmado.</p>
+                        <?php else: ?>
+                            <p class="gm-inline-note" role="status">Seu e-mail ainda não está confirmado. Isso não impede o login nesta etapa.</p>
+                            <form action="minha-conta.php" method="post" class="gm-future-action">
+                                <input type="hidden" name="acao" value="reenviar_verificacao_email">
+                                <input type="hidden" name="csrf_token" value="<?php echo htmlspecialchars($emailVerificationCsrf, ENT_QUOTES, 'UTF-8'); ?>">
+                                <button class="btn-geek btn-secondary-geek btn-sm-geek" type="submit">Reenviar confirmação</button>
+                            </form>
+                        <?php endif; ?>
+                    </section>
                     <div class="gm-account-layout">
                         <aside class="card gm-account-sidebar" aria-labelledby="titulo-resumo-conta">
                             <div class="card-body gm-sidebar-body">

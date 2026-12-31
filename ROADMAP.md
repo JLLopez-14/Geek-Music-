@@ -8,6 +8,7 @@ Plano oficial de pré-lançamento baseado na versão acadêmica `v0.1.0-academic
 - Conteúdo demonstrativo somente no desenvolvimento; não deve aparecer no ambiente público. A implementação atual ainda não separa ambientes.
 - Artistas aprovados publicam músicas diretamente, sem aprovação administrativa individual da música. A administração é responsável pela moderação.
 - Cadastro público de usuários somente após implementar e validar os requisitos essenciais de segurança e privacidade.
+- A verificação de e-mail da Missão 03.4.1 está implementada com transporte simulado de desenvolvimento; não bloqueia o login nesta etapa e ainda não há entrega real de e-mail.
 - Critérios de aprovação mantidos: pelo menos uma música com **10.000 visualizações** e canal no YouTube com **5.000 inscritos**, ambos obrigatórios. Músicas produzidas com IA não são aceitas.
 - Eventos publicados manualmente pela administração, com informações e fontes verificadas.
 - Contratação de hospedagem e outros investimentos somente após a conclusão dos requisitos essenciais.
@@ -50,9 +51,10 @@ Segurança e privacidade são transversais: cada etapa revisa dados, permissões
 ### 5. Segurança e privacidade — P0, transversal
 
 - **Objetivo:** preparar cadastro, autenticação e tratamento de dados para o beta e decidir quando abrir cadastro público.
-- **Abrangência planejada:** verificação de e-mail, recuperação de senha, proteção contra abuso, validação de URLs, segurança de sessão, privacidade, retenção, correção/retificação de dados pessoais, exclusão de conta e atendimento aos direitos dos titulares.
+- **Abrangência planejada:** entrega de verificação de e-mail, recuperação de senha, proteção contra abuso, validação de URLs, segurança de sessão, privacidade, retenção, correção/retificação de dados pessoais, exclusão de conta e atendimento aos direitos dos titulares.
+- **Estado da verificação de e-mail:** token e confirmação estão implementados para teste local; a entrega usa simulador de desenvolvimento. Configurar e validar uma entrega real continua pendente antes do uso público.
 - **Dependências:** decisões do responsável e revisão jurídica adequada, inclusive sobre dados de menores.
-- **Conclusão:** controles implementados e testados; procedimentos definidos e revisão jurídica registrada; correção, exclusão e atendimento a direitos dos titulares disponíveis antes da abertura do cadastro público; cadastro permanece fechado até aprovação explícita.
+- **Conclusão:** controles implementados e testados; entrega de e-mail de produção configurada e validada; procedimentos definidos e revisão jurídica registrada; correção, exclusão e atendimento a direitos dos titulares disponíveis antes da abertura do cadastro público; cadastro permanece fechado até aprovação explícita.
 
 ### 6. Separação dos ambientes de desenvolvimento e produção — P0
 

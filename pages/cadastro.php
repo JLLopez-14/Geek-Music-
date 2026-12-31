@@ -17,6 +17,7 @@ $tituloPagina = 'Criar conta — Geek Music';
 $baseUrl = '../';
 
 require_once __DIR__ . '/../includes/db.php';
+require_once __DIR__ . '/../includes/email-verification.php';
 
 $erros = [];
 $mensagem = null;
@@ -224,10 +225,25 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
                     // Gera novo token para próximos envios.
                     geek_music_csrf_rotate('cadastro');
 
+                    try {
+                        $resultadoVerificacao = geek_music_email_verificacao_emitir(
+                            $pdo,
+                            $usuarioId,
+                            (string) ($_SERVER['REMOTE_ADDR'] ?? '')
+                        );
+                    } catch (Throwable $eEmail) {
+                        $resultadoVerificacao = ['status' => 'indisponivel'];
+                    }
+
                     if ($tipoConta === 'artista') {
-                        $mensagem = 'Conta criada com sucesso! Seu interesse em ser artista foi registrado, mas nenhuma aprovação foi concedida. A avaliação e a aprovação dependem de análise administrativa em etapas futuras. Você já pode entrar pela página de login.';
+                        $mensagem = 'Conta criada com sucesso! Seu interesse em ser artista foi registrado, mas nenhuma aprovação foi concedida. Você já pode entrar pela página de login, mesmo antes de confirmar seu e-mail.';
                     } else {
-                        $mensagem = 'Conta criada com sucesso! Você já pode entrar pela página de login.';
+                        $mensagem = 'Conta criada com sucesso! Você já pode entrar pela página de login, mesmo antes de confirmar seu e-mail.';
+                    }
+                    if (($resultadoVerificacao['status'] ?? '') === 'enviado') {
+                        $mensagem .= ' A mensagem de verificação foi registrada no simulador local de e-mail.';
+                    } else {
+                        $mensagem .= ' Não foi possível preparar a mensagem de verificação agora; entre na conta e tente reenviar mais tarde.';
                     }
                     $tipoMensagem = 'sucesso';
                 } catch (Throwable $eTransacao) {

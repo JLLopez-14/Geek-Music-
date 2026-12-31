@@ -45,6 +45,8 @@ O produto está descrito em PRODUCT.md; o plano técnico está em PLANO.md e a e
 - O código atual ainda pode exibir fallback demonstrativo em qualquer ambiente. A separação desenvolvimento/produção é requisito planejado, não presumir que já existe.
 - Cadastro público permanece presente no código acadêmico, mas sua disponibilização pública está aprovada somente depois dos requisitos essenciais de segurança e privacidade.
 - **Implementadas com banco de dados:** `pages/cadastro.php`, `pages/login.php`, `pages/logout.php`, `pages/minha-conta.php`, `pages/admin/index.php` (painel admin somente leitura, protegido por perfil).
+- Verificação de e-mail implementada para cadastro e Minha Conta: token hashado de uso único, validade de 24 horas e reenvio com rotação. **Login continua permitido antes da confirmação**, conforme escopo da Missão 03.4.1.
+- O transporte de e-mail disponível nesta missão é simulado e só grava mensagens fora da raiz pública quando `GEEK_MUSIC_ENV=development`; não existe envio real configurado.
 - `pages/minha-conta.php` é um dashboard de consulta com dados reais: separa usuário comum/artista e exibe perfil, gêneros, links, solicitação de aprovação e músicas próprias do artista.
 - Edição estética de perfil está desabilitada (P2); publicação/gerenciamento de músicas e fluxo de aprovação/moderação aprovados ainda não estão implementados (P0 para o beta).
 - Correção/retificação e exclusão de dados pessoais e atendimento aos direitos dos titulares são P0 antes da abertura do cadastro público; procedimentos dependem de aprovação e revisão jurídica.
@@ -139,6 +141,8 @@ Como não há suíte automatizada nesta fase, usar este checklist manual.
 - **Eventos (`pages/eventos.php`):** busca, cidade, tipo, ordenação, estado vazio e links de exemplo identificados.
 - **Cadastro (`pages/cadastro.php`):** criar conta comum e de artista; mensagem orienta a entrar pelo login; login automático não acontece.
 - **Login (`pages/login.php`):** entrar com conta ativa; conta bloqueada/excluída não entra; usuário já autenticado é redirecionado para Minha Conta (comum/artista) ou para `pages/admin/index.php` (admin).
+- **Verificação de e-mail:** cadastro gera mensagem simulada em desenvolvimento; abrir o link, confirmar por POST/CSRF, rejeitar token expirado/reutilizado e testar reenvio. Conta não verificada ainda consegue fazer login.
+- Confirmar no navegador que `pages/verificar-email.php` não carrega JavaScript de terceiros, remove o fragmento e não persiste o token no armazenamento do navegador.
 - **Minha Conta (`pages/minha-conta.php`):** dados reais por tipo de conta; perfil/gêneros/links/solicitação/músicas do artista; ações desabilitadas; logout por POST.
 - **Logout (pages/logout.php):** GET não encerra sessão; POST sem CSRF é recusado; POST válido retorna a login.php?logout=1.
 - **Admin (pages/admin/index.php):** visitante/sem sessão é redirecionado para login; comum/artista autenticado recebe 403 e é redirecionado para Minha Conta; admin ativo vê painel somente leitura com contagens reais.
@@ -151,8 +155,10 @@ Como não há suíte automatizada nesta fase, usar este checklist manual.
 - Confirmar que consultas com entrada do usuário usam prepared statements.
 - Confirmar que `config/database.local.php` não aparece em `git status`.
 - Testar CSRF inválido e reutilização de token em login/cadastro/logout.
+- Testar token de verificação inválido, expirado, reutilizado, reenvio e rate limits usando somente banco isolado.
 - Confirmar que nenhuma senha aparece em HTML, sessão, logs ou mensagens.
 - Para trabalho de pré-lançamento, consultar `ROADMAP.md`; manter segurança e privacidade em todas as etapas e não iniciar serviços pagos antes do marco aprovado.
+- Para o simulador local, configure `GEEK_MUSIC_ENV=development`, `GEEK_MUSIC_BASE_URL`, `GEEK_MUSIC_EMAIL_RATE_LIMIT_KEY` e, opcionalmente, `GEEK_MUSIC_DEV_MAIL_DIR`; não usar transportes reais nos testes desta missão.
 
 ### 4.5 Antes de considerar uma tarefa pronta
 
